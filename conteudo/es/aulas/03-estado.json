@@ -1,0 +1,282 @@
+{
+  "slug": "estado",
+  "num": 3,
+  "menu": "Estado",
+  "titulo": "Leer el robot: articulaciones, IMU, batería y temperatura",
+  "titulo_curto": "Leer el estado",
+  "minutos": 15,
+  "lead": "Antes de mandar cualquier comando, necesitas saber si el robot está vivo, de pie y frío. En esta lección escuchas el estado del G1 durante unos segundos, mides la tasa en vez de memorizarla y resumes inclinación, torque y temperatura, diciendo \"sem dado\" cuando el simulador no manda un campo.",
+  "objetivo": "medir la tasa del estado del G1 y resumir inclinación, torque y temperatura, sin inventar lo que el simulador no manda.",
+  "competencias": [
+    "ler-o-lowstate",
+    "medir-taxa-de-mensagens",
+    "separar-dado-de-ausencia-de-dado"
+  ],
+  "aprende": [
+    {
+      "icone": "lista",
+      "t": "Los campos reales del LowState_ del G1 (y los que no existen en él)"
+    },
+    {
+      "icone": "relogio",
+      "t": "La tasa se mide: 200 Hz en el simulador, medido aquí"
+    },
+    {
+      "icone": "alvo",
+      "t": "Inclinación del tronco a partir del cuaternión de la IMU"
+    },
+    {
+      "icone": "lupa",
+      "t": "Batería y temperatura: dónde están y qué no llena el simulador"
+    }
+  ],
+  "hero_alt": "Monitor en un laboratorio oscuro con gráficos de señal e indicadores desenfocados, y la articulación de una pierna de robot fuera de foco al lado.",
+  "secoes": [
+    {
+      "tipo": "diagrama",
+      "titulo": "Qué viene en un mensaje de estado",
+      "sub": "Haz clic en cada bloque. Nombres exactos del IDL unitree_hg (SDK 814556d).",
+      "nos": [
+        {
+          "icone": "alvo",
+          "titulo": "IMU",
+          "sub": "imu_state",
+          "detalhe": "quaternion[4] (w, x, y, z), gyroscope[3], accelerometer[3], rpy[3] y temperature. De ella sale la inclinación del tronco que usa el detector de caída en la lección 5.",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "quaternion[4]"
+            },
+            {
+              "icone": "lista",
+              "t": "gyroscope[3]"
+            }
+          ]
+        },
+        {
+          "icone": "chip",
+          "titulo": "Motores",
+          "sub": "motor_state[35]",
+          "forte": true,
+          "detalhe": "Por motor: q (posición), dq (velocidad), ddq, tau_est (torque estimado), temperature[2], vol (tensión) y motorstate (código crudo). El G1 de 29 GDL usa los índices 0 a 28.",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "q, dq, tau_est"
+            },
+            {
+              "icone": "lista",
+              "t": "temperature[2]"
+            }
+          ]
+        },
+        {
+          "icone": "relogio",
+          "titulo": "Encabezado",
+          "sub": "tick, crc",
+          "detalhe": "version, mode_pr, mode_machine, tick (contador), wireless_remote y crc. El mode_machine lo copias al comando (lección 4).",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "mode_machine"
+            }
+          ]
+        },
+        {
+          "icone": "x",
+          "titulo": "Batería",
+          "sub": "no está aquí",
+          "detalhe": "El LowState_ del G1 no tiene batería (eso es del Go2). Viene en BmsState_ (soc, soh, bmsvoltage, cell_vol, temperature[12]). En el simulador C++ de unitree_mujoco sale en rt/lf/bmsstate; en el robot real el tópico no se verificó en este curso.",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "BmsState_.soc"
+            }
+          ]
+        }
+      ],
+      "legenda": "Tópico: rt/lowstate. En ROS 2 (lección 6) el mismo tópico aparece como /lowstate."
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Tres cuidados al leer",
+      "sub": "Haz clic en cada uno.",
+      "passos": [
+        {
+          "titulo": "Tasa",
+          "sub": "mídela",
+          "texto": [
+            "En el simulador, el estado sale en cada paso de 5 ms (SIMULATE_DT de config.py): 200 Hz, y el monitor mide eso.",
+            "La tasa del robot real no está en el código del SDK. Mídela con el monitor o con ros2 topic hz (lección 6) en vez de copiar un número de una tabla."
+          ]
+        },
+        {
+          "titulo": "Inclinación",
+          "sub": "del cuaternión",
+          "texto": [
+            "Con el cuaternión (w, x, y, z), el coseno del ángulo entre el eje vertical del tronco y la vertical es 1 − 2(x² + y²).",
+            "De pie, cerca de 0°; acostado, cerca de 90°. Es un solo número, fácil de poner en un umbral."
+          ],
+          "exemplo": {
+            "rot": "En el kit",
+            "texto": "op.inclinacao(q) devuelve el ángulo en grados; el monitor guarda el mayor valor de la ventana."
+          }
+        },
+        {
+          "titulo": "Sin dato",
+          "sub": "no es cero",
+          "texto": [
+            "El simulador manda temperature = 0 en todos los motores. Leer eso como \"0 °C\" es inventar.",
+            "El monitor dice \"sem dado\". En el robot real, el umbral de temperatura viene del manual del fabricante, no de un número memorizado."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Escuchar 5 segundos",
+      "sub": "El simulador corre 10 s con el G1 suspendido; el monitor escucha 5 s y sale con código 0 si la tasa está en el rango.",
+      "blocos": [
+        {
+          "rot": "Terminal · simulador + monitor",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F/operar && . $F/.venv/bin/activate\npython3 kit/sim.py --s 10 --suspenso &\npython3 kit/monitor.py --s 5; echo \"saída: $?\"\nwait"
+        },
+        {
+          "rot": "Fragmento · kit/monitor.py",
+          "icone": "arquivo",
+          "conteudo": "    for i in range(op.N):\n        tau[i] = max(tau[i], abs(s.motor_state[i].tau_est))\n        temp = max(temp, max(s.motor_state[i].temperature))"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Salida capturada (19/10/2026)",
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 10 s · suspenso: sim\namostras em 5 s: ≈ 1000 · taxa ≈ 200 Hz\ntaxa dentro de 150–250 Hz: sim\ninclinação máx. do tronco: 6°\nmaior torque estimado: 0 N·m (sem comando: motores soltos)\ntemperatura máx. dos motores: sem dado (o simulador manda 0)\nsaída: 0\nsimulador: fim em t = 10.0 s · robô suspenso (pés fora do chão)</pre><p>Robot suspendido y sin comando: tronco casi recto, torque cero (motores sueltos) y temperatura sin dato.</p>"
+          },
+          {
+            "rot": "Error común: 0 se vuelve 0 °C",
+            "html": "<p>Quien imprime <code>max(temperature)</code> sin pensar ve \"0\" y concluye que el motor está frío. En el simulador el campo no se rellena. Regla del kit: un valor ausente es \"sem dado\", nunca un número.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Práctica",
+      "sub": "Medir, no memorizar.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Monitor de 5 s",
+          "min": "5 min",
+          "texto": "Ejecuta el bloque y anota la tasa y la inclinación máxima.",
+          "pronto": "<code>python3 kit/monitor.py --s 5; echo \"saída: $?\"</code> → <code>taxa dentro de 150–250 Hz: sim</code>, <code>temperatura máx. dos motores: sem dado (o simulador manda 0)</code> y <code>saída: 0</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Encontrar el \"sem dado\" en el código",
+          "min": "5 min",
+          "texto": "Abre kit/monitor.py y encuentra la línea que cambia el cero por \"sem dado\". Escribe, en una línea, qué harías en el robot real para obtener el número.",
+          "pronto": "<code>grep -c \"sem dado (o simulador manda 0)\" kit/monitor.py</code> → <code>1</code>, y tu línea cita el manual del fabricante como fuente del umbral."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Prueba de la clase",
+      "sub": "La explicación aparece después de tu respuesta.",
+      "perguntas": [
+        {
+          "p": "¿Dónde está la batería del G1 en los mensajes del SDK?",
+          "opcoes": [
+            "En BmsState_, fuera de LowState_.",
+            "En LowState_.power_v y power_a.",
+            "En motor_state[29].vol, el motor extra.",
+            "En imu_state.temperature."
+          ],
+          "certa": 0,
+          "explica": "El LowState_ de unitree_hg no tiene batería; power_v es del Go2. La batería es BmsState_ (soc, soh, tensiones), en un tópico propio.",
+          "ref": "diagrama",
+          "cert": true
+        },
+        {
+          "p": "El monitor midió cerca de 200 Hz en el simulador. ¿Qué dice eso del robot real?",
+          "opcoes": [
+            "Que el robot real también publica a 200 Hz.",
+            "Que el robot real publica a 500 Hz, el doble.",
+            "Nada: la tasa del real se mide en el real.",
+            "Que el DDS limita todo a 200 Hz."
+          ],
+          "certa": 2,
+          "explica": "En el simulador la tasa viene del paso de 5 ms de config.py. La tasa del robot no está en el código del SDK; se mide con el monitor o con ros2 topic hz.",
+          "ref": "passos"
+        },
+        {
+          "p": "Todos los motores muestran temperature = 0 en el simulador. ¿Cuál es la lectura correcta?",
+          "opcoes": [
+            "Los motores están fríos y pueden trabajar más.",
+            "El sensor de temperatura se rompió en el modelo.",
+            "Hay que calibrar la IMU antes de leer.",
+            "El campo no se rellena: sin dato."
+          ],
+          "certa": 3,
+          "explica": "Cero aquí es ausencia de dato. Tratar la ausencia como un valor es el origen de muchas falsas alarmas (o de ninguna alarma).",
+          "ref": "codigo"
+        },
+        {
+          "p": "Con el cuaternión de la IMU, ¿cómo sale la inclinación del tronco?",
+          "opcoes": [
+            "Sumando los tres valores del giroscopio.",
+            "Por el coseno 1 − 2(x² + y²) y el arcocoseno.",
+            "Leyendo el tick y dividiendo por la tasa.",
+            "Por el promedio de las posiciones q de las piernas."
+          ],
+          "certa": 1,
+          "explica": "1 − 2(x² + y²) es el coseno del ángulo entre el eje vertical del torso y la vertical del mundo; el arcocoseno da los grados.",
+          "ref": "passos"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "En tres frases",
+      "itens": [
+        {
+          "t": "Campos",
+          "texto": "rt/lowstate trae IMU y 35 motores; la batería es BmsState_."
+        },
+        {
+          "t": "Tasa",
+          "texto": "200 Hz en el simulador, medido; la del robot real se mide en el real."
+        },
+        {
+          "t": "Ausencia",
+          "texto": "Un campo sin rellenar es \"sem dado\", nunca cero."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir más allá",
+      "links": [
+        {
+          "t": "Mensajes unitree_hg (LowState_, MotorState_, BmsState_)",
+          "href": "https://github.com/unitreerobotics/unitree_sdk2_python/tree/master/unitree_sdk2py/idl/unitree_hg/msg/dds_",
+          "icone": "lista"
+        },
+        {
+          "t": "config.py del unitree_mujoco (dominio, interfaz, paso)",
+          "href": "https://github.com/unitreerobotics/unitree_mujoco/blob/main/simulate_python/config.py",
+          "icone": "arquivo"
+        },
+        {
+          "t": "IMU y sensores en el MJCF: curso 0 de la FTH, lección 5",
+          "href": "https://inematds.github.io/formacao-fth-anatomia-v72/es/",
+          "icone": "robo"
+        }
+      ]
+    }
+  ]
+}

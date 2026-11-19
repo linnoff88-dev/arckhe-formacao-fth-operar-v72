@@ -1,0 +1,30 @@
+{
+  "en": {
+    "REGRA: tudo dentro de <pre> e de <code> é saída ou comando real do kit (em português) e fica IGUAL, sem traduzir": "RULE: everything inside <pre> and <code> is real kit output or command (in Portuguese) and stays EXACTLY as is, untranslated (e.g. taxa dentro de, sem dado, juntas que pediram acima do limite, watchdog: amortecimento ativado, queda detectada, nenhuma queda detectada, mensagens, queda no registro, itens, em branco, ok, incompleto, saída: 0)",
+    "REGRA: o conteúdo dos blocos de código (Terminal, Arquivo, Trecho, Mostrado) é cópia de arquivo do kit e fica IGUAL; o RÓTULO do bloco se traduz": "RULE: the content of code blocks (Terminal, File, Excerpt, Shown) is a copy of a kit file and stays EXACTLY the same, including Portuguese comments and YAML/Markdown text; the block LABEL is translated (e.g. 'Terminal · simulador + leitura' → 'Terminal · simulator + reading', 'Arquivo · kit/x' → 'File · kit/x', 'Trecho · kit/x' → 'Excerpt · kit/x', 'Mostrado · …' → 'Shown · …')",
+    "nomes de arquivos, pastas, tópicos, campos de mensagem e juntas": "never translate (file, folder, topic, message field and joint names): kit/ op.py sim.py ler_estado.py monitor.py rampa.py queda.py gravar.py ler_log.py conferir_checklist.py conferir_plano.py capturar.sh checklist-modelo.yaml checklist.yaml plano-modelo.md plano.md sessao.mcap bag_lowstate no_politica.py Dockerfile entrada.sh fth-humble ~/fth operar unitree_mujoco unitree_sdk2_python unitree_sdk2py unitree_ros2 cyclonedds rt/lowstate rt/lowcmd /lowstate /lowcmd rt/lf/bmsstate LowState_ LowCmd_ MotorCmd_ MotorState_ IMUState_ BmsState_ unitree_hg unitree_go unitree_api quaternion gyroscope accelerometer rpy motor_state imu_state tau_est temperature mode_machine mode_pr crc tick kp kd tau mode q dq ctrlrange range g1_29dof.xml scene.xml config.py LocoClient Damp ZeroTorque SetVelocity MotionSwitcherClient CheckMode ReleaseMode ChannelFactoryInitialize ElasticBand UnitreeSdk2Bridge left_wrist_pitch left_hip_pitch conferido",
+    "termos técnicos que ficam em inglês": "keep in English as is: sim-to-real, real-to-sim, sim2sim, domain randomization, policy, reward, checkpoint, MJCF, URDF, DDS, SDK, IDL, CRC, watchdog, IMU, PD, MCAP, CDR, ROS 2, Humble, Lyrical, Foxy, rosbag2, colcon, venv, sparse-checkout",
+    "pronto quando": "done when",
+    "pórtico": "gantry",
+    "amortecimento / amortecer": "damping / to damp",
+    "parada de emergência": "emergency stop",
+    "zona de exclusão": "exclusion zone",
+    "rampa": "ramp",
+    "degrau (da escada de implantação)": "step (of the deployment ladder)",
+    "relatado": "reported"
+  },
+  "es": {
+    "REGRA: tudo dentro de <pre> e de <code> é saída ou comando real do kit (em português) e fica IGUAL, sem traduzir": "REGLA: todo lo que está dentro de <pre> y de <code> es salida o comando real del kit (en portugués) y queda IGUAL, sin traducir (p. ej. taxa dentro de, sem dado, juntas que pediram acima do limite, watchdog: amortecimento ativado, queda detectada, nenhuma queda detectada, mensagens, queda no registro, itens, em branco, ok, incompleto, saída: 0)",
+    "REGRA: o conteúdo dos blocos de código (Terminal, Arquivo, Trecho, Mostrado) é cópia de arquivo do kit e fica IGUAL; o RÓTULO do bloco se traduz": "REGLA: el contenido de los bloques de código (Terminal, Archivo, Fragmento, Mostrado) es copia de un archivo del kit y queda IGUAL, incluidos los comentarios en portugués y el texto YAML/Markdown; la ETIQUETA del bloque sí se traduce (p. ej. 'Terminal · simulador + leitura' → 'Terminal · simulador + lectura', 'Arquivo · kit/x' → 'Archivo · kit/x', 'Trecho · kit/x' → 'Fragmento · kit/x', 'Mostrado · …' → 'Mostrado · …')",
+    "nomes de arquivos, pastas, tópicos, campos de mensagem e juntas": "nunca traducir (nombres de archivos, carpetas, tópicos, campos de mensaje y articulaciones): kit/ op.py sim.py ler_estado.py monitor.py rampa.py queda.py gravar.py ler_log.py conferir_checklist.py conferir_plano.py capturar.sh checklist-modelo.yaml checklist.yaml plano-modelo.md plano.md sessao.mcap bag_lowstate no_politica.py Dockerfile entrada.sh fth-humble ~/fth operar unitree_mujoco unitree_sdk2_python unitree_sdk2py unitree_ros2 cyclonedds rt/lowstate rt/lowcmd /lowstate /lowcmd rt/lf/bmsstate LowState_ LowCmd_ MotorCmd_ MotorState_ IMUState_ BmsState_ unitree_hg unitree_go unitree_api quaternion gyroscope accelerometer rpy motor_state imu_state tau_est temperature mode_machine mode_pr crc tick kp kd tau mode q dq ctrlrange range g1_29dof.xml scene.xml config.py LocoClient Damp ZeroTorque SetVelocity MotionSwitcherClient CheckMode ReleaseMode ChannelFactoryInitialize ElasticBand UnitreeSdk2Bridge left_wrist_pitch left_hip_pitch conferido",
+    "termos técnicos que ficam em inglês": "mantener en inglés tal cual: sim-to-real, real-to-sim, sim2sim, domain randomization, policy, reward, checkpoint, MJCF, URDF, DDS, SDK, IDL, CRC, watchdog, IMU, PD, MCAP, CDR, ROS 2, Humble, Lyrical, Foxy, rosbag2, colcon, venv, sparse-checkout",
+    "pronto quando": "listo cuando",
+    "pórtico": "pórtico",
+    "amortecimento / amortecer": "amortiguación / amortiguar",
+    "parada de emergência": "parada de emergencia",
+    "zona de exclusão": "zona de exclusión",
+    "rampa": "rampa",
+    "degrau (da escada de implantação)": "escalón (de la escalera de implantación)",
+    "relatado": "reportado"
+  }
+}

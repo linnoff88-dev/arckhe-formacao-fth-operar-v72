@@ -1,0 +1,249 @@
+{
+  "id": "formacao-fth-operar-v72",
+  "lang": "en",
+  "url": "https://inematds.github.io/formacao-fth-operar-v72/en/",
+  "nome": "FTH 4 · Operating a real humanoid",
+  "sub": "SDK, ROS 2, and safety",
+  "icone": "robo",
+  "volta": {
+    "t": "INEMA.CLUB",
+    "href": "https://inema.club/"
+  },
+  "lado_card": {
+    "rot": "The robot in the exercises",
+    "t": "unitree_mujoco + SDK 2",
+    "texto": "The manufacturer's own simulator speaks the same DDS as the Unitree G1. Tested on 10/19/2026 with unitree_mujoco 1eb6642, unitree_sdk2_python 814556d, and CycloneDDS 0.10.2. No exercise requires a robot.",
+    "link": "Open unitree_mujoco",
+    "href": "https://github.com/unitreerobotics/unitree_mujoco"
+  },
+  "rodape": "INEMA.CLUB · open and free content · INEMA Learning v7.2 format · FTH — Humanoid Technology Training, course 4 of 5 · <a href=\"https://inema.club/\">inema.club</a> · <a href=\"https://github.com/inematds/formacao-fth-operar-v72\">course kit on GitHub</a>",
+  "videos": {},
+  "inicio": {
+    "kicker": "FTH — Humanoid Technology Training · course 4 of 5 · 8 lessons",
+    "titulo": "Operating a real humanoid: SDK, ROS 2, and safety",
+    "lead": "The last step of the training is talking to the real robot without hurting anyone or breaking anything. In eight lessons you build the checklist, start the manufacturer's simulator, read and command the Unitree G1 over DDS with limits, ramp, and watchdog, detect a fall, run ROS 2 in a container, record the session, and write the deployment plan.",
+    "cta": "Start with lesson 1",
+    "cta2": {
+      "t": "See the kit on GitHub",
+      "href": "https://github.com/inematds/formacao-fth-operar-v72"
+    },
+    "capa_alt": "Industrial humanoid robot suspended from a steel gantry, with a red emergency stop button in the foreground, and the title Operating a real humanoid.",
+    "numeros": [
+      {
+        "v": "8",
+        "t": "lessons"
+      },
+      {
+        "v": "140",
+        "t": "minutes of lessons"
+      },
+      {
+        "v": "19",
+        "t": "tested terminal blocks"
+      },
+      {
+        "v": "0",
+        "t": "robots required"
+      }
+    ],
+    "cursos": {
+      "titulo": "The whole training",
+      "sub": "Five courses, in order. This is the last one: it applies to the robot what the others teach in the simulator.",
+      "abrir": "Open the course",
+      "itens": [
+        {
+          "rot": "Course 0",
+          "t": "The humanoid's body",
+          "l": "From the actuator to the simulation model: MJCF, joints, torque, sensors, and balance.",
+          "href": "https://inematds.github.io/formacao-fth-anatomia-v72/en/",
+          "href_idioma": true,
+          "img": "assets/img/cursos/anatomia.jpg"
+        },
+        {
+          "rot": "Course 1",
+          "t": "Teaching it to walk",
+          "l": "Locomotion with RL in simulation: PD, reward, PPO, and evaluation.",
+          "href": "https://inematds.github.io/formacao-fth-locomocao-v72/en/",
+          "href_idioma": true,
+          "img": "assets/img/cursos/locomocao.jpg"
+        },
+        {
+          "rot": "Course 2",
+          "t": "From the simulator to the ground",
+          "l": "Sim-to-real: randomization, identification, actuator, sim2sim, and the ladder.",
+          "href": "https://inematds.github.io/formacao-fth-sim2real-v72/en/",
+          "href_idioma": true,
+          "img": "assets/img/cursos/sim2real.jpg"
+        },
+        {
+          "rot": "Course 3",
+          "t": "Whole body",
+          "l": "Imitate, teleoperate, and obey: retargeting, motion tracking, and teleoperation.",
+          "href": "https://inematds.github.io/formacao-fth-corpo-inteiro-v72/en/",
+          "href_idioma": true,
+          "img": "assets/img/cursos/corpo-inteiro.jpg"
+        },
+        {
+          "rot": "Course 4",
+          "t": "Operating a real humanoid",
+          "l": "This course: SDK, ROS 2, and safety, in the manufacturer's simulator.",
+          "href": "https://inematds.github.io/formacao-fth-operar-v72/en/",
+          "href_idioma": true,
+          "img": "assets/img/cursos/operar.jpg"
+        }
+      ]
+    },
+    "aulas_titulo": "The lessons",
+    "aulas_sub": "From the checklist before powering on to the deployment plan: software architecture, state, low-level command, fall, ROS 2, and recording, all against the manufacturer's simulator.",
+    "blocos": [
+      {
+        "t": "Who it's for",
+        "itens": [
+          "People who program in Python, have already seen ROS 2 (or took the robot course), and want to work with humanoids.",
+          "If you don't have the robot yet: the manufacturer's simulator answers over the same DDS as the Unitree G1, on CPU.",
+          "If you're about to receive a humanoid in your lab and need a procedure before the first time."
+        ]
+      },
+      {
+        "t": "What you will be able to do",
+        "itens": [
+          "Fill in the 12-item checklist and write down what the emergency stop does.",
+          "Read the G1 state over DDS and measure the rate, without making up what the simulator doesn't send.",
+          "Command the 29 joints with a limit, ramp and watchdog, and detect a fall from the IMU.",
+          "Run ROS 2 Humble in a container, record the session in MCAP and write the plan in 4 steps."
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "pular": "Skip to content",
+    "aulas": "Lessons",
+    "concluido": "completed",
+    "aula": "Lesson",
+    "nesta_aula": "In this lesson, you will learn:",
+    "objetivo": "Goal:",
+    "proxima_aula": "Next lesson",
+    "aula_anterior": "Previous lesson",
+    "voltar_inicio": "Back to the start of the course",
+    "marcar_concluida": "Mark lesson as completed",
+    "dg_dica": "Click each block in the diagram to see what it does.",
+    "copiar": "Copy",
+    "copiado": "Copied",
+    "selo_simulacao": "Simulation: illustrative example",
+    "selo_real": "Example from the repository",
+    "pronto_quando": "Done when:",
+    "fiz": "I did this exercise",
+    "video_pagina": "Video page with script",
+    "pergunta": "Question",
+    "de": "of",
+    "cert_tag": "skill",
+    "correto": "Correct",
+    "errado": "Not this one",
+    "quiz_aguarda": "Choose an option. The explanation appears after your attempt.",
+    "proxima_pergunta": "Next question",
+    "quiz_ver": "See result",
+    "quiz_fim": "Quiz complete",
+    "quiz_total": "You got {a} of {n} right. Get them all right and the lesson is marked as completed.",
+    "aparencia": "Appearance",
+    "tamanho_texto": "Text size",
+    "tema": "Theme",
+    "tema_escuro": "Dark",
+    "tema_papel": "Light paper",
+    "role_dica": "Scroll the page: each step below lights up its part of the diagram.",
+    "pre_requisito": "requires",
+    "ver_aula": "See the lesson",
+    "mapa_dica": "Click an exercise to see what to do and the \"done when\".",
+    "etapas": "Steps",
+    "exercicios": "exercises",
+    "rever": "Review:",
+    "revisar_erradas": "Review the ones you got wrong",
+    "refazer": "Retake the quiz",
+    "h_semana": "h per week",
+    "data_inicio": "Start date",
+    "ritmo": "Time available",
+    "gerar_plano": "Create my plan",
+    "baixar_md": "Download plano.md",
+    "baixar_ics": "Download to calendar (.ics)",
+    "ind_estudo": "Study (lessons)",
+    "ind_pratica": "Self-reported practice",
+    "ind_nota": "Practice = exercises you marked as done. Proof comes in the certification exam.",
+    "estudo": {
+      "titulo": "Your study",
+      "continuar": "Pick up where I left off",
+      "comecar": "Start with lesson 1",
+      "cta_continuar": "Continue lesson {n}",
+      "hoje": "today",
+      "ontem": "yesterday",
+      "ha_dias": "{n} days ago",
+      "desempenho": "Quiz results",
+      "notas": "My notes",
+      "dados": "Copy my data",
+      "sem_testes": "No quiz taken yet. The quiz is at the end of each lesson.",
+      "nao_fez": "quiz not taken yet",
+      "ultimo": "Latest",
+      "melhor": "Best",
+      "tentativas": "attempts",
+      "tentativa": "attempt",
+      "tudo_certo": "You got everything right on the latest quiz.",
+      "rever": "To review",
+      "resposta": "Correct answer:",
+      "ir_teste": "Retake the quiz",
+      "sem_notas": "No notes yet. In a lesson, select part of the text and tap Highlight or Note.",
+      "so_marcado": "(highlight only)",
+      "marcar": "Highlight",
+      "anotar": "Note",
+      "salvar": "Save",
+      "apagar": "Remove highlight",
+      "fechar": "Close",
+      "nota_ph": "Write your note about this passage…",
+      "um_bloco": "Highlight within a single paragraph only.",
+      "nao_marca": "This passage can't be highlighted.",
+      "dados_exp": "Your progress, notes, and quiz scores are stored only in this browser. Download a copy (.json) to keep it or to continue on another computer or browser; there, load the copy. Loading adds to what is already there and doesn't delete anything.",
+      "exportar": "Download copy",
+      "importar": "Load copy",
+      "import_ok": "Copy loaded ({n} items). Refreshing the page…",
+      "import_erro": "File not recognized. Nothing was changed.",
+      "import_outro": "This copy is from a different course. Nothing was changed.",
+      "export_ok": "Copy downloaded."
+    },
+    "conv_dica": "Choose your answer. The comment shows up right after, and the conversation continues based on your choice.",
+    "conv_voce": "You",
+    "conv_escolha": "Your answer",
+    "conv_boa": "Good choice",
+    "conv_meio": "Room to improve",
+    "conv_ruim": "Weak choice",
+    "conv_fim": "End of the conversation",
+    "conv_placar": "You scored {p} of {m} possible points.",
+    "conv_licao": "Lesson:",
+    "conv_recomecar": "Restart the conversation",
+    "conv_feita": "Your best score: {p} of {m} points.",
+    "comecar": "Start the lesson",
+    "nesta_vai": "In this lesson you will",
+    "trocar_tema": "Switch light/dark theme",
+    "conf_vazio": "Paste the text or upload the file before checking.",
+    "conf_falta": "Not yet. What's missing:",
+    "conf_campo": "Line {c} is missing: with the description (at least {x} letters).",
+    "conf_planos": "I found {n} numbered shots; the request is for {x} to {y}. Start each shot with its number (1 | ...).",
+    "conf_no_plano": "Shot {i}: {g} is missing.",
+    "conf_um_so": "Shot {i}: {n} choices of {g}; pick just one.",
+    "conf_variedade": "Only {n} different type(s) of {g} across the shots; vary it to at least {x}.",
+    "conf_sem_duracao": "Shot {i}: the duration in seconds is missing (e.g., 4 s).",
+    "conf_duracao": "The shots add up to {s} s; the request is for {x} to {y} s.",
+    "conf_termo": "You need to mention {g}.",
+    "conf_mais": "… and {n} more.",
+    "conf_rot": "Paste your file here (or upload the .txt):",
+    "conf_conferir": "Check",
+    "conf_exemplo": "Example that passes",
+    "conf_errado": "Example with an error",
+    "conf_carregar": "Upload .txt",
+    "conf_baixar": "Download the file",
+    "conf_limpar": "Clear",
+    "conf_video_dur": "The video is {s} s long; the request is for {x} to {y} s.",
+    "conf_video_prop": "The video is {w}×{h} ({p}); the request is {q}.",
+    "conf_video_larg": "The video is {w} px wide; the minimum is {x} px.",
+    "conf_video_ler": "I couldn't read this video. Export it as MP4 (H.264) or WebM and try again.",
+    "conf_video_rot": "Choose your video. It is read here in the browser: nothing is uploaded.",
+    "conf_video_escolher": "Choose the video",
+    "conf_video_lendo": "Reading the video…"
+  }
+}

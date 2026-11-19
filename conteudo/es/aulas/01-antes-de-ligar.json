@@ -1,0 +1,313 @@
+{
+  "slug": "antes-de-ligar",
+  "num": 1,
+  "menu": "Antes",
+  "titulo": "Antes de encender: pórtico, área y parada de emergencia",
+  "titulo_curto": "Antes de encender",
+  "minutos": 15,
+  "lead": "Un brazo industrial se queda donde está cuando pierde energía; un humanoide cae. Por eso la primera clase de operar un robot de verdad no tiene código de control: tiene un checklist de 12 ítems que llenas, firmas y verificas por script antes de cualquier sesión. Las clases 2 a 7 ensayan cada ítem en el simulador.",
+  "objetivo": "llenar el checklist de 12 ítems antes de encender un humanoide: área, personas, pórtico, parada, caída, software y robot.",
+  "competencias": [
+    "preparar-a-area-de-teste",
+    "definir-a-parada-segura",
+    "conferir-o-checklist-por-script"
+  ],
+  "aprende": [
+    {
+      "icone": "escudo",
+      "t": "Por qué la parada de un humanoide es amortiguar, no cortar la energía"
+    },
+    {
+      "icone": "portao",
+      "t": "Pórtico y elástico en la primera prueba, con los pies fuera del suelo"
+    },
+    {
+      "icone": "lista",
+      "t": "Los 12 ítems del checklist y quién firma cada uno"
+    },
+    {
+      "icone": "lupa",
+      "t": "Lo que dice la norma en oct/2026, y lo que todavía no dice"
+    }
+  ],
+  "hero_alt": "Área de pruebas de un laboratorio con un cuadrado de cinta amarilla en el suelo, un pórtico de acero vacío con correas, un botón rojo de parada en un pedestal y un portapapeles con checklist.",
+  "secoes": [
+    {
+      "tipo": "diagrama",
+      "titulo": "Del laboratorio vacío al robot encendido",
+      "sub": "Haz clic en cada escalón. Solo se sube con el anterior verificado.",
+      "estilo": "escada",
+      "nos": [
+        {
+          "icone": "alvo",
+          "titulo": "Área",
+          "sub": "zona marcada",
+          "detalhe": "Zona de exclusión marcada en el suelo, piso plano y seco, sin cables sueltos. La distancia es decisión del análisis de riesgo de tu laboratorio: la página del G1 solo dice que mantengas una distancia segura de las personas.",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "ítems 1 y 2"
+            }
+          ]
+        },
+        {
+          "icone": "usuario",
+          "titulo": "Personas",
+          "sub": "fuera de la zona",
+          "detalhe": "Nadie dentro de la zona con el robot encendido, y quien está en la sala conoce el procedimiento. Una persona opera, otra se queda con la parada.",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "ítem 3"
+            }
+          ]
+        },
+        {
+          "icone": "portao",
+          "titulo": "Pórtico",
+          "sub": "pies fuera del suelo",
+          "forte": true,
+          "detalhe": "La primera prueba es con el robot suspendido en el pórtico o en el elástico, como en el flujo de implantación de unitree_rl_lab. En el simulador de las próximas clases, el elástico virtual de unitree_mujoco cumple ese papel.",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "ítems 4 y 5"
+            }
+          ]
+        },
+        {
+          "icone": "escudo",
+          "titulo": "Parada",
+          "sub": "amortiguar",
+          "detalhe": "La parada de emergencia queda al alcance de quien opera, se prueba antes de cada sesión, y está escrito qué hace. En un humanoide, cortar todo derriba al robot: la parada lleva a amortiguación.",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "ítems 6 y 7"
+            }
+          ]
+        },
+        {
+          "icone": "chip",
+          "titulo": "Software",
+          "sub": "clases 4 y 5",
+          "detalhe": "Detector de caída por la IMU, watchdog del comando, límites de posición y torque, rampa en el primer comando, el mismo código ya probado en el simulador y registro activado.",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "ítems 8 a 11"
+            }
+          ]
+        },
+        {
+          "icone": "robo",
+          "titulo": "Encender",
+          "sub": "ítem 12",
+          "detalhe": "Batería cargada y temperatura de los motores leída antes de empezar. Solo entonces el robot sale del pórtico, un escalón a la vez (clase 8).",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "ítem 12"
+            }
+          ]
+        }
+      ],
+      "legenda": "Los ítems 8 a 11 los ensayas en el simulador en las clases 4, 5 y 7; el ítem 5 es la escalera de la clase 8."
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Tres ideas antes del checklist",
+      "sub": "Haz clic en cada una.",
+      "passos": [
+        {
+          "titulo": "Se cae",
+          "sub": "estabilidad activa",
+          "texto": [
+            "Un humanoide se mantiene de pie porque el control corrige el equilibrio todo el tiempo. Sin energía o sin control, cae.",
+            "Por eso la parada no puede ser solo cortar la energía sin pensar en la caída. En el bajo nivel, la parada segura es amortiguación: rigidez cero y un poco de amortiguación en los motores, con el robot suspendido o en un área preparada."
+          ],
+          "exemplo": {
+            "rot": "En el SDK del G1",
+            "texto": "Alto nivel: LocoClient.Damp() y ZeroTorque(). Bajo nivel: cada motor con kp = 0 y kd > 0 (clase 4)."
+          }
+        },
+        {
+          "titulo": "Suspendido primero",
+          "sub": "pórtico",
+          "texto": [
+            "La primera vez que un código tuyo comanda el robot, los pies no tocan el suelo. El flujo de implantación de unitree_rl_lab usa elástico o suspensión antes de soltar al robot.",
+            "El ejemplo oficial de bajo nivel del G1 abre con un aviso para asegurar que no hay obstáculos alrededor y lleva al robot a la pose inicial en una rampa de 3 s."
+          ]
+        },
+        {
+          "titulo": "Norma",
+          "sub": "qué existe",
+          "texto": [
+            "Según la investigación del curso vla-v72 (oct/2026), las ISO 10218-1 y 10218-2 de 2025, de robots industriales, están publicadas. La ISO 25785-1, que trata de robots móviles con estabilidad activa (humanoides incluidos), sigue en borrador (CD), sin publicar.",
+            "O sea: nadie puede decir que un humanoide está certificado en ella. Este checklist no es una certificación; el análisis de riesgo es de tu laboratorio."
+          ],
+          "exemplo": {
+            "rot": "Quién es el dueño",
+            "texto": "Normas y AI Act: clase 8 del curso vla-v72. Aquí queda el procedimiento de operación."
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "El checklist y el verificador",
+      "sub": "El verificador solo mira el llenado: quien decide si el ítem está hecho es quien firma. Corre con el Python del sistema, sin instalar nada.",
+      "blocos": [
+        {
+          "rot": "Terminal · descargar el modelo y verificar",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; mkdir -p $F && cd $F\n[ -d operar ] || git clone -q --depth 1 https://github.com/inematds/formacao-fth-operar-v72 operar\n[ -f checklist.yaml ] || cp operar/kit/checklist-modelo.yaml checklist.yaml\npython3 operar/kit/conferir_checklist.py checklist.yaml; echo \"saída: $?\""
+        },
+        {
+          "rot": "Archivo · kit/checklist-modelo.yaml",
+          "icone": "arquivo",
+          "conteudo": "# Checklist antes de ligar um humanoide — FTH 4 · Operar um humanoide real (19/10/2026)\n# Copie para ~/fth/checklist.yaml e preencha \"conferido\" de cada item com quem conferiu e quando\n# (ex.: \"Ana, 20/10/2026\"). Item que não se aplica: escreva \"não se aplica: <motivo>\".\n# Este arquivo NÃO é certificação. A ISO 25785-1 (humanoides) segue em rascunho em out/2026;\n# a análise de risco do seu laboratório é sua (normas: curso vla-v72, aula 8).\n- id: 1\n  grupo: área\n  item: Zona de exclusão marcada no chão; a distância foi decidida pelo responsável e está escrita\n  conferido: \"\"\n- id: 2\n  grupo: área\n  item: Piso plano e seco, sem cabos soltos nem objetos dentro da zona\n  conferido: \"\"\n- id: 3\n  grupo: pessoas\n  item: Ninguém dentro da zona com o robô ligado; quem está na sala conhece o procedimento\n  conferido: \"\"\n- id: 4\n  grupo: pórtico\n  item: Primeiro teste com o robô suspenso no pórtico ou elástico, pés fora do chão\n  conferido: \"\"\n- id: 5\n  grupo: pórtico\n  item: Passagem para o chão só depois do degrau suspenso aprovado (escada da aula 8)\n  conferido: \"\"\n- id: 6\n  grupo: parada\n  item: Parada de emergência ao alcance do operador e testada antes de cada sessão\n  conferido: \"\"\n- id: 7\n  grupo: parada\n  item: Está escrito o que a parada faz (amortecimento, não corte seco) e quem pode acioná-la\n  conferido: \"\"\n- id: 8\n  grupo: queda\n  item: Detector de queda pela IMU ligado, com o limiar anotado, levando a amortecimento\n  conferido: \"\"\n- id: 9\n  grupo: software\n  item: Watchdog do comando ligado (comando velho leva a amortecimento)\n  conferido: \"\"\n- id: 10\n  grupo: software\n  item: Limites de posição e de torque aplicados e rampa no primeiro comando\n  conferido: \"\"\n- id: 11\n  grupo: software\n  item: Mesmo código e mesmo commit já testados no simulador do fabricante, com o registro (MCAP) ligado\n  conferido: \"\"\n- id: 12\n  grupo: robô\n  item: Bateria carregada e temperatura dos motores lida antes de começar\n  conferido: \"\""
+        },
+        {
+          "rot": "Terminal · verificar después de rellenar",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F\npython3 operar/kit/conferir_checklist.py checklist.yaml; echo \"saída: $?\""
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Salida capturada (19/10/2026)",
+            "html": "<pre>12 itens, 0 em branco\nsaída: 0</pre><p>Con los 12 ítems firmados, el verificador sale con código 0. Un ítem que no aplica no se borra: escribe \"não se aplica\" y el motivo.</p>"
+          },
+          {
+            "rot": "Antes de rellenar",
+            "html": "<pre>12 itens, 12 em branco (ids: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)\nsaída: 1</pre><p>El modelo recién copiado reprueba: 12 en blanco y código 1. Es el criterio fallando antes del trabajo.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Práctica",
+      "sub": "Escribir, firmar y verificar.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Rellenar el checklist",
+          "min": "15 min",
+          "texto": "Corre el primer bloque, abre ~/fth/checklist.yaml y rellena \"conferido\" de cada ítem con quién lo verificó y la fecha. ¿Sin laboratorio? Rellénalo como plan del laboratorio que usarías y escribe \"plan\" al frente.",
+          "pronto": "<code>python3 operar/kit/conferir_checklist.py checklist.yaml; echo \"saída: $?\"</code> → <code>12 itens, 0 em branco</code> y <code>saída: 0</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Qué hace tu parada",
+          "min": "10 min",
+          "texto": "En el ítem 7, escribe en una línea lo que hace la parada en tu robot (amortiguar, no cortar en seco) y quién puede accionarla. Luego borra el \"conferido\" de un ítem cualquiera y corre el verificador de nuevo.",
+          "pronto": "el verificador deja de mostrar <code>0 em branco</code> y sale con <code>saída: 1</code>; al rellenarlo de nuevo, vuelve a <code>saída: 0</code>."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Prueba de la clase",
+      "sub": "La explicación aparece después de tu respuesta.",
+      "perguntas": [
+        {
+          "p": "¿Por qué la parada de emergencia de un humanoide no debe ser solo cortar la energía?",
+          "opcoes": [
+            "Porque cortar la energía borra los registros de la sesión.",
+            "Porque el fabricante prohíbe apagar el robot mientras está de pie.",
+            "Porque sin energía se cae: la parada lleva a amortiguación.",
+            "Porque la batería de litio se daña cuando se apaga de repente."
+          ],
+          "certa": 2,
+          "explica": "Un humanoide tiene estabilidad activa. Sin energía o control, se cae; la parada segura amortigua los motores con el robot suspendido o en un área preparada.",
+          "ref": "passos",
+          "cert": true
+        },
+        {
+          "p": "¿Cuál es la situación de la ISO 25785-1 en oct/2026, según la investigación de la formación?",
+          "opcoes": [
+            "En borrador (CD): nadie certifica un humanoide en ella.",
+            "Publicada en 2025 junto con la ISO 10218.",
+            "Revocada en 2025 y sustituida por la ISO 10218-2:2025.",
+            "Publicada solo en China, para robots de servicio doméstico."
+          ],
+          "certa": 0,
+          "explica": "La 25785-1 trata de robots móviles con estabilidad activa y sigue en borrador. Las 10218-1/-2:2025 (robots industriales) están publicadas. El dueño del tema es vla-v72, clase 8.",
+          "ref": "passos"
+        },
+        {
+          "p": "El verificador dio \"12 itens, 0 em branco\". ¿Qué garantiza eso?",
+          "opcoes": [
+            "Que el laboratorio está certificado para humanoides.",
+            "Que el robot puede pasar del pórtico directo al suelo.",
+            "Que el watchdog y el detector de caídas están probados.",
+            "Solo que todos los ítems tienen firma y fecha."
+          ],
+          "certa": 3,
+          "explica": "El script verifica que esté completado. Quien garantiza el contenido es quien firma; el ensayo de cada ítem de software llega en las clases 4, 5 y 7.",
+          "ref": "codigo"
+        },
+        {
+          "p": "¿Dónde queda el robot en la primera prueba con un código nuevo?",
+          "opcoes": [
+            "En el suelo, con el control remoto en la mano.",
+            "Suspendido en el pórtico, con los pies fuera del suelo.",
+            "Acostado en el tapete, con los motores apagados.",
+            "En cualquier lugar, si el código pasó en el simulador."
+          ],
+          "certa": 1,
+          "explica": "Suspendido primero: es lo que hace el flujo de unitree_rl_lab antes de soltar el robot. Pasar en el simulador es el escalón anterior, no reemplaza el pórtico.",
+          "ref": "diagrama"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "En tres frases",
+      "itens": [
+        {
+          "t": "Cae",
+          "texto": "Sin control el humanoide cae: la parada amortigua, no corta en seco."
+        },
+        {
+          "t": "Suspendido",
+          "texto": "El código nuevo empieza con el robot en el pórtico, con los pies fuera del suelo."
+        },
+        {
+          "t": "Checklist",
+          "texto": "12 ítems firmados y verificados por script antes de cada sesión."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir más allá",
+      "links": [
+        {
+          "t": "Unitree G1: página oficial (avisos de seguridad)",
+          "href": "https://www.unitree.com/g1",
+          "icone": "robo"
+        },
+        {
+          "t": "unitree_rl_lab: entrenamiento, sim2sim e implantación del G1",
+          "href": "https://github.com/unitreerobotics/unitree_rl_lab",
+          "icone": "git"
+        },
+        {
+          "t": "Normas y AI Act para robots: curso vla-v72",
+          "href": "https://inematds.github.io/vla-v72/es/",
+          "icone": "escudo"
+        },
+        {
+          "t": "Personas junto a robots: curso segrobot",
+          "href": "https://inematds.github.io/segrobot/",
+          "icone": "usuario"
+        }
+      ]
+    }
+  ]
+}

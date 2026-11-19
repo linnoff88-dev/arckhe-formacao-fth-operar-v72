@@ -1,0 +1,371 @@
+{
+  "slug": "implantacao",
+  "num": 8,
+  "menu": "Plan",
+  "titulo": "El plan de implantación de tu laboratorio",
+  "titulo_curto": "Plan de implantación",
+  "minutos": 20,
+  "lead": "La escalera del curso 2 se vuelve procedimiento: simulador del fabricante, sim2sim, suspendido, suelo. En esta última lección de la formación escribes el plan de tu laboratorio en cuatro niveles, cada uno con criterio para pasar y condición de parada, lo verificas con un script y cierras la FTH con el mapa de lo que montaste en los cinco cursos.",
+  "objetivo": "escribir el plan de implantación del laboratorio en 4 niveles, cada uno con criterio para pasar y condición de parada.",
+  "competencias": [
+    "planejar-a-implantacao-em-degraus",
+    "definir-criterio-e-parada",
+    "ligar-os-cinco-cursos"
+  ],
+  "aprende": [
+    {
+      "icone": "portao",
+      "t": "La escalera aplicada al robot: 4 escalones, ninguno omitido"
+    },
+    {
+      "icone": "check",
+      "t": "Criterio para pasar = comando y salida, o medida y límite"
+    },
+    {
+      "icone": "x",
+      "t": "Condición de parada escrita antes, no decidida en el momento"
+    },
+    {
+      "icone": "robo",
+      "t": "El mapa de la formación: lo que dejó cada curso en tu banco de trabajo"
+    }
+  ],
+  "hero_alt": "Laboratorio oscuro organizado en secuencia: monitor con un robot en simulación, robot suspendido en un pórtico y un área de pruebas marcada con cinta amarilla en el piso.",
+  "secoes": [
+    {
+      "tipo": "diagrama",
+      "titulo": "La escalera de implantación",
+      "sub": "Haz clic en cada escalón. Si reprueba, vuelves uno.",
+      "estilo": "escada",
+      "nos": [
+        {
+          "icone": "play",
+          "titulo": "Simulador",
+          "sub": "del fabricante",
+          "detalhe": "El mismo código de las clases 2 a 7 contra el unitree_mujoco: estado, rampa, watchdog, caída y registro. Criterio típico: los \"listo cuando\" de este curso.",
+          "itens": [
+            {
+              "icone": "terminal",
+              "t": "clases 2 a 7"
+            }
+          ]
+        },
+        {
+          "icone": "camadas",
+          "titulo": "Sim2sim",
+          "sub": "otro motor",
+          "detalhe": "La policy validada en un segundo simulador antes del robot: el flujo oficial del unitree_rl_lab entrena en Isaac Lab y verifica en el unitree_mujoco. La compuerta sim2sim es del curso 2.",
+          "itens": [
+            {
+              "icone": "portao",
+              "t": "curso 2, clase 6"
+            }
+          ]
+        },
+        {
+          "icone": "portao",
+          "titulo": "Suspendido",
+          "sub": "pórtico",
+          "forte": true,
+          "detalhe": "Robot real colgado, con los pies fuera del piso, con la misma rampa, los mismos límites y el mismo watchdog. Checklist de la clase 1 firmado antes.",
+          "itens": [
+            {
+              "icone": "escudo",
+              "t": "checklist firmado"
+            }
+          ]
+        },
+        {
+          "icone": "robo",
+          "titulo": "Piso",
+          "sub": "elástico flojo",
+          "detalhe": "Primeros pasos en el piso, con el elástico aún puesto y flojo, zona aislada, detector de caída y registro activados. Cualquier caída: detente, inspecciona, vuelve al nivel suspendido.",
+          "itens": [
+            {
+              "icone": "x",
+              "t": "caída = vuelves un escalón"
+            }
+          ]
+        }
+      ],
+      "legenda": "La escalera es la del curso 2 (dueño del tema); aquí gana nombres, criterios y quién firma."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "El plan y el verificador",
+      "sub": "Copia el modelo, completa los corchetes y verifica. El verificador exige 4 escalones, cada uno con criterio y condición de parada, y ningún campo abierto.",
+      "blocos": [
+        {
+          "rot": "Terminal · copiar el modelo y verificar",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F\n[ -f plano.md ] || cp operar/kit/plano-modelo.md plano.md\npython3 operar/kit/conferir_plano.py plano.md; echo \"saída: $?\""
+        },
+        {
+          "rot": "Archivo · kit/plano-modelo.md",
+          "icone": "arquivo",
+          "conteudo": "# Plano de implantação — [nome do laboratório] · [robô e versão]\n\nResponsável: [nome] · Data: [dd/mm/aaaa] · Checklist da aula 1: [caminho do checklist.yaml]\n\n## Degrau 1 · Simulador do fabricante\n- Ensaio: [o que roda no unitree_mujoco ou equivalente]\n- Critério para passar: [comando → saída esperada]\n- Parar se: [o que reprova o degrau]\n\n## Degrau 2 · Sim2sim\n- Ensaio: [a mesma política num segundo simulador]\n- Critério para passar: [comando → saída esperada]\n- Parar se: [o que reprova o degrau]\n\n## Degrau 3 · Suspenso no pórtico\n- Ensaio: [robô real pendurado, pés fora do chão]\n- Critério para passar: [o que você mede e o limite]\n- Parar se: [o que reprova o degrau]\n\n## Degrau 4 · No chão, com elástico folgado\n- Ensaio: [primeiros passos no chão, zona isolada]\n- Critério para passar: [o que você mede e o limite]\n- Parar se: [o que reprova o degrau]\n\n## Registro e revisão\n- Onde ficam os registros (MCAP): [pasta]\n- Quem revisa antes do próximo degrau: [nome]"
+        },
+        {
+          "rot": "Terminal · verificar después de rellenar",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F\npython3 operar/kit/conferir_plano.py plano.md; echo \"saída: $?\""
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Salida capturada (19/10/2026)",
+            "html": "<pre>4 degraus, 4 critérios, 4 condições de parada, 0 campos por preencher\nok\nsaída: 0</pre><p>Plan de un laboratorio de ejemplo, completado: 4 escalones, 4 criterios, 4 condiciones de parada.</p>"
+          },
+          {
+            "rot": "Antes de rellenar",
+            "html": "<pre>4 degraus, 0 critérios, 0 condições de parada, 19 campos por preencher\nincompleto\nsaída: 1</pre><p>El modelo recién copiado reprueba con 19 campos abiertos y código 1.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Práctica",
+      "sub": "El plan que llevas al laboratorio.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Tu plan",
+          "min": "25 min",
+          "texto": "Completa ~/fth/plano.md para tu laboratorio (o el que usarías). Usa como criterio de los escalones 1 y 2 comandos y salidas que ya ejecutaste en esta formación.",
+          "pronto": "<code>python3 operar/kit/conferir_plano.py plano.md; echo \"saída: $?\"</code> → <code>ok</code> y <code>saída: 0</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Revisión cruzada",
+          "min": "10 min",
+          "texto": "Intercambia el plan con otra persona y pídele que señale un criterio que no se pueda medir. Reescribe hasta que sea comando y salida, o medida y límite.",
+          "pronto": "el verificador sigue en <code>ok</code> y cada \"Critério para passar\" tiene un número o una salida literal."
+        }
+      ]
+    },
+    {
+      "tipo": "mapa",
+      "titulo": "Lo que armaste en la formación",
+      "sub": "Cuatro entregas de este curso. Haz clic en un escalón para ver el \"listo cuando\".",
+      "degraus": [
+        {
+          "aula": "antes-de-ligar",
+          "icone": "lista",
+          "quando": "Clase 1",
+          "titulo": "Checklist",
+          "sub": "12 ítems",
+          "saida": "Checklist firmado y verificado.",
+          "passo": "Área, personas, pórtico, parada, caída, software y robot: 12 ítems con quién verificó y cuándo."
+        },
+        {
+          "aula": "estado",
+          "icone": "terminal",
+          "quando": "Clases 2–3",
+          "titulo": "Banco de pruebas",
+          "sub": "SDK + DDS",
+          "saida": "Simulador y SDK fijados; estado leído y medido.",
+          "passo": "unitree_mujoco, SDK y CycloneDDS 0.10.2 en ~/fth, con la tasa medida en lugar de memorizada."
+        },
+        {
+          "aula": "queda",
+          "icone": "escudo",
+          "quando": "Clases 4–5",
+          "titulo": "Protecciones",
+          "sub": "rampa, watchdog, caída",
+          "saida": "Comando con límite, rampa, watchdog y detector.",
+          "passo": "Las tres protecciones del comando y el detector de caída, medidos en el simulador."
+        },
+        {
+          "aula": "implantacao",
+          "icone": "portao",
+          "quando": "Clases 6–8",
+          "titulo": "Implantación",
+          "sub": "ROS 2, registro, plan",
+          "saida": "Contenedor, MCAP y plan en 4 escalones.",
+          "passo": "ROS 2 del robot aislado, sesión grabada y el plan que lleva al robot del simulador al piso."
+        }
+      ],
+      "resultado": {
+        "titulo": "Al final de la formación",
+        "texto": "Del cuerpo en el MJCF al robot en el piso, cada paso con comando y salida que tú verificaste.",
+        "total": "8 clases"
+      },
+      "rolagem_fim": {
+        "titulo": "El curso completo",
+        "texto": "Cuatro entregas en secuencia. Los cursos 0 a 3 dan la política y el cuerpo; este da el procedimiento para llevarlos al robot."
+      },
+      "legenda": "Sin el checklist de la clase 1, ningún escalón con el robot real empieza."
+    },
+    {
+      "tipo": "gerador",
+      "titulo": "Genera tu plan de estudio con fechas",
+      "sub": "Elige la fecha de inicio y cuánto tiempo tienes por semana. El plan lista las prácticas de cada clase.",
+      "curso": "FTH 4 · Operar un humanoide real",
+      "horas_padrao": 3,
+      "degraus": [
+        {
+          "titulo": "Clase 1 · Checklist antes de encender",
+          "aula": "antes-de-ligar"
+        },
+        {
+          "titulo": "Clase 2 · DDS, SDK y niveles",
+          "aula": "arquitetura"
+        },
+        {
+          "titulo": "Clase 3 · Leer el estado",
+          "aula": "estado"
+        },
+        {
+          "titulo": "Clase 4 · Bajo nivel seguro",
+          "aula": "baixo-nivel"
+        },
+        {
+          "titulo": "Clase 5 · Detectar la caída",
+          "aula": "queda"
+        },
+        {
+          "titulo": "Clase 6 · ROS 2 en contenedor",
+          "aula": "ros2"
+        },
+        {
+          "titulo": "Clase 7 · Grabar la sesión",
+          "aula": "registro"
+        },
+        {
+          "titulo": "Clase 8 · Plan de implantación",
+          "aula": "implantacao"
+        }
+      ],
+      "txt": {
+        "titulo": "Plan — FTH 4 · Operar un humanoide real",
+        "inicio": "Inicio",
+        "ritmo": "Ritmo",
+        "termino": "Fin previsto",
+        "ate": "hasta",
+        "pronto": "listo cuando",
+        "semanas": "semanas",
+        "travou": "## Lo que se trabó y la regla que creé",
+        "h": "h por semana",
+        "exs": "ejercicios"
+      }
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Prueba de la clase",
+      "sub": "La explicación aparece después de tu respuesta.",
+      "perguntas": [
+        {
+          "p": "¿Cuál es el orden de la escalera de implantación?",
+          "opcoes": [
+            "Piso, suspendido, simulador y sim2sim al final.",
+            "Sim2sim, piso, simulador y suspendido.",
+            "Simulador, piso con elástico y suspendido al final.",
+            "Simulador, sim2sim, suspendido y piso."
+          ],
+          "certa": 3,
+          "explica": "Del más barato y seguro al más caro y riesgoso. Si repruebas en un escalón, vuelves uno.",
+          "ref": "diagrama",
+          "cert": true
+        },
+        {
+          "p": "¿Cuál de estos es un buen \"criterio para pasar\"?",
+          "opcoes": [
+            "\"Que el robot parezca estable.\"",
+            "\"rampa.py → 0 juntas por encima del límite y watchdog activado.\"",
+            "\"Que todo el equipo acuerde, en una reunión, que el robot está bien para seguir.\"",
+            "\"Ejecutar durante bastante tiempo sin problema.\""
+          ],
+          "certa": 1,
+          "explica": "Un criterio verificable es un comando y su salida, o una medida y un límite. \"Parecer\" y \"bastante\" no se pueden comprobar.",
+          "ref": "codigo"
+        },
+        {
+          "p": "El robot cayó en el escalón \"suelo\". ¿Qué manda el plan?",
+          "opcoes": [
+            "Detener, inspeccionar y volver al escalón suspendido.",
+            "Levantar el robot y continuar la sesión.",
+            "Subir el umbral del detector de caídas para que no se dispare de nuevo.",
+            "Pasar al siguiente robot de la cola."
+          ],
+          "certa": 0,
+          "explica": "La condición de parada se escribe antes. Una caída en el suelo lleva a la inspección y a volver al escalón suspendido, con el registro de la sesión.",
+          "ref": "diagrama"
+        },
+        {
+          "p": "¿Por qué la condición de parada va escrita en el plan, antes de la sesión?",
+          "opcoes": [
+            "Porque el verificador exige un texto largo.",
+            "Porque el fabricante exige el plan para liberar el SDK.",
+            "Porque decidir parar en el momento, bajo presión, falla.",
+            "Porque el simulador lee el plan y se detiene solo."
+          ],
+          "certa": 2,
+          "explica": "En el momento de la prueba, la tentación es seguir. Escrita antes y firmada, la parada se vuelve regla.",
+          "ref": "codigo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "En tres frases",
+      "itens": [
+        {
+          "t": "Escalera",
+          "texto": "Simulador, sim2sim, suspendido y suelo, sin saltarse escalones."
+        },
+        {
+          "t": "Criterio",
+          "texto": "Cada escalón se supera con un comando y su salida, o con una medida y un límite."
+        },
+        {
+          "t": "Parada",
+          "texto": "Escrita antes; una caída lleva de vuelta al escalón suspendido."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "La formación completa",
+      "links": [
+        {
+          "t": "FTH 0 · El cuerpo del humanoide",
+          "href": "https://inematds.github.io/formacao-fth-anatomia-v72/es/",
+          "icone": "robo"
+        },
+        {
+          "t": "FTH 1 · Enseñar a caminar (locomoción por RL)",
+          "href": "https://inematds.github.io/formacao-fth-locomocao-v72/es/",
+          "icone": "robo"
+        },
+        {
+          "t": "FTH 2 · Del simulador al suelo (sim-to-real)",
+          "href": "https://inematds.github.io/formacao-fth-sim2real-v72/es/",
+          "icone": "robo"
+        },
+        {
+          "t": "FTH 3 · Cuerpo completo: imitar, teleoperar y obedecer",
+          "href": "https://inematds.github.io/formacao-fth-corpo-inteiro-v72/es/",
+          "icone": "robo"
+        },
+        {
+          "t": "FTH 4 · Operar un humanoide real (este curso)",
+          "href": "https://inematds.github.io/formacao-fth-operar-v72/es/",
+          "icone": "robo"
+        },
+        {
+          "t": "VLA: robots que ven, entienden y actúan",
+          "href": "https://inematds.github.io/vla-v72/es/",
+          "icone": "cerebro"
+        },
+        {
+          "t": "Robótica desde cero: curso robot",
+          "href": "https://inematds.github.io/robot/",
+          "icone": "robo"
+        }
+      ]
+    }
+  ]
+}

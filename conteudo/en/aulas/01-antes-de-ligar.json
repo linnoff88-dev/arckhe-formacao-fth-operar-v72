@@ -1,0 +1,313 @@
+{
+  "slug": "antes-de-ligar",
+  "num": 1,
+  "menu": "Before",
+  "titulo": "Before powering on: gantry, area and emergency stop",
+  "titulo_curto": "Before powering on",
+  "minutos": 15,
+  "lead": "An industrial arm stays where it is when it loses power; a humanoid falls. That is why the first lesson in operating a real robot has no control code: it has a 12-item checklist that you fill in, sign, and check by script before any session. Lessons 2 to 7 rehearse each item in the simulator.",
+  "objetivo": "fill in the 12-item checklist before powering on a humanoid: area, people, gantry, stop, fall, software, and robot.",
+  "competencias": [
+    "preparar-a-area-de-teste",
+    "definir-a-parada-segura",
+    "conferir-o-checklist-por-script"
+  ],
+  "aprende": [
+    {
+      "icone": "escudo",
+      "t": "Why a humanoid's stop is to damp, not to cut the power"
+    },
+    {
+      "icone": "portao",
+      "t": "Gantry and elastic band on the first test, feet off the ground"
+    },
+    {
+      "icone": "lista",
+      "t": "The 12 checklist items and who signs each one"
+    },
+    {
+      "icone": "lupa",
+      "t": "What the standard says in Oct/2026, and what it still doesn't say"
+    }
+  ],
+  "hero_alt": "A lab test area with a square of yellow tape on the floor, an empty steel gantry with straps, a red stop button on a pedestal, and a clipboard with a checklist.",
+  "secoes": [
+    {
+      "tipo": "diagrama",
+      "titulo": "From the empty lab to the powered-on robot",
+      "sub": "Click each step. You only move up once the previous one is checked.",
+      "estilo": "escada",
+      "nos": [
+        {
+          "icone": "alvo",
+          "titulo": "Area",
+          "sub": "marked zone",
+          "detalhe": "Exclusion zone marked on the floor, flat and dry floor, no loose cables. The distance is a decision for your lab's risk analysis: the G1 page only says to keep a safe distance from people.",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "items 1 and 2"
+            }
+          ]
+        },
+        {
+          "icone": "usuario",
+          "titulo": "People",
+          "sub": "outside the zone",
+          "detalhe": "Nobody inside the zone with the robot powered on, and everyone in the room knows the procedure. One person operates, another holds the stop.",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "item 3"
+            }
+          ]
+        },
+        {
+          "icone": "portao",
+          "titulo": "Gantry",
+          "sub": "feet off the ground",
+          "forte": true,
+          "detalhe": "The first test is with the robot suspended on the gantry or the elastic band, as in the unitree_rl_lab deployment flow. In the simulator in the next lessons, the virtual elastic band of unitree_mujoco plays this role.",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "items 4 and 5"
+            }
+          ]
+        },
+        {
+          "icone": "escudo",
+          "titulo": "Stop",
+          "sub": "damp",
+          "detalhe": "The emergency stop is within reach of whoever operates, is tested before each session, and it is written down what it does. On a humanoid, cutting everything makes the robot fall: the stop leads to damping.",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "items 6 and 7"
+            }
+          ]
+        },
+        {
+          "icone": "chip",
+          "titulo": "Software",
+          "sub": "lessons 4 and 5",
+          "detalhe": "Fall detector via the IMU, command watchdog, position and torque limits, ramp on the first command, the same code already tested in the simulator, and logging on.",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "items 8 to 11"
+            }
+          ]
+        },
+        {
+          "icone": "robo",
+          "titulo": "Power on",
+          "sub": "item 12",
+          "detalhe": "Battery charged and motor temperature read before starting. Only then does the robot leave the gantry, one step at a time (lesson 8).",
+          "itens": [
+            {
+              "icone": "check",
+              "t": "item 12"
+            }
+          ]
+        }
+      ],
+      "legenda": "You rehearse items 8 to 11 in the simulator in lessons 4, 5, and 7; item 5 is the ladder in lesson 8."
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Three ideas before the checklist",
+      "sub": "Click each one.",
+      "passos": [
+        {
+          "titulo": "It falls",
+          "sub": "active stability",
+          "texto": [
+            "A humanoid stays upright because the controller corrects its balance all the time. With no power or no control, it falls.",
+            "That is why the stop can't be just cutting the power without thinking about the fall. At the low level, the safe stop is damping: zero stiffness and a little damping in the motors, with the robot suspended or in a prepared area."
+          ],
+          "exemplo": {
+            "rot": "In the G1 SDK",
+            "texto": "High level: LocoClient.Damp() and ZeroTorque(). Low level: each motor with kp = 0 and kd > 0 (lesson 4)."
+          }
+        },
+        {
+          "titulo": "Suspended first",
+          "sub": "gantry",
+          "texto": [
+            "The first time your code commands the robot, its feet are off the ground. The unitree_rl_lab deployment flow uses an elastic band or suspension before it lets the robot go.",
+            "The official low-level G1 example opens with a warning to make sure there are no obstacles around, and it brings the robot to its starting pose over a 3 s ramp."
+          ]
+        },
+        {
+          "titulo": "Standard",
+          "sub": "what exists",
+          "texto": [
+            "According to the vla-v72 course research (Oct 2026), ISO 10218-1 and 10218-2 from 2025, for industrial robots, are published. ISO 25785-1, which covers mobile robots with active stability (humanoids included), is still a draft (CD) and has not been published.",
+            "In other words: nobody can say a humanoid is certified under it. This checklist is not a certification; the risk analysis belongs to your lab."
+          ],
+          "exemplo": {
+            "rot": "Who owns it",
+            "texto": "Standards and the AI Act: lesson 8 of the vla-v72 course. Here you get the operating procedure."
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "The checklist and the checker",
+      "sub": "The checker only looks at what has been filled in: whoever signs decides whether the item is done. It runs with the system Python, with nothing to install.",
+      "blocos": [
+        {
+          "rot": "Terminal · download the template and check",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; mkdir -p $F && cd $F\n[ -d operar ] || git clone -q --depth 1 https://github.com/inematds/formacao-fth-operar-v72 operar\n[ -f checklist.yaml ] || cp operar/kit/checklist-modelo.yaml checklist.yaml\npython3 operar/kit/conferir_checklist.py checklist.yaml; echo \"saída: $?\""
+        },
+        {
+          "rot": "File · kit/checklist-modelo.yaml",
+          "icone": "arquivo",
+          "conteudo": "# Checklist antes de ligar um humanoide — FTH 4 · Operar um humanoide real (19/10/2026)\n# Copie para ~/fth/checklist.yaml e preencha \"conferido\" de cada item com quem conferiu e quando\n# (ex.: \"Ana, 20/10/2026\"). Item que não se aplica: escreva \"não se aplica: <motivo>\".\n# Este arquivo NÃO é certificação. A ISO 25785-1 (humanoides) segue em rascunho em out/2026;\n# a análise de risco do seu laboratório é sua (normas: curso vla-v72, aula 8).\n- id: 1\n  grupo: área\n  item: Zona de exclusão marcada no chão; a distância foi decidida pelo responsável e está escrita\n  conferido: \"\"\n- id: 2\n  grupo: área\n  item: Piso plano e seco, sem cabos soltos nem objetos dentro da zona\n  conferido: \"\"\n- id: 3\n  grupo: pessoas\n  item: Ninguém dentro da zona com o robô ligado; quem está na sala conhece o procedimento\n  conferido: \"\"\n- id: 4\n  grupo: pórtico\n  item: Primeiro teste com o robô suspenso no pórtico ou elástico, pés fora do chão\n  conferido: \"\"\n- id: 5\n  grupo: pórtico\n  item: Passagem para o chão só depois do degrau suspenso aprovado (escada da aula 8)\n  conferido: \"\"\n- id: 6\n  grupo: parada\n  item: Parada de emergência ao alcance do operador e testada antes de cada sessão\n  conferido: \"\"\n- id: 7\n  grupo: parada\n  item: Está escrito o que a parada faz (amortecimento, não corte seco) e quem pode acioná-la\n  conferido: \"\"\n- id: 8\n  grupo: queda\n  item: Detector de queda pela IMU ligado, com o limiar anotado, levando a amortecimento\n  conferido: \"\"\n- id: 9\n  grupo: software\n  item: Watchdog do comando ligado (comando velho leva a amortecimento)\n  conferido: \"\"\n- id: 10\n  grupo: software\n  item: Limites de posição e de torque aplicados e rampa no primeiro comando\n  conferido: \"\"\n- id: 11\n  grupo: software\n  item: Mesmo código e mesmo commit já testados no simulador do fabricante, com o registro (MCAP) ligado\n  conferido: \"\"\n- id: 12\n  grupo: robô\n  item: Bateria carregada e temperatura dos motores lida antes de começar\n  conferido: \"\""
+        },
+        {
+          "rot": "Terminal · check after filling in",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F\npython3 operar/kit/conferir_checklist.py checklist.yaml; echo \"saída: $?\""
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Captured output (10/19/2026)",
+            "html": "<pre>12 itens, 0 em branco\nsaída: 0</pre><p>With all 12 items signed, the checker exits with code 0. An item that does not apply is not deleted: write \"não se aplica\" and the reason.</p>"
+          },
+          {
+            "rot": "Before filling in",
+            "html": "<pre>12 itens, 12 em branco (ids: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)\nsaída: 1</pre><p>The freshly copied template fails: 12 blank and code 1. This is the criterion failing before the work starts.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Practice",
+      "sub": "Write, sign, and check.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Fill in the checklist",
+          "min": "15 min",
+          "texto": "Run the first block, open ~/fth/checklist.yaml, and fill in \"conferido\" for each item with who checked it and the date. No lab? Fill it in as the plan for the lab you would use, and write \"plano\" in front.",
+          "pronto": "<code>python3 operar/kit/conferir_checklist.py checklist.yaml; echo \"saída: $?\"</code> → <code>12 itens, 0 em branco</code> and <code>saída: 0</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · What your stop does",
+          "min": "10 min",
+          "texto": "In item 7, write in one line what the stop does on your robot (damp, not a hard cut) and who can trigger it. Then erase the \"conferido\" of any one item and run the checker again.",
+          "pronto": "the checker stops showing <code>0 em branco</code> and exits with <code>saída: 1</code>; filled in again, it goes back to <code>saída: 0</code>."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Lesson quiz",
+      "sub": "The explanation appears after your answer.",
+      "perguntas": [
+        {
+          "p": "Why should a humanoid's emergency stop not be just cutting the power?",
+          "opcoes": [
+            "Because cutting the power erases the session records.",
+            "Because the manufacturer forbids turning the robot off while it is standing.",
+            "Because without power it falls: the stop leads to damping.",
+            "Because a lithium battery is damaged when it is shut off suddenly."
+          ],
+          "certa": 2,
+          "explica": "A humanoid has active stability. Without power or control, it falls; the safe stop damps the motors with the robot suspended or in a prepared area.",
+          "ref": "passos",
+          "cert": true
+        },
+        {
+          "p": "What is the status of ISO 25785-1 in Oct 2026, according to the program's research?",
+          "opcoes": [
+            "A draft (CD): nobody certifies a humanoid under it.",
+            "Published in 2025 together with ISO 10218.",
+            "Withdrawn in 2025 and replaced by ISO 10218-2:2025.",
+            "Published only in China, for household service robots."
+          ],
+          "certa": 0,
+          "explica": "25785-1 covers mobile robots with active stability and is still a draft. 10218-1/-2:2025 (industrial robots) are published. The owner of the subject is vla-v72, lesson 8.",
+          "ref": "passos"
+        },
+        {
+          "p": "The checker returned \"12 itens, 0 em branco\". What does that guarantee?",
+          "opcoes": [
+            "That the lab is certified for humanoids.",
+            "That the robot can go from the gantry straight to the floor.",
+            "That the watchdog and the fall detector are tested.",
+            "Only that every item has a signature and a date."
+          ],
+          "certa": 3,
+          "explica": "The script checks that fields are filled in. The person who signs is the one who guarantees the content; the rehearsal of each software item comes in lessons 4, 5, and 7.",
+          "ref": "codigo"
+        },
+        {
+          "p": "Where is the robot during the first test of new code?",
+          "opcoes": [
+            "On the floor, with the remote control in your hand.",
+            "Suspended on the gantry, with its feet off the floor.",
+            "Lying on the mat, with the motors off.",
+            "Anywhere, if the code passed in the simulator."
+          ],
+          "certa": 1,
+          "explica": "Suspended first: that is what the unitree_rl_lab flow does before letting the robot go. Passing in the simulator is the step before, and it does not replace the gantry.",
+          "ref": "diagrama"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "In three sentences",
+      "itens": [
+        {
+          "t": "It falls",
+          "texto": "Without control, a humanoid falls: the stop damps, it does not cut off abruptly."
+        },
+        {
+          "t": "Suspended",
+          "texto": "New code starts with the robot on the gantry, feet off the floor."
+        },
+        {
+          "t": "Checklist",
+          "texto": "12 items signed and checked by script before every session."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Going further",
+      "links": [
+        {
+          "t": "Unitree G1: official page (safety notices)",
+          "href": "https://www.unitree.com/g1",
+          "icone": "robo"
+        },
+        {
+          "t": "unitree_rl_lab: training, sim2sim, and deployment for the G1",
+          "href": "https://github.com/unitreerobotics/unitree_rl_lab",
+          "icone": "git"
+        },
+        {
+          "t": "Standards and the AI Act for robots: course vla-v72",
+          "href": "https://inematds.github.io/vla-v72/en/",
+          "icone": "escudo"
+        },
+        {
+          "t": "People next to robots: course segrobot",
+          "href": "https://inematds.github.io/segrobot/",
+          "icone": "usuario"
+        }
+      ]
+    }
+  ]
+}

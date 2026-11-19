@@ -1,0 +1,337 @@
+{
+  "slug": "arquitetura",
+  "num": 2,
+  "menu": "Software",
+  "titulo": "Por dentro del software: DDS, SDK, alto y bajo nivel",
+  "titulo_curto": "DDS, SDK y niveles",
+  "minutos": 20,
+  "lead": "Tu programa no llama a una función del robot: publica y se suscribe a mensajes en un bus DDS. En esta clase armas la bancada del fabricante (simulador, SDK y CycloneDDS 0.10.2), levantas el G1 simulado y lees el primer mensaje de estado, por el mismo camino que usarías con el robot real.",
+  "objetivo": "armar la bancada del fabricante (simulador, SDK, CycloneDDS 0.10.2) y leer el primer mensaje de estado del G1 por DDS.",
+  "competencias": [
+    "montar-a-bancada-do-fabricante",
+    "entender-dds-dominio-e-interface",
+    "separar-alto-e-baixo-nivel"
+  ],
+  "aprende": [
+    {
+      "icone": "camadas",
+      "t": "El camino: tu programa → SDK → DDS → robot o simulador"
+    },
+    {
+      "icone": "terminal",
+      "t": "La bancada en ~/fth con versiones fijadas, incluido el CycloneDDS compilado"
+    },
+    {
+      "icone": "seta",
+      "t": "Alto nivel (locomoción lista) × bajo nivel (motor por motor)"
+    },
+    {
+      "icone": "lupa",
+      "t": "Dominio e interfaz: el error que hace que el robot parezca muerto"
+    }
+  ],
+  "hero_alt": "Notebook sobre una bancada conectado por un cable de red a un robot humanoide desenfocado al fondo, con un switch de red de luces discretas.",
+  "secoes": [
+    {
+      "tipo": "diagrama",
+      "titulo": "De tu programa al motor",
+      "sub": "Haz clic en cada bloque.",
+      "nos": [
+        {
+          "icone": "usuario",
+          "titulo": "Tu programa",
+          "sub": "Python",
+          "detalhe": "Un proceso en tu PC (o en la computadora del robot). En las prácticas, los scripts de kit/ y, en la clase 6, un nodo ROS 2.",
+          "itens": [
+            {
+              "icone": "arquivo",
+              "t": "kit/ler_estado.py"
+            }
+          ]
+        },
+        {
+          "icone": "camadas",
+          "titulo": "SDK",
+          "sub": "unitree_sdk2py",
+          "detalhe": "El unitree_sdk2_python (commit 814556d, paquete 1.0.1) trae los tipos de mensaje (IDL unitree_hg para el G1) y los clientes de alto nivel. Se instala desde el código fuente, con cyclonedds 0.10.2.",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "LowState_, LowCmd_"
+            },
+            {
+              "icone": "chip",
+              "t": "LocoClient, MotionSwitcher"
+            }
+          ]
+        },
+        {
+          "icone": "nuvem",
+          "titulo": "DDS",
+          "sub": "CycloneDDS 0.10.2",
+          "forte": true,
+          "detalhe": "El bus. Quien publica y quien se suscribe se encuentran por el dominio (un número) y por la interfaz de red. Es la versión que usa el fabricante; en aarch64 la biblioteca C se compila con cmake.",
+          "itens": [
+            {
+              "icone": "seta",
+              "t": "rt/lowstate (estado)"
+            },
+            {
+              "icone": "seta",
+              "t": "rt/lowcmd (comando)"
+            }
+          ]
+        },
+        {
+          "icone": "play",
+          "titulo": "Simulador",
+          "sub": "unitree_mujoco",
+          "detalhe": "El simulador del fabricante (commit 1eb6642) sobre MuJoCo 3.16. El puente UnitreeSdk2Bridge publica el estado y obedece el comando con los mismos mensajes del robot. Dominio 1, interfaz lo.",
+          "itens": [
+            {
+              "icone": "robo",
+              "t": "G1, 29 motores"
+            }
+          ]
+        },
+        {
+          "icone": "robo",
+          "titulo": "Robot real",
+          "sub": "solo con checklist",
+          "detalhe": "Mismo código, otro dominio (0, en los ejemplos) y la placa de red conectada al robot. Solo después del checklist de la clase 1, con el robot en el pórtico.",
+          "itens": [
+            {
+              "icone": "cadeado",
+              "t": "G1 EDU (el base no tiene SDK)"
+            }
+          ]
+        }
+      ],
+      "legenda": "Cambiar el simulador por el robot cambia el dominio y la interfaz, no tu código."
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Tres cosas que debes saber antes de instalar",
+      "sub": "Haz clic en cada una.",
+      "passos": [
+        {
+          "titulo": "Alto × bajo",
+          "sub": "dos niveles",
+          "texto": [
+            "Nivel alto: el control de locomoción del fabricante camina y tú pides velocidad (LocoClient en el servicio \"sport\": SetVelocity, Move, Damp, ZeroTorque).",
+            "Nivel bajo: tú mandas en cada motor por rt/lowcmd. Antes, el ejemplo oficial libera el control interno (MotionSwitcherClient, CheckMode y ReleaseMode); si no, los dos se disputan los motores."
+          ]
+        },
+        {
+          "titulo": "Dominio e interfaz",
+          "sub": "el error clásico",
+          "texto": [
+            "El simulador usa el dominio 1 en la interfaz lo (config.py de unitree_mujoco). Los ejemplos del SDK usan el dominio 0 y el nombre de la placa de red conectada al robot.",
+            "Un programa y un robot en dominios distintos no se ven: el script espera y el robot parece muerto. La pestaña \"Error común\" muestra el mensaje."
+          ],
+          "exemplo": {
+            "rot": "Red del robot real",
+            "texto": "El README de unitree_ros2 pone el PC con IP fija en la subred 192.168.123.x (ejemplo: 192.168.123.99) y la interfaz se indica por el nombre (enp3s0)."
+          }
+        },
+        {
+          "titulo": "Cuál G1",
+          "sub": "base × EDU",
+          "texto": [
+            "El G1 base cuesta US$ 13,5 mil en la página oficial (consultada el 19/10/2026), pero no tiene desarrollo secundario: sin SDK. Para programar como en este curso necesitas la versión EDU, que se vende bajo consulta.",
+            "Distribuidores citados por la investigación de la formación (oct/2026): US$ 43,5 mil a 73,9 mil (reportado; varía según la versión y el distribuidor). El simulador no cuesta nada y habla el mismo DDS."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Armar el banco de trabajo (una vez)",
+      "sub": "Venv en ~/fth (el mismo del curso 0, si lo hiciste), simulador y SDK fijados en commits, y el CycloneDDS 0.10.2 compilado: pip solo falla en aarch64 sin la biblioteca C. Necesitas python3.12 (con venv), git, cmake y un compilador C.",
+      "blocos": [
+        {
+          "rot": "Terminal · simulador y SDK",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; mkdir -p $F && cd $F\n[ -d .venv ] || python3.12 -m venv .venv; . .venv/bin/activate\npip install -q mujoco==3.16.0 numpy pygame==2.6.1 mcap==1.6.0\n[ -d operar ] || git clone -q --depth 1 https://github.com/inematds/formacao-fth-operar-v72 operar\n[ -d unitree_mujoco ] || git clone -q --filter=blob:none --sparse https://github.com/unitreerobotics/unitree_mujoco\n(cd unitree_mujoco && git sparse-checkout set simulate_python unitree_robots/g1 && git checkout -q 1eb6642)\n[ -d unitree_sdk2_python ] || git clone -q https://github.com/unitreerobotics/unitree_sdk2_python\n(cd unitree_sdk2_python && git checkout -q 814556d)\nfor r in unitree_mujoco unitree_sdk2_python; do git -C $r log -1 --format=\"$r %h (%ad)\" --date=short; done"
+        },
+        {
+          "rot": "Terminal · CycloneDDS 0.10.2 y SDK",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F && . .venv/bin/activate\n[ -d cyclonedds ] || git clone -q --depth 1 -b 0.10.2 https://github.com/eclipse-cyclonedds/cyclonedds 2>/dev/null\ncmake -S cyclonedds -B cyclonedds/build -DCMAKE_INSTALL_PREFIX=$F/cyclonedds/install -DBUILD_EXAMPLES=OFF > /dev/null 2>&1\ncmake --build cyclonedds/build --target install -j 4 > /dev/null 2>&1 && echo \"cyclonedds C 0.10.2 instalado em $F/cyclonedds/install\"\nexport CYCLONEDDS_HOME=$F/cyclonedds/install\npip install -q cyclonedds==0.10.2 && pip install -q -e unitree_sdk2_python\npython3 -c \"from importlib.metadata import version as v; import unitree_sdk2py; print('cyclonedds', v('cyclonedds'), '· unitree_sdk2py', v('unitree_sdk2py'), '· mujoco', v('mujoco'))\""
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Salida capturada (19/10/2026)",
+            "html": "<pre>unitree_mujoco 1eb6642 (2026-09-07)\nunitree_sdk2_python 814556d (2026-09-21)</pre><pre>cyclonedds C 0.10.2 instalado em ~/fth/cyclonedds/install\ncyclonedds 0.10.2 · unitree_sdk2py 1.0.1 · mujoco 3.16.0</pre><p>Los dos commits y las tres versiones. La compilación tarda unos minutos; el aviso del compilador queda oculto en /dev/null.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Levantar el G1 simulado y leer el estado",
+      "sub": "kit/sim.py ejecuta el puente de unitree_mujoco sin ventana, en segundo plano, durante 8 s; ler_estado.py es otro proceso que solo se suscribe a rt/lowstate. El G1 está colgado del elástico (el pórtico del simulador).",
+      "blocos": [
+        {
+          "rot": "Terminal · simulador + lectura",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F/operar && . $F/.venv/bin/activate\npython3 kit/sim.py --s 8 --suspenso &\npython3 kit/ler_estado.py; echo \"saída: $?\"\nwait"
+        },
+        {
+          "rot": "Fragmento · kit/op.py",
+          "icone": "arquivo",
+          "conteudo": "class Estado:\n    \"\"\"Assina rt/lowstate e guarda a última mensagem e quantas chegaram.\"\"\"\n\n    def __init__(self):\n        from unitree_sdk2py.core.channel import ChannelSubscriber\n        from unitree_sdk2py.idl.unitree_hg.msg.dds_ import LowState_\n        self.ultima, self.n, self.t_ultima = None, 0, 0.0\n        self.sub = ChannelSubscriber(\"rt/lowstate\", LowState_)\n        self.sub.Init(self._chegou, 10)"
+        },
+        {
+          "rot": "Mostrado · solo con el robot real, después del checklist",
+          "icone": "cadeado",
+          "conteudo": "# Trecho de example/g1/low_level/g1_low_level_example.py (unitree_sdk2_python 814556d)\nChannelFactoryInitialize(0, sys.argv[1])   # domínio 0 + nome da placa ligada ao robô\nself.msc = MotionSwitcherClient()\nself.msc.SetTimeout(5.0)\nself.msc.Init()\nstatus, result = self.msc.CheckMode()\nwhile result['name']:                      # libera o controle interno antes do baixo nível\n    self.msc.ReleaseMode()\n    status, result = self.msc.CheckMode()\n    time.sleep(1)"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Salida capturada (19/10/2026)",
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 8 s · suspenso: sim\ntópico: rt/lowstate · tipo: unitree_hg LowState_\nIMU quatérnio (w, x, y, z): [1.0, 0.0, 0.1, 0.0] · tronco em pé (inclinação &lt; 20°): sim\njunta 0 (left_hip_pitch): q = 0.0 rad · torque estimado = 0 N·m\nmotores no pacote: 35 (o G1 de 29 GDL usa os índices 0 a 28)\nsaída: 0\nsimulador: fim em t = 8.0 s · robô suspenso (pés fora do chão)</pre><p>El paquete tiene 35 posiciones de motor; el G1 de 29 GDL usa las 29 primeras. Motores sueltos: torque cero.</p>"
+          },
+          {
+            "rot": "Error común: sin el simulador",
+            "html": "<pre>ERRO: nenhuma mensagem em rt/lowstate em 10 s. O simulador está rodando? (kit/sim.py)\nsaída: 1</pre><p>Ningún mensaje en 10 s: el simulador no está corriendo, o tu programa está en otro dominio u otra interfaz.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Práctica",
+      "sub": "Banco de pruebas listo y primer mensaje leído.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Montar el banco de pruebas",
+          "min": "15 min",
+          "texto": "Corre los dos bloques de preparación. Si cmake se queja, instala cmake y un compilador C desde el gestor de paquetes de tu sistema y corre el segundo bloque de nuevo.",
+          "pronto": "la salida muestra <code>cyclonedds 0.10.2 · unitree_sdk2py 1.0.1 · mujoco 3.16.0</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Leer el G1",
+          "min": "5 min",
+          "texto": "Corre el bloque del simulador con la lectura y explica por qué el paquete tiene 35 motores si el G1 tiene 29.",
+          "pronto": "<code>python3 kit/ler_estado.py; echo \"saída: $?\"</code> (con el sim.py corriendo) → <code>motores no pacote: 35 (o G1 de 29 GDL usa os índices 0 a 28)</code> y <code>saída: 0</code>."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · Ver el error del dominio",
+          "min": "3 min",
+          "texto": "Corre solo el ler_estado.py, sin el simulador, y espera los 10 s.",
+          "pronto": "<code>ERRO: nenhuma mensagem em rt/lowstate em 10 s</code> y <code>saída: 1</code>."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Prueba de la clase",
+      "sub": "La explicación aparece después de tu respuesta.",
+      "perguntas": [
+        {
+          "p": "El ler_estado.py se quedó 10 s esperando y dio error. ¿Cuál es la causa más probable?",
+          "opcoes": [
+            "Falta una GPU NVIDIA para que el simulador corra.",
+            "Simulador detenido, o programa en otro dominio o interfaz.",
+            "El G1 del simulador tenía los motores sueltos, sin ningún comando.",
+            "MuJoCo 3.16 no abre el modelo del G1 de 29 GDL del fabricante."
+          ],
+          "certa": 1,
+          "explica": "Publicador y suscriptor solo se encuentran en el mismo dominio y en la misma interfaz. El simulador usa el dominio 1 en lo; el ejemplo del SDK, el dominio 0.",
+          "ref": "passos",
+          "cert": true
+        },
+        {
+          "p": "¿Qué tópico trae el estado (IMU y motores) del G1?",
+          "opcoes": [
+            "/robot_state, del tipo RobotState_.",
+            "rt/lowcmd, del tipo LowCmd_.",
+            "/joint_states, del tipo sensor_msgs/JointState.",
+            "rt/lowstate, del tipo unitree_hg LowState_."
+          ],
+          "certa": 3,
+          "explica": "El estado viene en rt/lowstate y el comando va en rt/lowcmd, ambos del IDL unitree_hg. /robot_state y RobotState_ eran de un curso antiguo y no existen en el SDK.",
+          "ref": "diagrama"
+        },
+        {
+          "p": "Antes de mandar un comando de bajo nivel al robot real, ¿qué hace el ejemplo oficial?",
+          "opcoes": [
+            "Libera el control interno con el MotionSwitcherClient.",
+            "Apaga el DDS y enciende una conexión serial directa.",
+            "Reinicia el robot en modo de fábrica desde la aplicación del celular.",
+            "Nada: el robot acepta cualquier comando que llegue."
+          ],
+          "certa": 0,
+          "explica": "CheckMode y ReleaseMode hasta que el control interno salga; si no, tu rt/lowcmd y el controlador del fabricante se disputan los motores. En el simulador ese servicio no existe.",
+          "ref": "codigo"
+        },
+        {
+          "p": "¿Por qué el curso compila CycloneDDS en vez de usar solo pip?",
+          "opcoes": [
+            "Porque la versión de pip es la 0.11 y el SDK pide otra.",
+            "Porque pip no permite instalar en el venv.",
+            "Porque en esta máquina aarch64 pip falla sin la biblioteca C.",
+            "Porque el simulador solo corre con el DDS compilado en modo de depuración."
+          ],
+          "certa": 2,
+          "explica": "El paquete Python cyclonedds 0.10.2 necesita la biblioteca C; en aarch64 no había binario listo. Se compila la tag 0.10.2 y se apunta CYCLONEDDS_HOME.",
+          "ref": "codigo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "En tres frases",
+      "itens": [
+        {
+          "t": "Bus",
+          "texto": "Programa y robot conversan por DDS: rt/lowstate y rt/lowcmd."
+        },
+        {
+          "t": "Dominio",
+          "texto": "Simulador en el dominio 1 en lo; robot en el 0 en la placa de red."
+        },
+        {
+          "t": "Banco de pruebas",
+          "texto": "unitree_mujoco 1eb6642, SDK 814556d y CycloneDDS 0.10.2."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir más allá",
+      "links": [
+        {
+          "t": "unitree_sdk2_python (SDK en Python)",
+          "href": "https://github.com/unitreerobotics/unitree_sdk2_python",
+          "icone": "git"
+        },
+        {
+          "t": "unitree_mujoco (simulador del fabricante)",
+          "href": "https://github.com/unitreerobotics/unitree_mujoco",
+          "icone": "git"
+        },
+        {
+          "t": "Eclipse CycloneDDS",
+          "href": "https://github.com/eclipse-cyclonedds/cyclonedds",
+          "icone": "nuvem"
+        },
+        {
+          "t": "El cuerpo del G1 en MuJoCo: curso 0 de la FTH",
+          "href": "https://inematds.github.io/formacao-fth-anatomia-v72/es/",
+          "icone": "robo"
+        }
+      ]
+    }
+  ]
+}

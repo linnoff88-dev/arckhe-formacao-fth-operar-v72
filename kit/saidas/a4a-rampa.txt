@@ -1,0 +1,10 @@
+simulador: G1 29 motores · DDS domínio 1 em lo · 9 s · suspenso: sim
+estado recebido: 29 juntas · pose inicial lida · mode_machine = 0
+limites: 29/29 alvos já dentro da faixa do MJCF (margem 0.05 rad), 0 recortados
+política sem resposta desde t = 4.5 s
+watchdog: comando velho há mais de 100 ms → amortecimento ativado (kp=0, kd=2)
+rampa de 3 s · todas as juntas pediram menos de 50 % do torque máximo
+juntas que pediram acima do limite: 0
+ciclo de envio: 2 ms · watchdog: amortecimento ativado
+saída: 0
+simulador: fim em t = 9.0 s · robô suspenso (pés fora do chão)

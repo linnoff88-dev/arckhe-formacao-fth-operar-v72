@@ -1,0 +1,8 @@
+simulador: G1 29 motores · DDS domínio 1 em lo · 10 s · suspenso: sim
+amostras em 5 s: ≈ 1000 · taxa ≈ 200 Hz
+taxa dentro de 150–250 Hz: sim
+inclinação máx. do tronco: 6°
+maior torque estimado: 0 N·m (sem comando: motores soltos)
+temperatura máx. dos motores: sem dado (o simulador manda 0)
+saída: 0
+simulador: fim em t = 10.0 s · robô suspenso (pés fora do chão)

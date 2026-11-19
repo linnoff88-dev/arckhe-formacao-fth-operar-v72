@@ -1,0 +1,53 @@
+# Checklist antes de ligar um humanoide — FTH 4 · Operar um humanoide real (19/10/2026)
+# Copie para ~/fth/checklist.yaml e preencha "conferido" de cada item com quem conferiu e quando
+# (ex.: "Ana, 20/10/2026"). Item que não se aplica: escreva "não se aplica: <motivo>".
+# Este arquivo NÃO é certificação. A ISO 25785-1 (humanoides) segue em rascunho em out/2026;
+# a análise de risco do seu laboratório é sua (normas: curso vla-v72, aula 8).
+- id: 1
+  grupo: área
+  item: Zona de exclusão marcada no chão; a distância foi decidida pelo responsável e está escrita
+  conferido: ""
+- id: 2
+  grupo: área
+  item: Piso plano e seco, sem cabos soltos nem objetos dentro da zona
+  conferido: ""
+- id: 3
+  grupo: pessoas
+  item: Ninguém dentro da zona com o robô ligado; quem está na sala conhece o procedimento
+  conferido: ""
+- id: 4
+  grupo: pórtico
+  item: Primeiro teste com o robô suspenso no pórtico ou elástico, pés fora do chão
+  conferido: ""
+- id: 5
+  grupo: pórtico
+  item: Passagem para o chão só depois do degrau suspenso aprovado (escada da aula 8)
+  conferido: ""
+- id: 6
+  grupo: parada
+  item: Parada de emergência ao alcance do operador e testada antes de cada sessão
+  conferido: ""
+- id: 7
+  grupo: parada
+  item: Está escrito o que a parada faz (amortecimento, não corte seco) e quem pode acioná-la
+  conferido: ""
+- id: 8
+  grupo: queda
+  item: Detector de queda pela IMU ligado, com o limiar anotado, levando a amortecimento
+  conferido: ""
+- id: 9
+  grupo: software
+  item: Watchdog do comando ligado (comando velho leva a amortecimento)
+  conferido: ""
+- id: 10
+  grupo: software
+  item: Limites de posição e de torque aplicados e rampa no primeiro comando
+  conferido: ""
+- id: 11
+  grupo: software
+  item: Mesmo código e mesmo commit já testados no simulador do fabricante, com o registro (MCAP) ligado
+  conferido: ""
+- id: 12
+  grupo: robô
+  item: Bateria carregada e temperatura dos motores lida antes de começar
+  conferido: ""

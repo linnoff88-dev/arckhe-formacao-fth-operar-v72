@@ -1,0 +1,3 @@
+4 degraus, 0 critérios, 0 condições de parada, 19 campos por preencher
+incompleto
+saída: 1

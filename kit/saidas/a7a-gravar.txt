@@ -1,0 +1,11 @@
+simulador: G1 29 motores · DDS domínio 1 em lo · 8 s · suspenso: não · elástico solta em t = 2 s
+gravado: ~/fth/sessao.mcap · 1200 mensagens de rt/lowstate
+saída: 0
+simulador: fim em t = 8.0 s · robô no chão
+arquivo: sessao.mcap · 1 canal(is)
+canal rt/lowstate (json): 1200 mensagens
+mensagens: 1200
+duração: 6.0 s
+taxa média ≈ 200 Hz
+queda no registro (inclinação acima de 40°): sim
+saída: 0

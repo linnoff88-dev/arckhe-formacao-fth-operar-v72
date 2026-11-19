@@ -1,0 +1,2 @@
+ERRO: nenhuma mensagem em rt/lowstate em 10 s. O simulador está rodando? (kit/sim.py)
+saída: 1

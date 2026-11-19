@@ -1,0 +1,282 @@
+{
+  "slug": "estado",
+  "num": 3,
+  "menu": "State",
+  "titulo": "Read the robot: joints, IMU, battery, and temperature",
+  "titulo_curto": "Read the state",
+  "minutos": 15,
+  "lead": "Before you send any command, you need to know whether the robot is alive, upright, and cool. In this lesson you listen to the G1's state for a few seconds, measure the rate instead of memorizing it, and summarize tilt, torque, and temperature, saying \"sem dado\" when the simulator doesn't send a field.",
+  "objetivo": "measure the G1's state rate and summarize tilt, torque, and temperature, without making up what the simulator doesn't send.",
+  "competencias": [
+    "ler-o-lowstate",
+    "medir-taxa-de-mensagens",
+    "separar-dado-de-ausencia-de-dado"
+  ],
+  "aprende": [
+    {
+      "icone": "lista",
+      "t": "The real LowState_ fields of the G1 (and the ones it doesn't have)"
+    },
+    {
+      "icone": "relogio",
+      "t": "You measure the rate: 200 Hz in the simulator, measured here"
+    },
+    {
+      "icone": "alvo",
+      "t": "Torso tilt from the IMU quaternion"
+    },
+    {
+      "icone": "lupa",
+      "t": "Battery and temperature: where they live and what the simulator doesn't fill in"
+    }
+  ],
+  "hero_alt": "A monitor in a dark lab with signal charts and blurred gauges, and a robot leg joint out of focus beside it.",
+  "secoes": [
+    {
+      "tipo": "diagrama",
+      "titulo": "What comes in a state message",
+      "sub": "Click each block. Exact names from the unitree_hg IDL (SDK 814556d).",
+      "nos": [
+        {
+          "icone": "alvo",
+          "titulo": "IMU",
+          "sub": "imu_state",
+          "detalhe": "quaternion[4] (w, x, y, z), gyroscope[3], accelerometer[3], rpy[3], and temperature. The torso tilt that the fall detector uses in lesson 5 comes from it.",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "quaternion[4]"
+            },
+            {
+              "icone": "lista",
+              "t": "gyroscope[3]"
+            }
+          ]
+        },
+        {
+          "icone": "chip",
+          "titulo": "Motors",
+          "sub": "motor_state[35]",
+          "forte": true,
+          "detalhe": "Per motor: q (position), dq (velocity), ddq, tau_est (estimated torque), temperature[2], vol (voltage), and motorstate (raw code). The 29-DoF G1 uses indices 0 to 28.",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "q, dq, tau_est"
+            },
+            {
+              "icone": "lista",
+              "t": "temperature[2]"
+            }
+          ]
+        },
+        {
+          "icone": "relogio",
+          "titulo": "Header",
+          "sub": "tick, crc",
+          "detalhe": "version, mode_pr, mode_machine, tick (counter), wireless_remote, and crc. You copy mode_machine into the command (lesson 4).",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "mode_machine"
+            }
+          ]
+        },
+        {
+          "icone": "x",
+          "titulo": "Battery",
+          "sub": "is not here",
+          "detalhe": "The G1's LowState_ has no battery (that belongs to the Go2). It comes in BmsState_ (soc, soh, bmsvoltage, cell_vol, temperature[12]). In the unitree_mujoco C++ simulator it goes out on rt/lf/bmsstate; on the real robot, the topic was not checked in this course.",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "BmsState_.soc"
+            }
+          ]
+        }
+      ],
+      "legenda": "Topic: rt/lowstate. In ROS 2 (lesson 6) the same topic shows up as /lowstate."
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Three things to watch when reading",
+      "sub": "Click each one.",
+      "passos": [
+        {
+          "titulo": "Rate",
+          "sub": "measure it",
+          "texto": [
+            "In the simulator, the state goes out every 5 ms step (SIMULATE_DT in config.py): 200 Hz, and the monitor measures that.",
+            "The real robot's rate is not in the SDK code. Measure it with the monitor or with ros2 topic hz (lesson 6) instead of copying a number from a table."
+          ]
+        },
+        {
+          "titulo": "Tilt",
+          "sub": "from the quaternion",
+          "texto": [
+            "With the quaternion (w, x, y, z), the cosine of the angle between the torso's vertical axis and the vertical is 1 − 2(x² + y²).",
+            "Standing, close to 0°; lying down, close to 90°. It is a single number, easy to put in a threshold."
+          ],
+          "exemplo": {
+            "rot": "In the kit",
+            "texto": "op.inclinacao(q) returns the angle in degrees; the monitor keeps the largest value in the window."
+          }
+        },
+        {
+          "titulo": "No data",
+          "sub": "is not zero",
+          "texto": [
+            "The simulator sends temperature = 0 on every motor. Reading that as \"0 °C\" is making it up.",
+            "The monitor says \"sem dado\". On the real robot, the temperature threshold comes from the manufacturer's manual, not from a number you memorized."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Listen for 5 seconds",
+      "sub": "The simulator runs for 10 s with the G1 suspended; the monitor listens for 5 s and exits with code 0 if the rate is in range.",
+      "blocos": [
+        {
+          "rot": "Terminal · simulator + monitor",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F/operar && . $F/.venv/bin/activate\npython3 kit/sim.py --s 10 --suspenso &\npython3 kit/monitor.py --s 5; echo \"saída: $?\"\nwait"
+        },
+        {
+          "rot": "Excerpt · kit/monitor.py",
+          "icone": "arquivo",
+          "conteudo": "    for i in range(op.N):\n        tau[i] = max(tau[i], abs(s.motor_state[i].tau_est))\n        temp = max(temp, max(s.motor_state[i].temperature))"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Captured output (10/19/2026)",
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 10 s · suspenso: sim\namostras em 5 s: ≈ 1000 · taxa ≈ 200 Hz\ntaxa dentro de 150–250 Hz: sim\ninclinação máx. do tronco: 6°\nmaior torque estimado: 0 N·m (sem comando: motores soltos)\ntemperatura máx. dos motores: sem dado (o simulador manda 0)\nsaída: 0\nsimulador: fim em t = 10.0 s · robô suspenso (pés fora do chão)</pre><p>Robot suspended and with no command: torso almost upright, zero torque (motors loose) and temperature with no data.</p>"
+          },
+          {
+            "rot": "Common mistake: 0 becomes 0 °C",
+            "html": "<p>If you print <code>max(temperature)</code> without thinking, you see \"0\" and conclude the motor is cold. In the simulator the field is not filled in. Kit rule: a missing value is \"no data\", never a number.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Practice",
+      "sub": "Measure, don't memorize.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · 5 s monitor",
+          "min": "5 min",
+          "texto": "Run the block and write down the rate and the maximum tilt.",
+          "pronto": "<code>python3 kit/monitor.py --s 5; echo \"saída: $?\"</code> → <code>taxa dentro de 150–250 Hz: sim</code>, <code>temperatura máx. dos motores: sem dado (o simulador manda 0)</code> and <code>saída: 0</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Find the \"no data\" in the code",
+          "min": "5 min",
+          "texto": "Open kit/monitor.py and find the line that swaps the zero for \"sem dado\". In one line, write what you would do on the real robot to get the number.",
+          "pronto": "<code>grep -c \"sem dado (o simulador manda 0)\" kit/monitor.py</code> → <code>1</code>, and your line cites the manufacturer's manual as the source of the threshold."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Lesson quiz",
+      "sub": "The explanation appears after your answer.",
+      "perguntas": [
+        {
+          "p": "Where is the G1's battery in the SDK messages?",
+          "opcoes": [
+            "In BmsState_, outside LowState_.",
+            "In LowState_.power_v and power_a.",
+            "In motor_state[29].vol, the extra motor.",
+            "In imu_state.temperature."
+          ],
+          "certa": 0,
+          "explica": "The unitree_hg LowState_ has no battery; power_v belongs to the Go2. The battery is BmsState_ (soc, soh, voltages), on its own topic.",
+          "ref": "diagrama",
+          "cert": true
+        },
+        {
+          "p": "The monitor measured about 200 Hz in the simulator. What does that say about the real robot?",
+          "opcoes": [
+            "That the real robot also publishes at 200 Hz.",
+            "That the real robot publishes at 500 Hz, double.",
+            "Nothing: the real robot's rate is measured on the real robot.",
+            "That DDS limits everything to 200 Hz."
+          ],
+          "certa": 2,
+          "explica": "In the simulator the rate comes from the 5 ms step in config.py. The robot's rate is not in the SDK code; you measure it with the monitor or with ros2 topic hz.",
+          "ref": "passos"
+        },
+        {
+          "p": "All motors show temperature = 0 in the simulator. What is the right reading?",
+          "opcoes": [
+            "The motors are cold and can work harder.",
+            "The temperature sensor broke in the model.",
+            "You need to calibrate the IMU before reading.",
+            "The field is not filled in: no data."
+          ],
+          "certa": 3,
+          "explica": "Zero here means the data is absent. Treating absence as a value is the source of a lot of false alarms (or of no alarm at all).",
+          "ref": "codigo"
+        },
+        {
+          "p": "With the IMU quaternion, how do you get the torso tilt?",
+          "opcoes": [
+            "Adding up the three gyroscope values.",
+            "Using the cosine 1 − 2(x² + y²) and the arccosine.",
+            "Reading the tick and dividing by the rate.",
+            "Using the average of the legs' q positions."
+          ],
+          "certa": 1,
+          "explica": "1 − 2(x² + y²) is the cosine of the angle between the torso's vertical axis and the world's vertical; the arccosine gives the degrees.",
+          "ref": "passos"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "In three sentences",
+      "itens": [
+        {
+          "t": "Fields",
+          "texto": "rt/lowstate carries the IMU and 35 motors; the battery is BmsState_."
+        },
+        {
+          "t": "Rate",
+          "texto": "200 Hz in the simulator, measured; the real robot's rate is measured on the real robot."
+        },
+        {
+          "t": "Missing data",
+          "texto": "A field that is not filled in is \"sem dado\", never zero."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Going further",
+      "links": [
+        {
+          "t": "unitree_hg messages (LowState_, MotorState_, BmsState_)",
+          "href": "https://github.com/unitreerobotics/unitree_sdk2_python/tree/master/unitree_sdk2py/idl/unitree_hg/msg/dds_",
+          "icone": "lista"
+        },
+        {
+          "t": "config.py from unitree_mujoco (domain, interface, step)",
+          "href": "https://github.com/unitreerobotics/unitree_mujoco/blob/main/simulate_python/config.py",
+          "icone": "arquivo"
+        },
+        {
+          "t": "IMU and sensors in the MJCF: FTH course 0, lesson 5",
+          "href": "https://inematds.github.io/formacao-fth-anatomia-v72/en/",
+          "icone": "robo"
+        }
+      ]
+    }
+  ]
+}

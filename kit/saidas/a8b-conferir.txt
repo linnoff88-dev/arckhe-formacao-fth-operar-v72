@@ -1,0 +1,3 @@
+4 degraus, 4 critérios, 4 condições de parada, 0 campos por preencher
+ok
+saída: 0

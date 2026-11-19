@@ -1,0 +1,2 @@
+cyclonedds C 0.10.2 instalado em ~/fth/cyclonedds/install
+cyclonedds 0.10.2 · unitree_sdk2py 1.0.1 · mujoco 3.16.0

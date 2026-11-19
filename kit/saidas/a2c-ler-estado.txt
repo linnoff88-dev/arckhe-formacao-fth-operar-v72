@@ -1,0 +1,7 @@
+simulador: G1 29 motores · DDS domínio 1 em lo · 8 s · suspenso: sim
+tópico: rt/lowstate · tipo: unitree_hg LowState_
+IMU quatérnio (w, x, y, z): [1.0, 0.0, 0.1, 0.0] · tronco em pé (inclinação < 20°): sim
+junta 0 (left_hip_pitch): q = 0.0 rad · torque estimado = 0 N·m
+motores no pacote: 35 (o G1 de 29 GDL usa os índices 0 a 28)
+saída: 0
+simulador: fim em t = 8.0 s · robô suspenso (pés fora do chão)

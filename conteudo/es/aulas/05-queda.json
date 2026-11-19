@@ -1,0 +1,294 @@
+{
+  "slug": "queda",
+  "num": 5,
+  "menu": "Caída",
+  "titulo": "Cuando cae: detectar, amortiguar y levantar",
+  "titulo_curto": "Detectar la caída",
+  "minutos": 15,
+  "lead": "Todo humanoide en pruebas se cae. Lo que separa a un laboratorio preparado de un robot roto es lo que hace el software en los primeros décimos de segundo y lo que hacen las personas después. En esta clase el G1 simulado se cae de verdad, y tu detector por IMU manda amortiguación sin intentar frenar el tumbo.",
+  "objetivo": "detectar la caída del G1 por la inclinación de la IMU y mandar amortiguación, sin intentar levantarse solo.",
+  "competencias": [
+    "detectar-queda-pela-imu",
+    "escolher-um-limiar",
+    "conduzir-o-pos-queda"
+  ],
+  "aprende": [
+    {
+      "icone": "alvo",
+      "t": "Por qué mantener una pose con PD no es equilibrio"
+    },
+    {
+      "icone": "grafico",
+      "t": "Inclinación con umbral: demasiado pronto × demasiado tarde"
+    },
+    {
+      "icone": "escudo",
+      "t": "Amortiguar en vez de bloquear los motores"
+    },
+    {
+      "icone": "lista",
+      "t": "Levantar es un procedimiento humano, después de la inspección"
+    }
+  ],
+  "hero_alt": "Robot humanoide tendido de lado sobre una alfombra gris en un laboratorio oscuro, con las extremidades relajadas, después de una caída controlada.",
+  "secoes": [
+    {
+      "tipo": "diagrama",
+      "titulo": "De la inclinación a la inspección",
+      "sub": "Haz clic en cada etapa.",
+      "nos": [
+        {
+          "icone": "alvo",
+          "titulo": "IMU",
+          "sub": "cuaternión",
+          "detalhe": "El detector solo usa lo que el robot real siempre manda: el cuaternión de la IMU en rt/lowstate. La altura de la pelvis no viene gratis en el robot real.",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "imu_state.quaternion"
+            }
+          ]
+        },
+        {
+          "icone": "grafico",
+          "titulo": "Umbral",
+          "sub": "40°",
+          "forte": true,
+          "detalhe": "Una inclinación del torso por encima del umbral cuenta como caída. El kit usa 40°: lo bastante alta para no dispararse con el balanceo normal, lo bastante baja para actuar durante el tumbo.",
+          "itens": [
+            {
+              "icone": "relogio",
+              "t": "≈ 500 ms después de los 10°"
+            }
+          ]
+        },
+        {
+          "icone": "escudo",
+          "titulo": "Amortiguar",
+          "sub": "kp = 0",
+          "detalhe": "Todos los motores con kp = 0 y kd = 2. Mantener los motores rígidos durante el tumbo no sostiene al robot y pelea contra el impacto; amortiguar, como el Damp() del alto nivel, deja que el cuerpo se asiente.",
+          "itens": [
+            {
+              "icone": "x",
+              "t": "sin intentar levantarse"
+            }
+          ]
+        },
+        {
+          "icone": "arquivo",
+          "titulo": "Registrar",
+          "sub": "clase 7",
+          "detalhe": "La sesión grabada muestra el antes, el durante y el después. Sin registro, la investigación se vuelve una adivinanza.",
+          "itens": [
+            {
+              "icone": "arquivo",
+              "t": "sessao.mcap"
+            }
+          ]
+        },
+        {
+          "icone": "lupa",
+          "titulo": "Inspeccionar",
+          "sub": "personas",
+          "detalhe": "Detente, revisa si alguien se lastimó, inspecciona el robot y encuentra la causa antes de volver a encenderlo. Levantarlo es un procedimiento humano: el robot vuelve al pórtico y la prueba empieza de nuevo desde el escalón suspendido.",
+          "itens": [
+            {
+              "icone": "portao",
+              "t": "de vuelta al pórtico"
+            }
+          ]
+        }
+      ],
+      "legenda": "Lo que el robot hace solo termina en la amortiguación. Lo demás es cosa de las personas."
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Tres cosas que enseña la caída",
+      "sub": "Haz clic en cada una.",
+      "passos": [
+        {
+          "titulo": "El PD no equilibra",
+          "sub": "medido",
+          "texto": [
+            "En la práctica de esta clase, el script sostiene la pose inicial con las ganancias del ejemplo oficial. Suelto de la banda elástica, el G1 del simulador cae enseguida, sin ningún empujón.",
+            "Mantenerse de pie exige control de equilibrio: el del fabricante (alto nivel) o tu policy (cursos 1 y 2)."
+          ]
+        },
+        {
+          "titulo": "Umbral",
+          "sub": "elección",
+          "texto": [
+            "Un umbral bajo se dispara con el balanceo normal y detiene la prueba sin motivo. Un umbral demasiado alto solo actúa cuando el robot ya está en el suelo, o nunca.",
+            "La pestaña \"Error común\" muestra el umbral de 170°: el robot cayó y el detector nunca se disparó, con los motores rígidos todo el tiempo."
+          ]
+        },
+        {
+          "titulo": "Después",
+          "sub": "procedimiento",
+          "texto": [
+            "Detener la sesión, ver a las personas, registrar con fotos y el MCAP, no volver a encender sin inspección, encontrar la causa.",
+            "Solo entonces el robot vuelve al pórtico. Este paso entra en tu plan de implantación (clase 8) como condición de parada."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Soltar, caer, detectar",
+      "sub": "El simulador sostiene al G1 en la banda elástica con los pies en el suelo y lo suelta en t = 3 s. El queda.py sostiene la pose con PD, vigila la inclinación y amortigua al pasar de 40°.",
+      "blocos": [
+        {
+          "rot": "Terminal · simulador + detector",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F/operar && . $F/.venv/bin/activate\npython3 kit/sim.py --s 12 --soltar-em 3 &\npython3 kit/queda.py; echo \"saída: $?\"\nwait"
+        },
+        {
+          "rot": "Fragmento · kit/queda.py",
+          "icone": "arquivo",
+          "conteudo": "    incl = op.inclinacao(s.imu_state.quaternion)\n    incl_max = max(incl_max, incl)\n    t = t_ciclo - inicio\n    if t10 is None and incl > 10:\n        t10 = t\n    if caiu is None and incl > a.limite:\n        caiu = t"
+        },
+        {
+          "rot": "Terminal · el error común: umbral demasiado alto",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F/operar && . $F/.venv/bin/activate\npython3 kit/sim.py --s 12 --soltar-em 3 > /dev/null &\npython3 kit/queda.py --limite 170; echo \"saída: $?\"\nwait"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Salida capturada (19/10/2026)",
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 12 s · suspenso: não · elástico solta em t = 3 s\nsegurando a pose inicial com PD · limiar de queda: 40° de inclinação do tronco\nqueda detectada: inclinação passou de 40° (≈ 500 ms depois de passar de 10°)\namortecimento enviado: kp=0, kd=2 em todos os motores (sem tentar levantar)\nno fim: inclinação acima de 40°: sim · motores amortecidos\nsaída: 0\nsimulador: fim em t = 12.0 s · robô no chão</pre><p>La caída tarda cerca de medio segundo de los 10° a los 40°. El detector actúa en medio del tumbo y el robot termina en el suelo con los motores amortiguados.</p>"
+          },
+          {
+            "rot": "Error común: umbral de 170°",
+            "html": "<pre>segurando a pose inicial com PD · limiar de queda: 170° de inclinação do tronco\nnenhuma queda detectada: o limiar de 170° nunca foi atingido · motores continuaram rígidos\nsaída: 1</pre><p>El robot cayó igual, pero el umbral nunca se alcanzó: ninguna amortiguación, motores rígidos durante el impacto, código 1.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Práctica",
+      "sub": "Caer a propósito, en el simulador.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Detectar la caída",
+          "min": "5 min",
+          "texto": "Ejecuta el bloque del detector y anota cuánto tardó el tumbo de los 10° a los 40°.",
+          "pronto": "<code>python3 kit/queda.py; echo \"saída: $?\"</code> → <code>queda detectada: inclinação passou de 40°</code>, <code>amortecimento enviado</code> y <code>saída: 0</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · El umbral equivocado",
+          "min": "5 min",
+          "texto": "Ejecuta el bloque del error común y escribe, en una línea, qué umbral usarías en tu robot y por qué.",
+          "pronto": "<code>python3 kit/queda.py --limite 170; echo \"saída: $?\"</code> → <code>nenhuma queda detectada</code> y <code>saída: 1</code>."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · El post-caída en el checklist",
+          "min": "5 min",
+          "texto": "En tu ~/fth/checklist.yaml, agrega al ítem 8 el umbral elegido y quién decide volver a encender después de una caída.",
+          "pronto": "<code>python3 operar/kit/conferir_checklist.py checklist.yaml</code> sigue en <code>12 itens, 0 em branco</code>."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Prueba de la clase",
+      "sub": "La explicación aparece después de tu respuesta.",
+      "perguntas": [
+        {
+          "p": "El script sostuvo la pose con PD y el G1 se cayó igual. ¿Por qué?",
+          "opcoes": [
+            "Porque las ganancias del ejemplo oficial están mal.",
+            "Porque el DDS perdió mensajes durante la caída.",
+            "Porque sostener una pose no es control de equilibrio.",
+            "Porque el simulador aplica un empujón lateral al robot por sí solo."
+          ],
+          "certa": 2,
+          "explica": "El PD en cada articulación mantiene ángulos, no el centro de masa sobre los pies. Mantenerse de pie exige un controlador de equilibrio o una policy entrenada.",
+          "ref": "passos",
+          "cert": true
+        },
+        {
+          "p": "¿Por qué el detector usa la IMU y no la altura de la pelvis?",
+          "opcoes": [
+            "Porque el robot real siempre manda la IMU en rt/lowstate.",
+            "Porque la IMU es más precisa que MuJoCo.",
+            "Porque la altura de la pelvis solo existe en el robot real, nunca en el simulador.",
+            "Porque la IMU mide la temperatura de los motores."
+          ],
+          "certa": 0,
+          "explica": "En el simulador la altura sale gratis; en el robot real no. El detector tiene que usar lo que existe en los dos: el quaternion de la IMU.",
+          "ref": "diagrama"
+        },
+        {
+          "p": "Una vez detectada la caída, ¿qué manda el kit a los motores?",
+          "opcoes": [
+            "kp alto para trabar el cuerpo en la pose actual.",
+            "Una secuencia para que el robot se levante solo.",
+            "mode = 1, kp alto y el objetivo de la pose de pie.",
+            "kp = 0 y kd = 2: amortiguación."
+          ],
+          "certa": 3,
+          "explica": "Amortiguar deja que el cuerpo se asiente en vez de pelear con el tumbo; es lo que hace el Damp() del alto nivel. Levantarlo es un procedimiento humano, después de la inspección.",
+          "ref": "codigo"
+        },
+        {
+          "p": "Con un umbral de 170°, ¿qué pasó?",
+          "opcoes": [
+            "El detector se disparó demasiado pronto, con el robot de pie.",
+            "El robot se cayó y el detector nunca se disparó.",
+            "El robot no se cayó porque quedó más rígido.",
+            "El simulador rechazó el umbral y terminó con error."
+          ],
+          "certa": 1,
+          "explica": "El torso no llega a 170° de inclinación tumbado en el suelo. Un umbral demasiado alto es igual a no tener detector.",
+          "ref": "codigo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "En tres frases",
+      "itens": [
+        {
+          "t": "Cae",
+          "texto": "El PD sosteniendo la pose no equilibra: suelto, el G1 cae."
+        },
+        {
+          "t": "Detecta",
+          "texto": "Inclinación de la IMU por encima del umbral → amortiguación."
+        },
+        {
+          "t": "Después",
+          "texto": "Detener, inspeccionar, registrar; levantarlo es cosa de las personas."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir más allá",
+      "links": [
+        {
+          "t": "Equilibrio, CoM y polígono de apoyo: curso 0 de la FTH, clase 6",
+          "href": "https://inematds.github.io/formacao-fth-anatomia-v72/es/",
+          "icone": "alvo"
+        },
+        {
+          "t": "Evaluar bajo empujón: curso 1 de la FTH",
+          "href": "https://inematds.github.io/formacao-fth-locomocao-v72/es/",
+          "icone": "robo"
+        },
+        {
+          "t": "LocoClient del G1 (Damp, ZeroTorque)",
+          "href": "https://github.com/unitreerobotics/unitree_sdk2_python/blob/master/unitree_sdk2py/g1/loco/g1_loco_client.py",
+          "icone": "git"
+        }
+      ]
+    }
+  ]
+}

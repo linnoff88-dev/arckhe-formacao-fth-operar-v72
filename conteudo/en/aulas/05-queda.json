@@ -1,0 +1,294 @@
+{
+  "slug": "queda",
+  "num": 5,
+  "menu": "Fall",
+  "titulo": "When it falls: detect, damp, and get up",
+  "titulo_curto": "Detecting the fall",
+  "minutos": 15,
+  "lead": "Every humanoid under test falls. What separates a prepared lab from a broken robot is what the software does in the first tenths of a second and what the people do afterward. In this lesson the simulated G1 really falls, and your IMU detector sends damping without trying to catch the tumble.",
+  "objetivo": "detect the G1's fall from the IMU tilt and send damping, without trying to get up on its own.",
+  "competencias": [
+    "detectar-queda-pela-imu",
+    "escolher-um-limiar",
+    "conduzir-o-pos-queda"
+  ],
+  "aprende": [
+    {
+      "icone": "alvo",
+      "t": "Why holding a pose with PD is not balance"
+    },
+    {
+      "icone": "grafico",
+      "t": "Tilt with a threshold: too early × too late"
+    },
+    {
+      "icone": "escudo",
+      "t": "Damp instead of locking the motors"
+    },
+    {
+      "icone": "lista",
+      "t": "Getting up is a human procedure, after inspection"
+    }
+  ],
+  "hero_alt": "Humanoid robot lying on its side on a gray rug in a dark lab, limbs relaxed, after a controlled fall.",
+  "secoes": [
+    {
+      "tipo": "diagrama",
+      "titulo": "From tilt to inspection",
+      "sub": "Click each step.",
+      "nos": [
+        {
+          "icone": "alvo",
+          "titulo": "IMU",
+          "sub": "quaternion",
+          "detalhe": "The detector only uses what the real robot always sends: the IMU quaternion in rt/lowstate. Pelvis height does not come for free on the real robot.",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "imu_state.quaternion"
+            }
+          ]
+        },
+        {
+          "icone": "grafico",
+          "titulo": "Threshold",
+          "sub": "40°",
+          "forte": true,
+          "detalhe": "Trunk tilt above the threshold counts as a fall. The kit uses 40°: high enough not to trigger on normal sway, low enough to act during the tumble.",
+          "itens": [
+            {
+              "icone": "relogio",
+              "t": "≈ 500 ms after the 10°"
+            }
+          ]
+        },
+        {
+          "icone": "escudo",
+          "titulo": "Damp",
+          "sub": "kp = 0",
+          "detalhe": "All motors at kp = 0 and kd = 2. Keeping the motors stiff during the fall does not hold the robot up and fights the impact. Damping, like the high-level Damp(), lets the body settle.",
+          "itens": [
+            {
+              "icone": "x",
+              "t": "without trying to get up"
+            }
+          ]
+        },
+        {
+          "icone": "arquivo",
+          "titulo": "Log",
+          "sub": "lesson 7",
+          "detalhe": "The recorded session shows the before, the during, and the after. Without a record, the investigation turns into guesswork.",
+          "itens": [
+            {
+              "icone": "arquivo",
+              "t": "sessao.mcap"
+            }
+          ]
+        },
+        {
+          "icone": "lupa",
+          "titulo": "Inspect",
+          "sub": "people",
+          "detalhe": "Stop, check whether anyone was hurt, inspect the robot, and find the cause before powering it back on. Getting up is a human procedure: the robot goes back to the gantry and the test starts again from the suspended step.",
+          "itens": [
+            {
+              "icone": "portao",
+              "t": "back to the gantry"
+            }
+          ]
+        }
+      ],
+      "legenda": "What the robot does on its own ends at damping. The rest is up to people."
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Three things the fall teaches",
+      "sub": "Click each one.",
+      "passos": [
+        {
+          "titulo": "PD does not balance",
+          "sub": "measured",
+          "texto": [
+            "In practice, in this lesson, the script holds the starting pose with the gains from the official example. Released from the elastic band, the simulator's G1 falls right after, with no push at all.",
+            "Standing up takes balance control: the manufacturer's (high level) or your own policy (courses 1 and 2)."
+          ]
+        },
+        {
+          "titulo": "Threshold",
+          "sub": "choice",
+          "texto": [
+            "A low threshold fires on normal sway and stops the test for no reason. A threshold that is too high only acts once the robot is already on the floor, or never.",
+            "The \"Common mistake\" tab shows the 170° threshold: the robot fell and the detector never fired, with the motors stiff the whole time."
+          ]
+        },
+        {
+          "titulo": "After",
+          "sub": "procedure",
+          "texto": [
+            "Stop the session, check on the people, log it with photos and the MCAP, do not power back on without an inspection, find the cause.",
+            "Only then does the robot go back to the gantry. This step goes into your deployment plan (lesson 8) as a stop condition."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Release, fall, detect",
+      "sub": "The simulator holds the G1 on the elastic band with its feet on the ground and releases it at t = 3 s. The queda.py script holds the pose with PD, watches the tilt, and damps once it passes 40°.",
+      "blocos": [
+        {
+          "rot": "Terminal · simulator + detector",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F/operar && . $F/.venv/bin/activate\npython3 kit/sim.py --s 12 --soltar-em 3 &\npython3 kit/queda.py; echo \"saída: $?\"\nwait"
+        },
+        {
+          "rot": "Excerpt · kit/queda.py",
+          "icone": "arquivo",
+          "conteudo": "    incl = op.inclinacao(s.imu_state.quaternion)\n    incl_max = max(incl_max, incl)\n    t = t_ciclo - inicio\n    if t10 is None and incl > 10:\n        t10 = t\n    if caiu is None and incl > a.limite:\n        caiu = t"
+        },
+        {
+          "rot": "Terminal · the common mistake: threshold too high",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F/operar && . $F/.venv/bin/activate\npython3 kit/sim.py --s 12 --soltar-em 3 > /dev/null &\npython3 kit/queda.py --limite 170; echo \"saída: $?\"\nwait"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Captured output (10/19/2026)",
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 12 s · suspenso: não · elástico solta em t = 3 s\nsegurando a pose inicial com PD · limiar de queda: 40° de inclinação do tronco\nqueda detectada: inclinação passou de 40° (≈ 500 ms depois de passar de 10°)\namortecimento enviado: kp=0, kd=2 em todos os motores (sem tentar levantar)\nno fim: inclinação acima de 40°: sim · motores amortecidos\nsaída: 0\nsimulador: fim em t = 12.0 s · robô no chão</pre><p>The fall takes about half a second to go from 10° to 40°. The detector acts in the middle of the tumble, and the robot ends up on the floor with the motors damped.</p>"
+          },
+          {
+            "rot": "Common mistake: 170° threshold",
+            "html": "<pre>segurando a pose inicial com PD · limiar de queda: 170° de inclinação do tronco\nnenhuma queda detectada: o limiar de 170° nunca foi atingido · motores continuaram rígidos\nsaída: 1</pre><p>The robot fell all the same, but the threshold was never reached: no damping, motors stiff during the impact, code 1.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Practice",
+      "sub": "Fall on purpose, in the simulator.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Detect the fall",
+          "min": "5 min",
+          "texto": "Run the detector block and note how long the tumble took from 10° to 40°.",
+          "pronto": "<code>python3 kit/queda.py; echo \"saída: $?\"</code> → <code>queda detectada: inclinação passou de 40°</code>, <code>amortecimento enviado</code> and <code>saída: 0</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · The wrong threshold",
+          "min": "5 min",
+          "texto": "Run the common-mistake block and write, in one line, what threshold you would use on your robot and why.",
+          "pronto": "<code>python3 kit/queda.py --limite 170; echo \"saída: $?\"</code> → <code>nenhuma queda detectada</code> and <code>saída: 1</code>."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · The post-fall step in the checklist",
+          "min": "5 min",
+          "texto": "In your ~/fth/checklist.yaml, add the chosen threshold and who decides to power back on after a fall to item 8.",
+          "pronto": "<code>python3 operar/kit/conferir_checklist.py checklist.yaml</code> still shows <code>12 itens, 0 em branco</code>."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Lesson quiz",
+      "sub": "The explanation appears after your answer.",
+      "perguntas": [
+        {
+          "p": "The script held the pose with PD and the G1 fell anyway. Why?",
+          "opcoes": [
+            "Because the gains in the official example are wrong.",
+            "Because DDS lost messages during the fall.",
+            "Because holding a pose is not balance control.",
+            "Because the simulator applies a sideways push to the robot on its own."
+          ],
+          "certa": 2,
+          "explica": "PD on each joint holds angles, not the center of mass over the feet. Standing up takes a balance controller or a trained policy.",
+          "ref": "passos",
+          "cert": true
+        },
+        {
+          "p": "Why does the detector use the IMU and not the pelvis height?",
+          "opcoes": [
+            "Because the real robot always sends the IMU in rt/lowstate.",
+            "Because the IMU is more accurate than MuJoCo.",
+            "Because the pelvis height only exists on the real robot, never in the simulator.",
+            "Because the IMU measures the motor temperature."
+          ],
+          "certa": 0,
+          "explica": "In the simulator the height comes for free; on the real robot it doesn't. The detector has to use what exists in both: the IMU quaternion.",
+          "ref": "diagrama"
+        },
+        {
+          "p": "Once a fall is detected, what does the kit send to the motors?",
+          "opcoes": [
+            "High kp to lock the body in the current pose.",
+            "A sequence for the robot to get up on its own.",
+            "mode = 1, high kp, and the standing pose as the target.",
+            "kp = 0 and kd = 2: damping."
+          ],
+          "certa": 3,
+          "explica": "Damping lets the body settle instead of fighting the fall; it's what the high-level Damp() does. Getting up is a human procedure, after inspection.",
+          "ref": "codigo"
+        },
+        {
+          "p": "With a 170° threshold, what happened?",
+          "opcoes": [
+            "The detector fired too early, with the robot standing.",
+            "The robot fell and the detector never fired.",
+            "The robot didn't fall because it got stiffer.",
+            "The simulator rejected the threshold and exited with an error."
+          ],
+          "certa": 1,
+          "explica": "The torso never reaches 170° of tilt lying on the floor. A threshold that's too high is the same as having no detector.",
+          "ref": "codigo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "In three sentences",
+      "itens": [
+        {
+          "t": "It falls",
+          "texto": "PD holding a pose does not balance: released, the G1 falls."
+        },
+        {
+          "t": "Detects",
+          "texto": "IMU tilt above the threshold → damping."
+        },
+        {
+          "t": "After",
+          "texto": "Stop, inspect, record; getting up is for the people."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Going further",
+      "links": [
+        {
+          "t": "Balance, CoM, and support polygon: FTH course 0, lesson 6",
+          "href": "https://inematds.github.io/formacao-fth-anatomia-v72/en/",
+          "icone": "alvo"
+        },
+        {
+          "t": "Evaluating under a push: FTH course 1",
+          "href": "https://inematds.github.io/formacao-fth-locomocao-v72/en/",
+          "icone": "robo"
+        },
+        {
+          "t": "G1's LocoClient (Damp, ZeroTorque)",
+          "href": "https://github.com/unitreerobotics/unitree_sdk2_python/blob/master/unitree_sdk2py/g1/loco/g1_loco_client.py",
+          "icone": "git"
+        }
+      ]
+    }
+  ]
+}

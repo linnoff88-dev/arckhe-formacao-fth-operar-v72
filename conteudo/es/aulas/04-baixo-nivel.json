@@ -1,0 +1,298 @@
+{
+  "slug": "baixo-nivel",
+  "num": 4,
+  "menu": "Comando",
+  "titulo": "Comandar a bajo nivel sin romper nada",
+  "titulo_curto": "Bajo nivel seguro",
+  "minutos": 20,
+  "lead": "Mandar un objetivo a 29 motores es fácil; lo difícil es lo que pasa cuando el objetivo está lejos, fuera del límite o deja de llegar. En esta lección comandas el G1 suspendido con tres protecciones (límite del MJCF, rampa y watchdog) y ves, en el mismo script, cómo el escalón pide más torque del que tiene el motor.",
+  "objetivo": "comandar las 29 articulaciones del G1 con límite, rampa y watchdog, y ver cómo el comando en escalón pide torque por encima del límite.",
+  "competencias": [
+    "montar-um-lowcmd",
+    "aplicar-limite-e-rampa",
+    "implementar-um-watchdog"
+  ],
+  "aprende": [
+    {
+      "icone": "lista",
+      "t": "Qué va en un MotorCmd_: mode, q, dq, tau, kp, kd"
+    },
+    {
+      "icone": "grafico",
+      "t": "Rampa × escalón: el torque que pide cada uno"
+    },
+    {
+      "icone": "relogio",
+      "t": "Watchdog: un comando viejo se vuelve amortiguación"
+    },
+    {
+      "icone": "cadeado",
+      "t": "CRC y mode_machine, que el robot real exige"
+    }
+  ],
+  "hero_alt": "Rodilla y pierna de un robot humanoide suspendido en un pórtico, con un cable hasta una placa de driver de motor en el banco de trabajo.",
+  "secoes": [
+    {
+      "tipo": "diagrama",
+      "titulo": "Tres protecciones entre la policy y el motor",
+      "sub": "Haz clic en cada bloque.",
+      "nos": [
+        {
+          "icone": "cerebro",
+          "titulo": "Policy",
+          "sub": "50 Hz",
+          "detalhe": "Calcula el objetivo de cada articulación y le pone la hora. En el kit es una interpolación hasta la pose de trabajo; en el curso 1 sería tu red entrenada.",
+          "itens": [
+            {
+              "icone": "relogio",
+              "t": "cada 20 ms"
+            }
+          ]
+        },
+        {
+          "icone": "alvo",
+          "titulo": "Límite",
+          "sub": "MJCF",
+          "detalhe": "El objetivo se recorta al rango de cada articulación (range del MJCF, con margen de 0,05 rad). El torque de cada motor tiene un tope en el ctrlrange: cadera 88, rodilla 139, tobillo 50, pitch y yaw de la muñeca 5 N·m en el g1_29dof.xml.",
+          "itens": [
+            {
+              "icone": "arquivo",
+              "t": "g1_29dof.xml"
+            }
+          ]
+        },
+        {
+          "icone": "grafico",
+          "titulo": "Rampa",
+          "sub": "3 s",
+          "forte": true,
+          "detalhe": "El objetivo sale de la pose actual y llega a la pose final poco a poco. El ejemplo oficial del G1 hace lo mismo: 3 s hasta la postura inicial antes de cualquier otro movimiento.",
+          "itens": [
+            {
+              "icone": "seta",
+              "t": "(1 − r)·q0 + r·alvo"
+            }
+          ]
+        },
+        {
+          "icone": "escudo",
+          "titulo": "Watchdog",
+          "sub": "100 ms",
+          "detalhe": "El lazo de envío (cada 2 ms) mira la edad de la marca de tiempo de la policy. Más de 100 ms sin respuesta: cambia a amortiguación (kp = 0, kd = 2) y no vuelve solo.",
+          "itens": [
+            {
+              "icone": "x",
+              "t": "no se reactiva solo"
+            }
+          ]
+        },
+        {
+          "icone": "chip",
+          "titulo": "Motor",
+          "sub": "PD",
+          "detalhe": "En el simulador, el puente calcula tau + kp·(q* − q) + kd·(dq* − dq) y MuJoCo lo recorta al ctrlrange. En el robot real, el lazo corre en el driver del motor; su fórmula interna no está en el SDK.",
+          "itens": [
+            {
+              "icone": "lista",
+              "t": "rt/lowcmd"
+            }
+          ]
+        }
+      ],
+      "legenda": "El watchdog del kit es tuyo, en tu controlador. Lo que el firmware del robot hace sin comando no está documentado en el SDK: no cuentes con eso. Y corre en el mismo proceso del envío: si el proceso muere, lo que sostiene al robot es la parada de emergencia física y el pórtico."
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Qué lleva un comando",
+      "sub": "Haz clic en cada parte.",
+      "passos": [
+        {
+          "titulo": "MotorCmd_",
+          "sub": "6 campos",
+          "texto": [
+            "mode (1 habilita, 0 deshabilita), q (objetivo), dq (velocidad objetivo), tau (torque sumado), kp y kd. No hay Ki ni un modo global de \"posición\" o \"torque\".",
+            "Rígido = kp alto; solo torque = kp y kd en cero y tau completado; amortiguación = kp en cero y kd pequeño."
+          ],
+          "exemplo": {
+            "rot": "Ganancias del ejemplo oficial",
+            "texto": "Piernas 60/60/60/100/40/40, cintura 60/40/40, brazos 40; kd 1 (rodilla 2). Punto de partida del ejemplo, no \"estándar del robot\"."
+          }
+        },
+        {
+          "titulo": "Encabezado",
+          "sub": "CRC y modo",
+          "texto": [
+            "mode_pr = 0 (PR: pitch/roll en serie), mode_machine copiado del primer LowState_, y crc = CRC().Crc(cmd) antes de publicar.",
+            "El simulador Python no verifica el CRC y envía mode_machine = 0; el kit completa ambos de todos modos, como el ejemplo oficial, para que el código sea igual al del robot."
+          ]
+        },
+        {
+          "titulo": "Lazo de 2 ms",
+          "sub": "envío",
+          "texto": [
+            "El ejemplo oficial del G1 envía cada 2 ms (control_dt_ = 0,002). La política puede ser más lenta (50 Hz): el lazo rápido reenvía el último objetivo con los límites.",
+            "En ese lazo vive el watchdog: ve cuándo el objetivo envejece."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Rampa, límites y watchdog en el G1 suspendido",
+      "sub": "6 s de comando: rampa de 3 s hasta la pose de trabajo (rodillas y codos doblados), se mantiene, y en t = 4,5 s la \"política\" se traba a propósito.",
+      "blocos": [
+        {
+          "rot": "Terminal · simulador + rampa",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F/operar && . $F/.venv/bin/activate\npython3 kit/sim.py --s 9 --suspenso &\npython3 kit/rampa.py; echo \"saída: $?\"\nwait"
+        },
+        {
+          "rot": "Fragmento · kit/rampa.py",
+          "icone": "arquivo",
+          "conteudo": "    idade = t_ciclo - comp[\"carimbo\"]\n    if not amortecendo and idade > IDADE_MAX:\n        amortecendo = True\n        print(f\"política sem resposta desde t = {a.trava_em:.1f} s\")\n        print(f\"watchdog: comando velho há mais de {IDADE_MAX * 1000:.0f} ms → amortecimento ativado (kp=0, kd={KD_AMORTECER:g})\")\n    cmd.mode_pr, cmd.mode_machine = 0, modo\n    for i in range(op.N):\n        m_ = cmd.motor_cmd[i]\n        m_.mode, m_.dq, m_.tau = 1, 0.0, 0.0\n        if amortecendo:\n            m_.q, m_.kp, m_.kd = 0.0, 0.0, KD_AMORTECER\n        else:\n            m_.q, m_.kp, m_.kd = comp[\"alvo\"][i], op.KP[i], op.KD[i]"
+        },
+        {
+          "rot": "Terminal · el error común: escalón",
+          "icone": "terminal",
+          "conteudo": "F=${FTH:-$HOME/fth}; cd $F/operar && . $F/.venv/bin/activate\npython3 kit/sim.py --s 9 --suspenso &\npython3 kit/rampa.py --sem-rampa; echo \"saída: $?\"\nwait"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Salida capturada (19/10/2026)",
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 9 s · suspenso: sim\nestado recebido: 29 juntas · pose inicial lida · mode_machine = 0\nlimites: 29/29 alvos já dentro da faixa do MJCF (margem 0.05 rad), 0 recortados\npolítica sem resposta desde t = 4.5 s\nwatchdog: comando velho há mais de 100 ms → amortecimento ativado (kp=0, kd=2)\nrampa de 3 s · todas as juntas pediram menos de 50 % do torque máximo\njuntas que pediram acima do limite: 0\nciclo de envio: 2 ms · watchdog: amortecimento ativado\nsaída: 0\nsimulador: fim em t = 9.0 s · robô suspenso (pés fora do chão)</pre><p>Con rampa, todas las articulaciones quedan por debajo de la mitad del tope. La política se traba, el watchdog ve envejecer el comando y amortigua.</p>"
+          },
+          {
+            "rot": "Error común: escalón",
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 9 s · suspenso: sim\nestado recebido: 29 juntas · pose inicial lida · mode_machine = 0\nlimites: 29/29 alvos já dentro da faixa do MJCF (margem 0.05 rad), 0 recortados\npolítica sem resposta desde t = 4.5 s\nwatchdog: comando velho há mais de 100 ms → amortecimento ativado (kp=0, kd=2)\ndegrau · junta mais perto do limite: left_wrist_pitch (9 de 5 N·m, ≈ 170 %)\njuntas que pediram acima do limite: 4\nciclo de envio: 2 ms · watchdog: amortecimento ativado\nsaída: 1\nsimulador: fim em t = 9.0 s · robô suspenso (pés fora do chão)</pre><p>El mismo objetivo de golpe: cuatro articulaciones piden por encima del tope, y la muñeca pide casi el doble de lo que tiene. En el robot real eso es un tirón y un motor saturado; el script sale con código 1.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Práctica",
+      "sub": "Las tres protecciones, medidas.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Rampa con watchdog",
+          "min": "5 min",
+          "texto": "Ejecuta el bloque de la rampa y ubica en la salida el momento en que actúa el watchdog.",
+          "pronto": "<code>python3 kit/rampa.py; echo \"saída: $?\"</code> → <code>juntas que pediram acima do limite: 0</code>, <code>watchdog: amortecimento ativado</code> y <code>saída: 0</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Ver cómo falla el escalón",
+          "min": "5 min",
+          "texto": "Ejecuta el bloque del error común y di qué articulación pasó más el límite y por qué justo esa.",
+          "pronto": "<code>python3 kit/rampa.py --sem-rampa; echo \"saída: $?\"</code> → <code>juntas que pediram acima do limite: 4</code> y <code>saída: 1</code>."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · Leer el límite en el MJCF",
+          "min": "5 min",
+          "texto": "Encuentra en el MJCF del simulador el tope de torque de la muñeca que se pasó en el escalón.",
+          "pronto": "<code>grep -c 'ctrlrange=\"-5 5\"' ~/fth/unitree_mujoco/unitree_robots/g1/g1_29dof.xml</code> → <code>4</code> (pitch y yaw de las dos muñecas, tope de 5 N·m)."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Prueba de la clase",
+      "sub": "La explicación aparece después de tu respuesta.",
+      "perguntas": [
+        {
+          "p": "¿Qué campo NO existe en un MotorCmd_ del G1?",
+          "opcoes": [
+            "kp",
+            "tau",
+            "mode",
+            "ki"
+          ],
+          "certa": 3,
+          "explica": "El comando tiene mode, q, dq, tau, kp y kd. No hay término integral: el PID con Ki del curso antiguo no corresponde al SDK.",
+          "ref": "passos",
+          "cert": true
+        },
+        {
+          "p": "La política dejó de mandar objetivos. ¿Qué hace el watchdog del kit?",
+          "opcoes": [
+            "Repite el último objetivo para siempre, con las mismas ganancias.",
+            "Cambia a amortiguación (kp = 0, kd = 2) y no vuelve solo.",
+            "Apaga todo el DDS para que el robot no reciba ningún mensaje más.",
+            "Manda al robot a la pose cero con kp alto."
+          ],
+          "certa": 1,
+          "explica": "Un comando viejo es señal de que algo se trabó. Amortiguar es el modo seguro; volver solo escondería la falla.",
+          "ref": "diagrama"
+        },
+        {
+          "p": "¿Por qué el escalón pidió más torque que la rampa, con el mismo objetivo?",
+          "opcoes": [
+            "Porque el escalón usa ganancias kp mayores.",
+            "Porque el simulador recorta el torque solo cuando hay rampa en el comando.",
+            "Porque el error q* − q es grande de una vez y el PD lo multiplica por kp.",
+            "Porque el escalón desactiva el límite de torque declarado en el MJCF del G1."
+          ],
+          "certa": 2,
+          "explica": "En el PD, torque ≈ kp·(q* − q). Con rampa el error se mantiene pequeño todo el tiempo; en el escalón, el error completo aparece en el primer ciclo.",
+          "ref": "codigo"
+        },
+        {
+          "p": "El simulador no verifica el CRC. ¿Por qué el kit lo rellena igual?",
+          "opcoes": [
+            "Para que el mismo código pueda ir al robot real, que sigue el ejemplo oficial con CRC.",
+            "Porque sin CRC MuJoCo no avanza el paso.",
+            "Porque el CRC es el campo que define en qué dominio DDS sale el comando.",
+            "Porque el CRC reemplaza al watchdog."
+          ],
+          "certa": 0,
+          "explica": "El ejemplo oficial calcula CRC().Crc(cmd) y copia el mode_machine. El ensayo en el simulador vale más cuando el código es el mismo que el del robot real.",
+          "ref": "passos"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "En tres frases",
+      "itens": [
+        {
+          "t": "Límite",
+          "texto": "Objetivo recortado al rango del MJCF; torque con tope en el ctrlrange."
+        },
+        {
+          "t": "Rampa",
+          "texto": "Del punto actual al objetivo en segundos, nunca de golpe."
+        },
+        {
+          "t": "Watchdog",
+          "texto": "Un comando viejo se convierte en amortiguación y no se reactiva solo."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir más allá",
+      "links": [
+        {
+          "t": "Ejemplo oficial de bajo nivel del G1",
+          "href": "https://github.com/unitreerobotics/unitree_sdk2_python/blob/master/example/g1/low_level/g1_low_level_example.py",
+          "icone": "git"
+        },
+        {
+          "t": "PD de articulación y ganancias en la locomoción: curso 1 de la FTH",
+          "href": "https://inematds.github.io/formacao-fth-locomocao-v72/es/",
+          "icone": "robo"
+        },
+        {
+          "t": "Actuador real, retardo y saturación: curso 2 de la FTH",
+          "href": "https://inematds.github.io/formacao-fth-sim2real-v72/es/",
+          "icone": "chip"
+        }
+      ]
+    }
+  ]
+}

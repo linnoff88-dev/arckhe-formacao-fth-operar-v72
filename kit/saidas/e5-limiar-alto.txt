@@ -1,0 +1,3 @@
+segurando a pose inicial com PD · limiar de queda: 170° de inclinação do tronco
+nenhuma queda detectada: o limiar de 170° nunca foi atingido · motores continuaram rígidos
+saída: 1
