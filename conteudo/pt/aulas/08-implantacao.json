@@ -332,37 +332,37 @@
       "links": [
         {
           "t": "FTH 0 · O corpo do humanoide",
-          "href": "https://inematds.github.io/formacao-fth-anatomia-v72/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
           "t": "FTH 1 · Ensinar a andar (locomoção por RL)",
-          "href": "https://inematds.github.io/formacao-fth-locomocao-v72/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
           "t": "FTH 2 · Do simulador ao chão (sim-to-real)",
-          "href": "https://inematds.github.io/formacao-fth-sim2real-v72/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
           "t": "FTH 3 · Corpo inteiro: imitar, teleoperar e obedecer",
-          "href": "https://inematds.github.io/formacao-fth-corpo-inteiro-v72/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
           "t": "FTH 4 · Operar um humanoide real (este curso)",
-          "href": "https://inematds.github.io/formacao-fth-operar-v72/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
           "t": "VLA: robôs que veem, entendem e agem",
-          "href": "https://inematds.github.io/vla-v72/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "cerebro"
         },
         {
           "t": "Robótica do zero: curso robot",
-          "href": "https://inematds.github.io/robot/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         }
       ]

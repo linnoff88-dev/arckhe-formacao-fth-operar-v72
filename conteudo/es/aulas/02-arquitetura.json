@@ -152,7 +152,7 @@
         {
           "rot": "Terminal · simulador y SDK",
           "icone": "terminal",
-          "conteudo": "F=${FTH:-$HOME/fth}; mkdir -p $F && cd $F\n[ -d .venv ] || python3.12 -m venv .venv; . .venv/bin/activate\npip install -q mujoco==3.16.0 numpy pygame==2.6.1 mcap==1.6.0\n[ -d operar ] || git clone -q --depth 1 https://github.com/inematds/formacao-fth-operar-v72 operar\n[ -d unitree_mujoco ] || git clone -q --filter=blob:none --sparse https://github.com/unitreerobotics/unitree_mujoco\n(cd unitree_mujoco && git sparse-checkout set simulate_python unitree_robots/g1 && git checkout -q 1eb6642)\n[ -d unitree_sdk2_python ] || git clone -q https://github.com/unitreerobotics/unitree_sdk2_python\n(cd unitree_sdk2_python && git checkout -q 814556d)\nfor r in unitree_mujoco unitree_sdk2_python; do git -C $r log -1 --format=\"$r %h (%ad)\" --date=short; done"
+          "conteudo": "F=${FTH:-$HOME/fth}; mkdir -p $F && cd $F\n[ -d .venv ] || python3.12 -m venv .venv; . .venv/bin/activate\npip install -q mujoco==3.16.0 numpy pygame==2.6.1 mcap==1.6.0\n[ -d operar ] || git clone -q --depth 1 https://github.com/linnoff88-dev/formacao-fth-operar-v72 operar\n[ -d unitree_mujoco ] || git clone -q --filter=blob:none --sparse https://github.com/unitreerobotics/unitree_mujoco\n(cd unitree_mujoco && git sparse-checkout set simulate_python unitree_robots/g1 && git checkout -q 1eb6642)\n[ -d unitree_sdk2_python ] || git clone -q https://github.com/unitreerobotics/unitree_sdk2_python\n(cd unitree_sdk2_python && git checkout -q 814556d)\nfor r in unitree_mujoco unitree_sdk2_python; do git -C $r log -1 --format=\"$r %h (%ad)\" --date=short; done"
         },
         {
           "rot": "Terminal · CycloneDDS 0.10.2 y SDK",
@@ -328,7 +328,7 @@
         },
         {
           "t": "El cuerpo del G1 en MuJoCo: curso 0 de la FTH",
-          "href": "https://inematds.github.io/formacao-fth-anatomia-v72/es/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         }
       ]

@@ -161,7 +161,7 @@
         {
           "rot": "Terminal · baixar o modelo e conferir",
           "icone": "terminal",
-          "conteudo": "F=${FTH:-$HOME/fth}; mkdir -p $F && cd $F\n[ -d operar ] || git clone -q --depth 1 https://github.com/inematds/formacao-fth-operar-v72 operar\n[ -f checklist.yaml ] || cp operar/kit/checklist-modelo.yaml checklist.yaml\npython3 operar/kit/conferir_checklist.py checklist.yaml; echo \"saída: $?\""
+          "conteudo": "F=${FTH:-$HOME/fth}; mkdir -p $F && cd $F\n[ -d operar ] || git clone -q --depth 1 https://github.com/linnoff88-dev/formacao-fth-operar-v72 operar\n[ -f checklist.yaml ] || cp operar/kit/checklist-modelo.yaml checklist.yaml\npython3 operar/kit/conferir_checklist.py checklist.yaml; echo \"saída: $?\""
         },
         {
           "rot": "Arquivo · kit/checklist-modelo.yaml",
@@ -299,12 +299,12 @@
         },
         {
           "t": "Normas e AI Act para robôs: curso vla-v72",
-          "href": "https://inematds.github.io/vla-v72/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "escudo"
         },
         {
           "t": "Pessoas ao lado de robôs: curso segrobot",
-          "href": "https://inematds.github.io/segrobot/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "usuario"
         }
       ]

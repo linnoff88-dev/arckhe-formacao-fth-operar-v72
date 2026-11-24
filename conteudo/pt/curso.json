@@ -1,13 +1,13 @@
 {
  "id": "formacao-fth-operar-v72",
  "lang": "pt-BR",
- "url": "https://inematds.github.io/formacao-fth-operar-v72/",
+ "url": "https://linnoff88-dev.github.io/
  "nome": "FTH 4 · Operar um humanoide real",
  "sub": "SDK, ROS 2 e segurança",
  "icone": "robo",
  "volta": {
-  "t": "INEMA.CLUB",
-  "href": "https://inema.club/"
+  "t": "ARCKHÉ AI",
+  "href": "https://ARCKHÉ AI/"
  },
  "lado_card": {
   "rot": "O robô das práticas",
@@ -16,7 +16,7 @@
   "link": "Abrir o unitree_mujoco",
   "href": "https://github.com/unitreerobotics/unitree_mujoco"
  },
- "rodape": "INEMA.CLUB · conteúdo aberto e gratuito · formato INEMA Learning v7.2 · FTH — Formação Tecnológica em Humanoides, curso 4 de 5 · <a href=\"https://inema.club/\">inema.club</a> · <a href=\"https://github.com/inematds/formacao-fth-operar-v72\">kit do curso no GitHub</a>",
+ "rodape": "ARCKHÉ AI · conteúdo aberto e gratuito · formato ARCKHÉ Learning v7.2 · FTH — Formação Tecnológica em Humanoides, curso 4 de 5 · <a href=\"https://ARCKHÉ AI/\">ARCKHÉ AI</a> · <a href=\"https://github.com/linnoff88-dev/formacao-fth-operar-v72\">kit do curso no GitHub</a>",
  "videos": {},
  "inicio": {
   "kicker": "FTH — Formação Tecnológica em Humanoides · curso 4 de 5 · 8 aulas",
@@ -25,7 +25,7 @@
   "cta": "Começar pela aula 1",
   "cta2": {
    "t": "Ver o kit no GitHub",
-   "href": "https://github.com/inematds/formacao-fth-operar-v72"
+   "href": "https://github.com/linnoff88-dev/formacao-fth-operar-v72"
   },
   "capa_alt": "Robô humanoide industrial suspenso num pórtico de aço, com um botão vermelho de parada de emergência em primeiro plano, e o título Operar um humanoide real.",
   "numeros": [
@@ -55,7 +55,7 @@
      "rot": "Curso 0",
      "t": "O corpo do humanoide",
      "l": "Do atuador ao modelo de simulação: MJCF, juntas, torque, sensores e equilíbrio.",
-     "href": "https://inematds.github.io/formacao-fth-anatomia-v72/",
+     "href": "https://linnoff88-dev.github.io/
      "href_idioma": true,
      "img": "assets/img/cursos/anatomia.jpg"
     },
@@ -63,7 +63,7 @@
      "rot": "Curso 1",
      "t": "Ensinar a andar",
      "l": "Locomoção por RL em simulação: PD, recompensa, PPO e avaliação.",
-     "href": "https://inematds.github.io/formacao-fth-locomocao-v72/",
+     "href": "https://linnoff88-dev.github.io/
      "href_idioma": true,
      "img": "assets/img/cursos/locomocao.jpg"
     },
@@ -71,7 +71,7 @@
      "rot": "Curso 2",
      "t": "Do simulador ao chão",
      "l": "Sim-to-real: randomização, identificação, atuador, sim2sim e a escada.",
-     "href": "https://inematds.github.io/formacao-fth-sim2real-v72/",
+     "href": "https://linnoff88-dev.github.io/
      "href_idioma": true,
      "img": "assets/img/cursos/sim2real.jpg"
     },
@@ -79,7 +79,7 @@
      "rot": "Curso 3",
      "t": "Corpo inteiro",
      "l": "Imitar, teleoperar e obedecer: retargeting, motion tracking e teleoperação.",
-     "href": "https://inematds.github.io/formacao-fth-corpo-inteiro-v72/",
+     "href": "https://linnoff88-dev.github.io/
      "href_idioma": true,
      "img": "assets/img/cursos/corpo-inteiro.jpg"
     },
@@ -87,7 +87,7 @@
      "rot": "Curso 4",
      "t": "Operar um humanoide real",
      "l": "Este curso: SDK, ROS 2 e segurança, no simulador do fabricante.",
-     "href": "https://inematds.github.io/formacao-fth-operar-v72/",
+     "href": "https://linnoff88-dev.github.io/
      "href_idioma": true,
      "img": "assets/img/cursos/operar.jpg"
     }

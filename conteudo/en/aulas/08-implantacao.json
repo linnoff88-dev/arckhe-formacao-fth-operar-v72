@@ -332,37 +332,37 @@
       "links": [
         {
           "t": "FTH 0 · The humanoid's body",
-          "href": "https://inematds.github.io/formacao-fth-anatomia-v72/en/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
           "t": "FTH 1 · Teaching it to walk (locomotion by RL)",
-          "href": "https://inematds.github.io/formacao-fth-locomocao-v72/en/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
           "t": "FTH 2 · From simulator to floor (sim-to-real)",
-          "href": "https://inematds.github.io/formacao-fth-sim2real-v72/en/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
           "t": "FTH 3 · Whole body: imitate, teleoperate and obey",
-          "href": "https://inematds.github.io/formacao-fth-corpo-inteiro-v72/en/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
           "t": "FTH 4 · Operating a real humanoid (this course)",
-          "href": "https://inematds.github.io/formacao-fth-operar-v72/en/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
           "t": "VLA: robots that see, understand and act",
-          "href": "https://inematds.github.io/vla-v72/en/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "cerebro"
         },
         {
           "t": "Robotics from scratch: robot course",
-          "href": "https://inematds.github.io/robot/",
+          "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         }
       ]
