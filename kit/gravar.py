@@ -3,7 +3,7 @@
   python3 kit/gravar.py sessao.mcap --n 600     # 600 mensagens ≈ 3 s a 200 Hz
 
 MCAP é um dos formatos do rosbag2 (`ros2 bag record -s mcap`, plugin rosbag2_storage_mcap da aula 6); aqui
-ele é escrito direto pela biblioteca mcap, para o registro não depender do contêiner ROS. Cada mensagem guarda o tick, a IMU e as
+ele é escrito direto pela biblioteca mcap, para o registro nêo depender do contêiner ROS. Cada mensagem guarda o tick, a IMU e as
 posições, velocidades e torques estimados dos 29 motores.
 """
 import argparse

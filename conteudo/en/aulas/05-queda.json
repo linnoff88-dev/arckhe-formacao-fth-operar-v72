@@ -158,11 +158,11 @@
         "abas": [
           {
             "rot": "Captured output (10/19/2026)",
-            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 12 s · suspenso: não · elástico solta em t = 3 s\nsegurando a pose inicial com PD · limiar de queda: 40° de inclinação do tronco\nqueda detectada: inclinação passou de 40° (≈ 500 ms depois de passar de 10°)\namortecimento enviado: kp=0, kd=2 em todos os motores (sem tentar levantar)\nno fim: inclinação acima de 40°: sim · motores amortecidos\nsaída: 0\nsimulador: fim em t = 12.0 s · robô no chão</pre><p>The fall takes about half a second to go from 10° to 40°. The detector acts in the middle of the tumble, and the robot ends up on the floor with the motors damped.</p>"
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 12 s · suspenso: nêo · elástico solta em t = 3 s\nsegurando a pose inicial com PD · limiar de queda: 40° de inclinaçêo do tronco\nqueda detectada: inclinaçêo passou de 40° (≈ 500 ms depois de passar de 10°)\namortecimento enviado: kp=0, kd=2 em todos os motores (sem tentar levantar)\nno fim: inclinaçêo acima de 40°: sim · motores amortecidos\nsaída: 0\nsimulador: fim em t = 12.0 s · robô no chêo</pre><p>The fall takes about half a second to go from 10° to 40°. The detector acts in the middle of the tumble, and the robot ends up on the floor with the motors damped.</p>"
           },
           {
             "rot": "Common mistake: 170° threshold",
-            "html": "<pre>segurando a pose inicial com PD · limiar de queda: 170° de inclinação do tronco\nnenhuma queda detectada: o limiar de 170° nunca foi atingido · motores continuaram rígidos\nsaída: 1</pre><p>The robot fell all the same, but the threshold was never reached: no damping, motors stiff during the impact, code 1.</p>"
+            "html": "<pre>segurando a pose inicial com PD · limiar de queda: 170° de inclinaçêo do tronco\nnenhuma queda detectada: o limiar de 170° nunca foi atingido · motores continuaram rígidos\nsaída: 1</pre><p>The robot fell all the same, but the threshold was never reached: no damping, motors stiff during the impact, code 1.</p>"
           }
         ]
       }
@@ -177,7 +177,7 @@
           "titulo": "E1 · Detect the fall",
           "min": "5 min",
           "texto": "Run the detector block and note how long the tumble took from 10° to 40°.",
-          "pronto": "<code>python3 kit/queda.py; echo \"saída: $?\"</code> → <code>queda detectada: inclinação passou de 40°</code>, <code>amortecimento enviado</code> and <code>saída: 0</code>."
+          "pronto": "<code>python3 kit/queda.py; echo \"saída: $?\"</code> → <code>queda detectada: inclinaçêo passou de 40°</code>, <code>amortecimento enviado</code> and <code>saída: 0</code>."
         },
         {
           "id": "e2",

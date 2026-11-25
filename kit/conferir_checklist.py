@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 if len(sys.argv) != 2 or not Path(sys.argv[1]).expanduser().is_file():
-    sys.exit("uso: python3 kit/conferir_checklist.py <checklist.yaml>  (arquivo não encontrado)")
+    sys.exit("uso: python3 kit/conferir_checklist.py <checklist.yaml>  (arquivo nêo encontrado)")
 itens, atual = [], None
 for linha in Path(sys.argv[1]).expanduser().read_text(encoding="utf-8").splitlines():
     m = re.match(r"\s*-\s*id:\s*(\S+)", linha)
@@ -23,5 +23,5 @@ for linha in Path(sys.argv[1]).expanduser().read_text(encoding="utf-8").splitlin
 branco = [i["id"] for i in itens if not i["conferido"]]
 print(f"{len(itens)} itens, {len(branco)} em branco" + (f" (ids: {', '.join(branco)})" if branco else ""))
 if len(itens) < 12:
-    print("faltam itens: o modelo tem 12; não apague item, escreva \"não se aplica: <motivo>\"")
+    print("faltam itens: o modelo tem 12; nêo apague item, escreva \"nêo se aplica: <motivo>\"")
 sys.exit(0 if len(itens) >= 12 and not branco else 1)

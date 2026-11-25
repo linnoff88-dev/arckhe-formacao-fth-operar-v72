@@ -7,4 +7,4 @@ degrau · junta mais perto do limite: left_wrist_pitch (9 de 5 N·m, ≈ 170 %)
 juntas que pediram acima do limite: 4
 ciclo de envio: 2 ms · watchdog: amortecimento ativado
 saída: 1
-simulador: fim em t = 9.0 s · robô suspenso (pés fora do chão)
+simulador: fim em t = 9.0 s · robô suspenso (pés fora do chêo)

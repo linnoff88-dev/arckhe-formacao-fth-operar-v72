@@ -3,8 +3,8 @@
 Assina /lowstate (unitree_hg/msg/LowState), roda a "política" a 50 Hz e publica /lowcmd (unitree_hg/msg/LowCmd).
 A política daqui é a mais segura possível: amortecimento (kp = 0, kd = 2) em todos os motores. Troque o miolo
 de passo() pela sua rede (ONNX, PyTorch) — o resto do nó fica igual.
-Para o robô real faltam duas coisas que o simulador não cobra: o CRC do comando (os exemplos oficiais
-calculam: motor_crc_hg.cpp no unitree_ros2, CRC().Crc no SDK Python; o simulador não confere) e o laço
+Para o robô real faltam duas coisas que o simulador nêo cobra: o CRC do comando (os exemplos oficiais
+calculam: motor_crc_hg.cpp no unitree_ros2, CRC().Crc no SDK Python; o simulador nêo confere) e o laço
 de 2 ms do exemplo oficial entre a política e o motor.
 """
 import math
@@ -48,8 +48,8 @@ def main():
     while rclpy.ok() and no.get_clock().now().nanoseconds < no.fim:
         rclpy.spin_once(no, timeout_sec=0.05)
     taxa = no.enviados / segundos
-    print(f"nó fth_politica: {segundos:g} s · /lowstate recebido: {'sim' if no.recebidos else 'NÃO'}"
-          f" · tronco em pé (inclinação < 20°): {'sim' if no.incl < 20 else 'não'}")
+    print(f"nó fth_politica: {segundos:g} s · /lowstate recebido: {'sim' if no.recebidos else 'NêO'}"
+          f" · tronco em pé (inclinaçêo < 20°): {'sim' if no.incl < 20 else 'nêo'}")
     print(f"/lowcmd publicado a ≈ {round(taxa):.0f} Hz (alvo 50 Hz) · comando: amortecimento")
     no.destroy_node()
     rclpy.shutdown()

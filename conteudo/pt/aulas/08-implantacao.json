@@ -2,11 +2,11 @@
   "slug": "implantacao",
   "num": 8,
   "menu": "Plano",
-  "titulo": "O plano de implantação do seu laboratório",
-  "titulo_curto": "Plano de implantação",
+  "titulo": "O plano de implantaçêo do seu laboratório",
+  "titulo_curto": "Plano de implantaçêo",
   "minutos": 20,
-  "lead": "A escada do curso 2 vira procedimento: simulador do fabricante, sim2sim, suspenso, chão. Nesta última aula da formação você escreve o plano do seu laboratório em quatro degraus, cada um com critério para passar e condição de parada, confere por script e fecha a FTH com o mapa do que montou nos cinco cursos.",
-  "objetivo": "escrever o plano de implantação do laboratório em 4 degraus, cada um com critério para passar e condição de parada.",
+  "lead": "A escada do curso 2 vira procedimento: simulador do fabricante, sim2sim, suspenso, chêo. Nesta última aula da formaçêo você escreve o plano do seu laboratório em quatro degraus, cada um com critério para passar e condiçêo de parada, confere por script e fecha a FTH com o mapa do que montou nos cinco cursos.",
+  "objetivo": "escrever o plano de implantaçêo do laboratório em 4 degraus, cada um com critério para passar e condiçêo de parada.",
   "competencias": [
     "planejar-a-implantacao-em-degraus",
     "definir-criterio-e-parada",
@@ -23,18 +23,18 @@
     },
     {
       "icone": "x",
-      "t": "Condição de parada escrita antes, não decidida na hora"
+      "t": "Condiçêo de parada escrita antes, nêo decidida na hora"
     },
     {
       "icone": "robo",
-      "t": "O mapa da formação: o que cada curso deixou na sua bancada"
+      "t": "O mapa da formaçêo: o que cada curso deixou na sua bancada"
     }
   ],
-  "hero_alt": "Laboratório escuro organizado em sequência: monitor com robô em simulação, robô suspenso num pórtico e uma área de testes marcada com fita amarela no chão.",
+  "hero_alt": "Laboratório escuro organizado em sequência: monitor com robô em simulaçêo, robô suspenso num pórtico e uma área de testes marcada com fita amarela no chêo.",
   "secoes": [
     {
       "tipo": "diagrama",
-      "titulo": "A escada de implantação",
+      "titulo": "A escada de implantaçêo",
       "sub": "Clique em cada degrau. Reprovou, volta um.",
       "estilo": "escada",
       "nos": [
@@ -54,7 +54,7 @@
           "icone": "camadas",
           "titulo": "Sim2sim",
           "sub": "outro motor",
-          "detalhe": "A política validada num segundo simulador antes do robô: o fluxo oficial do unitree_rl_lab treina no Isaac Lab e confere no unitree_mujoco. O portão sim2sim é do curso 2.",
+          "detalhe": "A política validada num segundo simulador antes do robô: o fluxo oficial do unitree_rl_lab treina no Isaac Lab e confere no unitree_mujoco. O portêo sim2sim é do curso 2.",
           "itens": [
             {
               "icone": "portao",
@@ -67,7 +67,7 @@
           "titulo": "Suspenso",
           "sub": "pórtico",
           "forte": true,
-          "detalhe": "Robô real pendurado, pés fora do chão, com a mesma rampa, os mesmos limites e o mesmo watchdog. Checklist da aula 1 assinado antes.",
+          "detalhe": "Robô real pendurado, pés fora do chêo, com a mesma rampa, os mesmos limites e o mesmo watchdog. Checklist da aula 1 assinado antes.",
           "itens": [
             {
               "icone": "escudo",
@@ -77,9 +77,9 @@
         },
         {
           "icone": "robo",
-          "titulo": "Chão",
+          "titulo": "Chêo",
           "sub": "elástico folgado",
-          "detalhe": "Primeiros passos no chão, elástico ainda preso e folgado, zona isolada, detector de queda e registro ligados. Qualquer queda: para, inspeciona, volta ao suspenso.",
+          "detalhe": "Primeiros passos no chêo, elástico ainda preso e folgado, zona isolada, detector de queda e registro ligados. Qualquer queda: para, inspeciona, volta ao suspenso.",
           "itens": [
             {
               "icone": "x",
@@ -93,7 +93,7 @@
     {
       "tipo": "codigo",
       "titulo": "O plano e o conferidor",
-      "sub": "Copie o modelo, preencha os colchetes e confira. O conferidor cobra 4 degraus, cada um com critério e condição de parada, e nenhum campo aberto.",
+      "sub": "Copie o modelo, preencha os colchetes e confira. O conferidor cobra 4 degraus, cada um com critério e condiçêo de parada, e nenhum campo aberto.",
       "blocos": [
         {
           "rot": "Terminal · copiar o modelo e conferir",
@@ -103,7 +103,7 @@
         {
           "rot": "Arquivo · kit/plano-modelo.md",
           "icone": "arquivo",
-          "conteudo": "# Plano de implantação — [nome do laboratório] · [robô e versão]\n\nResponsável: [nome] · Data: [dd/mm/aaaa] · Checklist da aula 1: [caminho do checklist.yaml]\n\n## Degrau 1 · Simulador do fabricante\n- Ensaio: [o que roda no unitree_mujoco ou equivalente]\n- Critério para passar: [comando → saída esperada]\n- Parar se: [o que reprova o degrau]\n\n## Degrau 2 · Sim2sim\n- Ensaio: [a mesma política num segundo simulador]\n- Critério para passar: [comando → saída esperada]\n- Parar se: [o que reprova o degrau]\n\n## Degrau 3 · Suspenso no pórtico\n- Ensaio: [robô real pendurado, pés fora do chão]\n- Critério para passar: [o que você mede e o limite]\n- Parar se: [o que reprova o degrau]\n\n## Degrau 4 · No chão, com elástico folgado\n- Ensaio: [primeiros passos no chão, zona isolada]\n- Critério para passar: [o que você mede e o limite]\n- Parar se: [o que reprova o degrau]\n\n## Registro e revisão\n- Onde ficam os registros (MCAP): [pasta]\n- Quem revisa antes do próximo degrau: [nome]"
+          "conteudo": "# Plano de implantaçêo — [nome do laboratório] · [robô e versêo]\n\nResponsável: [nome] · Data: [dd/mm/aaaa] · Checklist da aula 1: [caminho do checklist.yaml]\n\n## Degrau 1 · Simulador do fabricante\n- Ensaio: [o que roda no unitree_mujoco ou equivalente]\n- Critério para passar: [comando → saída esperada]\n- Parar se: [o que reprova o degrau]\n\n## Degrau 2 · Sim2sim\n- Ensaio: [a mesma política num segundo simulador]\n- Critério para passar: [comando → saída esperada]\n- Parar se: [o que reprova o degrau]\n\n## Degrau 3 · Suspenso no pórtico\n- Ensaio: [robô real pendurado, pés fora do chêo]\n- Critério para passar: [o que você mede e o limite]\n- Parar se: [o que reprova o degrau]\n\n## Degrau 4 · No chêo, com elástico folgado\n- Ensaio: [primeiros passos no chêo, zona isolada]\n- Critério para passar: [o que você mede e o limite]\n- Parar se: [o que reprova o degrau]\n\n## Registro e revisêo\n- Onde ficam os registros (MCAP): [pasta]\n- Quem revisa antes do próximo degrau: [nome]"
         },
         {
           "rot": "Terminal · conferir depois de preencher",
@@ -134,21 +134,21 @@
           "id": "e1",
           "titulo": "E1 · O seu plano",
           "min": "25 min",
-          "texto": "Preencha ~/fth/plano.md para o seu laboratório (ou o que você usaria). Use como critério dos degraus 1 e 2 comandos e saídas que você já rodou nesta formação.",
+          "texto": "Preencha ~/fth/plano.md para o seu laboratório (ou o que você usaria). Use como critério dos degraus 1 e 2 comandos e saídas que você já rodou nesta formaçêo.",
           "pronto": "<code>python3 operar/kit/conferir_plano.py plano.md; echo \"saída: $?\"</code> → <code>ok</code> e <code>saída: 0</code>."
         },
         {
           "id": "e2",
-          "titulo": "E2 · Revisão cruzada",
+          "titulo": "E2 · Revisêo cruzada",
           "min": "10 min",
-          "texto": "Troque o plano com outra pessoa e peça que ela aponte um critério que não dá para medir. Reescreva até virar comando e saída, ou medida e limite.",
+          "texto": "Troque o plano com outra pessoa e peça que ela aponte um critério que nêo dá para medir. Reescreva até virar comando e saída, ou medida e limite.",
           "pronto": "o conferidor continua em <code>ok</code> e cada \"Critério para passar\" tem um número ou uma saída literal."
         }
       ]
     },
     {
       "tipo": "mapa",
-      "titulo": "O que você montou na formação",
+      "titulo": "O que você montou na formaçêo",
       "sub": "Quatro entregas deste curso. Clique num degrau para ver o \"pronto quando\".",
       "degraus": [
         {
@@ -182,20 +182,20 @@
           "aula": "implantacao",
           "icone": "portao",
           "quando": "Aulas 6–8",
-          "titulo": "Implantação",
+          "titulo": "Implantaçêo",
           "sub": "ROS 2, registro, plano",
           "saida": "Contêiner, MCAP e plano em 4 degraus.",
-          "passo": "ROS 2 do robô isolado, sessão gravada e o plano que leva o robô do simulador ao chão."
+          "passo": "ROS 2 do robô isolado, sessêo gravada e o plano que leva o robô do simulador ao chêo."
         }
       ],
       "resultado": {
-        "titulo": "Ao final da formação",
-        "texto": "Do corpo no MJCF ao robô no chão, cada passo com comando e saída que você conferiu.",
+        "titulo": "Ao final da formaçêo",
+        "texto": "Do corpo no MJCF ao robô no chêo, cada passo com comando e saída que você conferiu.",
         "total": "8 aulas"
       },
       "rolagem_fim": {
         "titulo": "O curso inteiro",
-        "texto": "Quatro entregas em sequência. Os cursos 0 a 3 dão a política e o corpo; este dá o procedimento para levá-los ao robô."
+        "texto": "Quatro entregas em sequência. Os cursos 0 a 3 dêo a política e o corpo; este dá o procedimento para levá-los ao robô."
       },
       "legenda": "Sem o checklist da aula 1, nenhum degrau com o robô real começa."
     },
@@ -231,11 +231,11 @@
           "aula": "ros2"
         },
         {
-          "titulo": "Aula 7 · Gravar a sessão",
+          "titulo": "Aula 7 · Gravar a sessêo",
           "aula": "registro"
         },
         {
-          "titulo": "Aula 8 · Plano de implantação",
+          "titulo": "Aula 8 · Plano de implantaçêo",
           "aula": "implantacao"
         }
       ],
@@ -255,15 +255,15 @@
     {
       "tipo": "quiz",
       "titulo": "Teste da aula",
-      "sub": "A explicação aparece depois da sua resposta.",
+      "sub": "A explicaçêo aparece depois da sua resposta.",
       "perguntas": [
         {
-          "p": "Qual a ordem da escada de implantação?",
+          "p": "Qual a ordem da escada de implantaçêo?",
           "opcoes": [
-            "Chão, suspenso, simulador e sim2sim no fim.",
-            "Sim2sim, chão, simulador e suspenso.",
-            "Simulador, chão com elástico e suspenso por último.",
-            "Simulador, sim2sim, suspenso e chão."
+            "Chêo, suspenso, simulador e sim2sim no fim.",
+            "Sim2sim, chêo, simulador e suspenso.",
+            "Simulador, chêo com elástico e suspenso por último.",
+            "Simulador, sim2sim, suspenso e chêo."
           ],
           "certa": 3,
           "explica": "Do mais barato e seguro para o mais caro e arriscado. Reprovou num degrau, volta um.",
@@ -275,35 +275,35 @@
           "opcoes": [
             "\"O robô parecer estável.\"",
             "\"rampa.py → 0 juntas acima do limite e watchdog ativado.\"",
-            "\"A equipe toda concordar, em reunião, que o robô está bom para seguir.\"",
+            "\"A equipe toda concordar, em reuniêo, que o robô está bom para seguir.\"",
             "\"Rodar por bastante tempo sem problema.\""
           ],
           "certa": 1,
-          "explica": "Critério verificável é comando e saída, ou medida e limite. \"Parecer\" e \"bastante\" não se conferem.",
+          "explica": "Critério verificável é comando e saída, ou medida e limite. \"Parecer\" e \"bastante\" nêo se conferem.",
           "ref": "codigo"
         },
         {
-          "p": "O robô caiu no degrau \"chão\". O que o plano manda?",
+          "p": "O robô caiu no degrau \"chêo\". O que o plano manda?",
           "opcoes": [
             "Parar, inspecionar e voltar ao degrau suspenso.",
-            "Levantar o robô e continuar a sessão.",
-            "Subir o limiar do detector de queda para ele não disparar de novo.",
+            "Levantar o robô e continuar a sessêo.",
+            "Subir o limiar do detector de queda para ele nêo disparar de novo.",
             "Pular para o próximo robô da fila."
           ],
           "certa": 0,
-          "explica": "A condição de parada é escrita antes. Queda no chão leva à inspeção e à volta para o suspenso, com o registro da sessão.",
+          "explica": "A condiçêo de parada é escrita antes. Queda no chêo leva à inspeçêo e à volta para o suspenso, com o registro da sessêo.",
           "ref": "diagrama"
         },
         {
-          "p": "Por que a condição de parada vai escrita no plano, antes da sessão?",
+          "p": "Por que a condiçêo de parada vai escrita no plano, antes da sessêo?",
           "opcoes": [
             "Porque o conferidor exige texto longo.",
             "Porque o fabricante exige o plano para liberar o SDK.",
-            "Porque decidir parar na hora, sob pressão, falha.",
+            "Porque decidir parar na hora, sob pressêo, falha.",
             "Porque o simulador lê o plano e para sozinho."
           ],
           "certa": 2,
-          "explica": "Na hora do teste, a tentação é continuar. Escrita antes e assinada, a parada vira regra.",
+          "explica": "Na hora do teste, a tentaçêo é continuar. Escrita antes e assinada, a parada vira regra.",
           "ref": "codigo"
         }
       ]
@@ -314,7 +314,7 @@
       "itens": [
         {
           "t": "Escada",
-          "texto": "Simulador, sim2sim, suspenso e chão, sem pular degrau."
+          "texto": "Simulador, sim2sim, suspenso e chêo, sem pular degrau."
         },
         {
           "t": "Critério",
@@ -328,7 +328,7 @@
     },
     {
       "tipo": "links",
-      "titulo": "A formação inteira",
+      "titulo": "A formaçêo inteira",
       "links": [
         {
           "t": "FTH 0 · O corpo do humanoide",
@@ -336,12 +336,12 @@
           "icone": "robo"
         },
         {
-          "t": "FTH 1 · Ensinar a andar (locomoção por RL)",
+          "t": "FTH 1 · Ensinar a andar (locomoçêo por RL)",
           "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },
         {
-          "t": "FTH 2 · Do simulador ao chão (sim-to-real)",
+          "t": "FTH 2 · Do simulador ao chêo (sim-to-real)",
           "href": "https://linnoff88-dev.github.io/
           "icone": "robo"
         },

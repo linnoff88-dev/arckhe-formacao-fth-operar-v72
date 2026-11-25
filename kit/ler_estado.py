@@ -15,7 +15,7 @@ time.sleep(2.0)  # deixa o corpo assentar antes de ler
 s = e.ultima
 q = s.imu_state.quaternion
 print("tópico: rt/lowstate · tipo: unitree_hg LowState_")
-print("IMU quatérnio (w, x, y, z):", [round(v, 1) for v in q], f"· tronco em pé (inclinação < 20°): {'sim' if op.inclinacao(q) < 20 else 'não'}")
+print("IMU quatérnio (w, x, y, z):", [round(v, 1) for v in q], f"· tronco em pé (inclinaçêo < 20°): {'sim' if op.inclinacao(q) < 20 else 'nêo'}")
 print(f"junta 0 ({op.JUNTAS[0]}): q = {s.motor_state[0].q:.1f} rad · torque estimado = {s.motor_state[0].tau_est:.0f} N·m")
 print(f"motores no pacote: {len(s.motor_state)} (o G1 de 29 GDL usa os índices 0 a {op.N - 1})")
 op.sair(0)

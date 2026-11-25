@@ -196,7 +196,7 @@
         "abas": [
           {
             "rot": "Salida capturada (19/10/2026)",
-            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 8 s · suspenso: sim\ntópico: rt/lowstate · tipo: unitree_hg LowState_\nIMU quatérnio (w, x, y, z): [1.0, 0.0, 0.1, 0.0] · tronco em pé (inclinação &lt; 20°): sim\njunta 0 (left_hip_pitch): q = 0.0 rad · torque estimado = 0 N·m\nmotores no pacote: 35 (o G1 de 29 GDL usa os índices 0 a 28)\nsaída: 0\nsimulador: fim em t = 8.0 s · robô suspenso (pés fora do chão)</pre><p>El paquete tiene 35 posiciones de motor; el G1 de 29 GDL usa las 29 primeras. Motores sueltos: torque cero.</p>"
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 8 s · suspenso: sim\ntópico: rt/lowstate · tipo: unitree_hg LowState_\nIMU quatérnio (w, x, y, z): [1.0, 0.0, 0.1, 0.0] · tronco em pé (inclinaçêo &lt; 20°): sim\njunta 0 (left_hip_pitch): q = 0.0 rad · torque estimado = 0 N·m\nmotores no pacote: 35 (o G1 de 29 GDL usa os índices 0 a 28)\nsaída: 0\nsimulador: fim em t = 8.0 s · robô suspenso (pés fora do chêo)</pre><p>El paquete tiene 35 posiciones de motor; el G1 de 29 GDL usa las 29 primeras. Motores sueltos: torque cero.</p>"
           },
           {
             "rot": "Error común: sin el simulador",

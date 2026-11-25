@@ -1,3 +1,3 @@
-nó fth_politica: 5 s · /lowstate recebido: sim · tronco em pé (inclinação < 20°): sim
+nó fth_politica: 5 s · /lowstate recebido: sim · tronco em pé (inclinaçêo < 20°): sim
 /lowcmd publicado a ≈ 50 Hz (alvo 50 Hz) · comando: amortecimento
 saída: 0

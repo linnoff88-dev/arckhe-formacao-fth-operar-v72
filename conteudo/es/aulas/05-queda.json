@@ -158,11 +158,11 @@
         "abas": [
           {
             "rot": "Salida capturada (19/10/2026)",
-            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 12 s · suspenso: não · elástico solta em t = 3 s\nsegurando a pose inicial com PD · limiar de queda: 40° de inclinação do tronco\nqueda detectada: inclinação passou de 40° (≈ 500 ms depois de passar de 10°)\namortecimento enviado: kp=0, kd=2 em todos os motores (sem tentar levantar)\nno fim: inclinação acima de 40°: sim · motores amortecidos\nsaída: 0\nsimulador: fim em t = 12.0 s · robô no chão</pre><p>La caída tarda cerca de medio segundo de los 10° a los 40°. El detector actúa en medio del tumbo y el robot termina en el suelo con los motores amortiguados.</p>"
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 12 s · suspenso: nêo · elástico solta em t = 3 s\nsegurando a pose inicial com PD · limiar de queda: 40° de inclinaçêo do tronco\nqueda detectada: inclinaçêo passou de 40° (≈ 500 ms depois de passar de 10°)\namortecimento enviado: kp=0, kd=2 em todos os motores (sem tentar levantar)\nno fim: inclinaçêo acima de 40°: sim · motores amortecidos\nsaída: 0\nsimulador: fim em t = 12.0 s · robô no chêo</pre><p>La caída tarda cerca de medio segundo de los 10° a los 40°. El detector actúa en medio del tumbo y el robot termina en el suelo con los motores amortiguados.</p>"
           },
           {
             "rot": "Error común: umbral de 170°",
-            "html": "<pre>segurando a pose inicial com PD · limiar de queda: 170° de inclinação do tronco\nnenhuma queda detectada: o limiar de 170° nunca foi atingido · motores continuaram rígidos\nsaída: 1</pre><p>El robot cayó igual, pero el umbral nunca se alcanzó: ninguna amortiguación, motores rígidos durante el impacto, código 1.</p>"
+            "html": "<pre>segurando a pose inicial com PD · limiar de queda: 170° de inclinaçêo do tronco\nnenhuma queda detectada: o limiar de 170° nunca foi atingido · motores continuaram rígidos\nsaída: 1</pre><p>El robot cayó igual, pero el umbral nunca se alcanzó: ninguna amortiguación, motores rígidos durante el impacto, código 1.</p>"
           }
         ]
       }
@@ -177,7 +177,7 @@
           "titulo": "E1 · Detectar la caída",
           "min": "5 min",
           "texto": "Ejecuta el bloque del detector y anota cuánto tardó el tumbo de los 10° a los 40°.",
-          "pronto": "<code>python3 kit/queda.py; echo \"saída: $?\"</code> → <code>queda detectada: inclinação passou de 40°</code>, <code>amortecimento enviado</code> y <code>saída: 0</code>."
+          "pronto": "<code>python3 kit/queda.py; echo \"saída: $?\"</code> → <code>queda detectada: inclinaçêo passou de 40°</code>, <code>amortecimento enviado</code> y <code>saída: 0</code>."
         },
         {
           "id": "e2",
