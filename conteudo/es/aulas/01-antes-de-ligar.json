@@ -161,7 +161,7 @@
         {
           "rot": "Terminal · descargar el modelo y verificar",
           "icone": "terminal",
-          "conteudo": "F=${FTH:-$HOME/fth}; mkdir -p $F && cd $F\n[ -d operar ] || git clone -q --depth 1 https://github.com/linnoff88-dev/formacao-fth-operar-v72 operar\n[ -f checklist.yaml ] || cp operar/kit/checklist-modelo.yaml checklist.yaml\npython3 operar/kit/conferir_checklist.py checklist.yaml; echo \"saída: $?\""
+          "conteudo": "F=${FTH:-$HOME/fth}; mkdir -p $F && cd $F\n[ -d operar ] || git clone -q --depth 1 https://github.com/linnoff88-dev/arckhe-formacao-fth-operar-v72 operar\n[ -f checklist.yaml ] || cp operar/kit/checklist-modelo.yaml checklist.yaml\npython3 operar/kit/conferir_checklist.py checklist.yaml; echo \"saída: $?\""
         },
         {
           "rot": "Archivo · kit/checklist-modelo.yaml",
@@ -299,12 +299,12 @@
         },
         {
           "t": "Normas y AI Act para robots: curso vla-v72",
-          "href": "https://linnoff88-dev.github.io/
+          "href": "https://linnoff88-dev.github.io/arckhe-formacao-fth-operar-v72/
           "icone": "escudo"
         },
         {
           "t": "Personas junto a robots: curso segrobot",
-          "href": "https://linnoff88-dev.github.io/
+          "href": "https://linnoff88-dev.github.io/arckhe-formacao-fth-operar-v72/
           "icone": "usuario"
         }
       ]
