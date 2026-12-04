@@ -5,7 +5,7 @@
   "titulo": "Antes de ligar: pórtico, área e parada de emergência",
   "titulo_curto": "Antes de ligar",
   "minutos": 15,
-  "lead": "Um braço industrial para onde está quando perde energia; um humanoide cai. Por isso a primeira aula de operar um robô de verdade nêo tem código de controle: tem um checklist de 12 itens que você preenche, assina e confere por script antes de qualquer sessêo. As aulas 2 a 7 ensaiam cada item no simulador.",
+  "lead": "Um braço industrial para onde está quando perde energia; um humanoide cai. Por isso a primeira aula de operar um robô de verdade não tem código de controle: tem um checklist de 12 itens que você preenche, assina e confere por script antes de qualquer sessão. As aulas 2 a 7 ensaiam cada item no simulador.",
   "objetivo": "preencher o checklist de 12 itens antes de ligar um humanoide: área, pessoas, pórtico, parada, queda, software e robô.",
   "competencias": [
     "preparar-a-area-de-teste",
@@ -15,11 +15,11 @@
   "aprende": [
     {
       "icone": "escudo",
-      "t": "Por que a parada de um humanoide é amortecer, nêo cortar a energia"
+      "t": "Por que a parada de um humanoide é amortecer, não cortar a energia"
     },
     {
       "icone": "portao",
-      "t": "Pórtico e elástico no primeiro teste, pés fora do chêo"
+      "t": "Pórtico e elástico no primeiro teste, pés fora do chão"
     },
     {
       "icone": "lista",
@@ -27,10 +27,10 @@
     },
     {
       "icone": "lupa",
-      "t": "O que a norma diz em out/2026, e o que ela ainda nêo diz"
+      "t": "O que a norma diz em out/2026, e o que ela ainda não diz"
     }
   ],
-  "hero_alt": "Área de testes de um laboratório com um quadrado de fita amarela no chêo, um pórtico de aço vazio com cintas, um botêo vermelho de parada num pedestal e uma prancheta com checklist.",
+  "hero_alt": "Área de testes de um laboratório com um quadrado de fita amarela no chão, um pórtico de aço vazio com cintas, um botão vermelho de parada num pedestal e uma prancheta com checklist.",
   "secoes": [
     {
       "tipo": "diagrama",
@@ -42,7 +42,7 @@
           "icone": "alvo",
           "titulo": "Área",
           "sub": "zona marcada",
-          "detalhe": "Zona de exclusêo marcada no chêo, piso plano e seco, sem cabos soltos. A distância é decisêo da análise de risco do seu laboratório: a página do G1 só diz para manter distância segura de pessoas.",
+          "detalhe": "Zona de exclusão marcada no chão, piso plano e seco, sem cabos soltos. A distância é decisão da análise de risco do seu laboratório: a página do G1 só diz para manter distância segura de pessoas.",
           "itens": [
             {
               "icone": "check",
@@ -65,9 +65,9 @@
         {
           "icone": "portao",
           "titulo": "Pórtico",
-          "sub": "pés fora do chêo",
+          "sub": "pés fora do chão",
           "forte": true,
-          "detalhe": "O primeiro teste é com o robô suspenso no pórtico ou no elástico, como no fluxo de implantaçêo do unitree_rl_lab. No simulador das próximas aulas, o elástico virtual do unitree_mujoco faz esse papel.",
+          "detalhe": "O primeiro teste é com o robô suspenso no pórtico ou no elástico, como no fluxo de implantação do unitree_rl_lab. No simulador das próximas aulas, o elástico virtual do unitree_mujoco faz esse papel.",
           "itens": [
             {
               "icone": "check",
@@ -79,7 +79,7 @@
           "icone": "escudo",
           "titulo": "Parada",
           "sub": "amortecer",
-          "detalhe": "A parada de emergência fica ao alcance de quem opera, é testada antes de cada sessêo, e está escrito o que ela faz. Em humanoide, cortar tudo derruba o robô: a parada leva a amortecimento.",
+          "detalhe": "A parada de emergência fica ao alcance de quem opera, é testada antes de cada sessão, e está escrito o que ela faz. Em humanoide, cortar tudo derruba o robô: a parada leva a amortecimento.",
           "itens": [
             {
               "icone": "check",
@@ -91,7 +91,7 @@
           "icone": "chip",
           "titulo": "Software",
           "sub": "aulas 4 e 5",
-          "detalhe": "Detector de queda pela IMU, watchdog do comando, limites de posiçêo e torque, rampa no primeiro comando, mesmo código já testado no simulador e registro ligado.",
+          "detalhe": "Detector de queda pela IMU, watchdog do comando, limites de posição e torque, rampa no primeiro comando, mesmo código já testado no simulador e registro ligado.",
           "itens": [
             {
               "icone": "check",
@@ -103,7 +103,7 @@
           "icone": "robo",
           "titulo": "Ligar",
           "sub": "item 12",
-          "detalhe": "Bateria carregada e temperatura dos motores lida antes de começar. Só entêo o robô sai do pórtico, um degrau por vez (aula 8).",
+          "detalhe": "Bateria carregada e temperatura dos motores lida antes de começar. Só então o robô sai do pórtico, um degrau por vez (aula 8).",
           "itens": [
             {
               "icone": "check",
@@ -124,7 +124,7 @@
           "sub": "estabilidade ativa",
           "texto": [
             "Um humanoide fica de pé porque o controle corrige o equilíbrio o tempo todo. Sem energia ou sem controle, ele cai.",
-            "Por isso a parada nêo pode ser só cortar a energia sem pensar na queda. No baixo nível, a parada segura é amortecimento: rigidez zero e um pouco de amortecimento nos motores, com o robô suspenso ou numa área preparada."
+            "Por isso a parada não pode ser só cortar a energia sem pensar na queda. No baixo nível, a parada segura é amortecimento: rigidez zero e um pouco de amortecimento nos motores, com o robô suspenso ou numa área preparada."
           ],
           "exemplo": {
             "rot": "No SDK do G1",
@@ -135,20 +135,20 @@
           "titulo": "Suspenso primeiro",
           "sub": "pórtico",
           "texto": [
-            "A primeira vez que um código seu comanda o robô, os pés nêo tocam o chêo. O fluxo de implantaçêo do unitree_rl_lab usa elástico ou suspensêo antes de soltar o robô.",
-            "O exemplo oficial de baixo nível do G1 abre com um aviso para garantir que nêo há obstáculos em volta e leva o robô à pose inicial numa rampa de 3 s."
+            "A primeira vez que um código seu comanda o robô, os pés não tocam o chão. O fluxo de implantação do unitree_rl_lab usa elástico ou suspensão antes de soltar o robô.",
+            "O exemplo oficial de baixo nível do G1 abre com um aviso para garantir que não há obstáculos em volta e leva o robô à pose inicial numa rampa de 3 s."
           ]
         },
         {
           "titulo": "Norma",
           "sub": "o que existe",
           "texto": [
-            "Segundo a pesquisa do curso vla-v72 (out/2026), as ISO 10218-1 e 10218-2 de 2025, de robôs industriais, estêo publicadas. A ISO 25785-1, que trata de robôs móveis com estabilidade ativa (humanoides incluídos), segue em rascunho (CD), sem publicaçêo.",
-            "Ou seja: ninguém pode dizer que um humanoide é certificado nela. Este checklist nêo é certificaçêo; a análise de risco é do seu laboratório."
+            "Segundo a pesquisa do curso vla-v72 (out/2026), as ISO 10218-1 e 10218-2 de 2025, de robôs industriais, estão publicadas. A ISO 25785-1, que trata de robôs móveis com estabilidade ativa (humanoides incluídos), segue em rascunho (CD), sem publicação.",
+            "Ou seja: ninguém pode dizer que um humanoide é certificado nela. Este checklist não é certificação; a análise de risco é do seu laboratório."
           ],
           "exemplo": {
             "rot": "Quem é o dono",
-            "texto": "Normas e AI Act: aula 8 do curso vla-v72. Aqui fica o procedimento de operaçêo."
+            "texto": "Normas e AI Act: aula 8 do curso vla-v72. Aqui fica o procedimento de operação."
           }
         }
       ]
@@ -166,7 +166,7 @@
         {
           "rot": "Arquivo · kit/checklist-modelo.yaml",
           "icone": "arquivo",
-          "conteudo": "# Checklist antes de ligar um humanoide — FTH 4 · Operar um humanoide real (19/10/2026)\n# Copie para ~/fth/checklist.yaml e preencha \"conferido\" de cada item com quem conferiu e quando\n# (ex.: \"Ana, 20/10/2026\"). Item que nêo se aplica: escreva \"nêo se aplica: <motivo>\".\n# Este arquivo NêO é certificaçêo. A ISO 25785-1 (humanoides) segue em rascunho em out/2026;\n# a análise de risco do seu laboratório é sua (normas: curso vla-v72, aula 8).\n- id: 1\n  grupo: área\n  item: Zona de exclusêo marcada no chêo; a distância foi decidida pelo responsável e está escrita\n  conferido: \"\"\n- id: 2\n  grupo: área\n  item: Piso plano e seco, sem cabos soltos nem objetos dentro da zona\n  conferido: \"\"\n- id: 3\n  grupo: pessoas\n  item: Ninguém dentro da zona com o robô ligado; quem está na sala conhece o procedimento\n  conferido: \"\"\n- id: 4\n  grupo: pórtico\n  item: Primeiro teste com o robô suspenso no pórtico ou elástico, pés fora do chêo\n  conferido: \"\"\n- id: 5\n  grupo: pórtico\n  item: Passagem para o chêo só depois do degrau suspenso aprovado (escada da aula 8)\n  conferido: \"\"\n- id: 6\n  grupo: parada\n  item: Parada de emergência ao alcance do operador e testada antes de cada sessêo\n  conferido: \"\"\n- id: 7\n  grupo: parada\n  item: Está escrito o que a parada faz (amortecimento, nêo corte seco) e quem pode acioná-la\n  conferido: \"\"\n- id: 8\n  grupo: queda\n  item: Detector de queda pela IMU ligado, com o limiar anotado, levando a amortecimento\n  conferido: \"\"\n- id: 9\n  grupo: software\n  item: Watchdog do comando ligado (comando velho leva a amortecimento)\n  conferido: \"\"\n- id: 10\n  grupo: software\n  item: Limites de posiçêo e de torque aplicados e rampa no primeiro comando\n  conferido: \"\"\n- id: 11\n  grupo: software\n  item: Mesmo código e mesmo commit já testados no simulador do fabricante, com o registro (MCAP) ligado\n  conferido: \"\"\n- id: 12\n  grupo: robô\n  item: Bateria carregada e temperatura dos motores lida antes de começar\n  conferido: \"\""
+          "conteudo": "# Checklist antes de ligar um humanoide — FTH 4 · Operar um humanoide real (19/10/2026)\n# Copie para ~/fth/checklist.yaml e preencha \"conferido\" de cada item com quem conferiu e quando\n# (ex.: \"Ana, 20/10/2026\"). Item que não se aplica: escreva \"não se aplica: <motivo>\".\n# Este arquivo NÃO é certificação. A ISO 25785-1 (humanoides) segue em rascunho em out/2026;\n# a análise de risco do seu laboratório é sua (normas: curso vla-v72, aula 8).\n- id: 1\n  grupo: área\n  item: Zona de exclusão marcada no chão; a distância foi decidida pelo responsável e está escrita\n  conferido: \"\"\n- id: 2\n  grupo: área\n  item: Piso plano e seco, sem cabos soltos nem objetos dentro da zona\n  conferido: \"\"\n- id: 3\n  grupo: pessoas\n  item: Ninguém dentro da zona com o robô ligado; quem está na sala conhece o procedimento\n  conferido: \"\"\n- id: 4\n  grupo: pórtico\n  item: Primeiro teste com o robô suspenso no pórtico ou elástico, pés fora do chão\n  conferido: \"\"\n- id: 5\n  grupo: pórtico\n  item: Passagem para o chão só depois do degrau suspenso aprovado (escada da aula 8)\n  conferido: \"\"\n- id: 6\n  grupo: parada\n  item: Parada de emergência ao alcance do operador e testada antes de cada sessão\n  conferido: \"\"\n- id: 7\n  grupo: parada\n  item: Está escrito o que a parada faz (amortecimento, não corte seco) e quem pode acioná-la\n  conferido: \"\"\n- id: 8\n  grupo: queda\n  item: Detector de queda pela IMU ligado, com o limiar anotado, levando a amortecimento\n  conferido: \"\"\n- id: 9\n  grupo: software\n  item: Watchdog do comando ligado (comando velho leva a amortecimento)\n  conferido: \"\"\n- id: 10\n  grupo: software\n  item: Limites de posição e de torque aplicados e rampa no primeiro comando\n  conferido: \"\"\n- id: 11\n  grupo: software\n  item: Mesmo código e mesmo commit já testados no simulador do fabricante, com o registro (MCAP) ligado\n  conferido: \"\"\n- id: 12\n  grupo: robô\n  item: Bateria carregada e temperatura dos motores lida antes de começar\n  conferido: \"\""
         },
         {
           "rot": "Terminal · conferir depois de preencher",
@@ -179,7 +179,7 @@
         "abas": [
           {
             "rot": "Saída capturada (19/10/2026)",
-            "html": "<pre>12 itens, 0 em branco\nsaída: 0</pre><p>Com os 12 itens assinados, o conferidor sai com código 0. Item que nêo se aplica nêo se apaga: escreva \"nêo se aplica\" e o motivo.</p>"
+            "html": "<pre>12 itens, 0 em branco\nsaída: 0</pre><p>Com os 12 itens assinados, o conferidor sai com código 0. Item que não se aplica não se apaga: escreva \"não se aplica\" e o motivo.</p>"
           },
           {
             "rot": "Antes de preencher",
@@ -204,7 +204,7 @@
           "id": "e2",
           "titulo": "E2 · O que a sua parada faz",
           "min": "10 min",
-          "texto": "No item 7, escreva em uma linha o que a parada faz no seu robô (amortecer, nêo cortar seco) e quem pode acioná-la. Depois apague o \"conferido\" de um item qualquer e rode o conferidor de novo.",
+          "texto": "No item 7, escreva em uma linha o que a parada faz no seu robô (amortecer, não cortar seco) e quem pode acioná-la. Depois apague o \"conferido\" de um item qualquer e rode o conferidor de novo.",
           "pronto": "o conferidor deixa de mostrar <code>0 em branco</code> e sai com <code>saída: 1</code>; preenchido de novo, volta a <code>saída: 0</code>."
         }
       ]
@@ -212,12 +212,12 @@
     {
       "tipo": "quiz",
       "titulo": "Teste da aula",
-      "sub": "A explicaçêo aparece depois da sua resposta.",
+      "sub": "A explicação aparece depois da sua resposta.",
       "perguntas": [
         {
-          "p": "Por que a parada de emergência de um humanoide nêo deve ser só cortar a energia?",
+          "p": "Por que a parada de emergência de um humanoide não deve ser só cortar a energia?",
           "opcoes": [
-            "Porque cortar a energia apaga os registros da sessêo.",
+            "Porque cortar a energia apaga os registros da sessão.",
             "Porque o fabricante proíbe desligar o robô enquanto ele está de pé.",
             "Porque sem energia ele cai: a parada leva a amortecimento.",
             "Porque a bateria de lítio estraga quando é desligada de repente."
@@ -228,7 +228,7 @@
           "cert": true
         },
         {
-          "p": "Qual é a situaçêo da ISO 25785-1 em out/2026, segundo a pesquisa da formaçêo?",
+          "p": "Qual é a situação da ISO 25785-1 em out/2026, segundo a pesquisa da formação?",
           "opcoes": [
             "Em rascunho (CD): ninguém certifica humanoide nela.",
             "Publicada em 2025 junto com a ISO 10218.",
@@ -236,15 +236,15 @@
             "Publicada só na China, para robôs de serviço doméstico."
           ],
           "certa": 0,
-          "explica": "A 25785-1 trata de robôs móveis com estabilidade ativa e segue em rascunho. As 10218-1/-2:2025 (robôs industriais) estêo publicadas. O dono do assunto é o vla-v72, aula 8.",
+          "explica": "A 25785-1 trata de robôs móveis com estabilidade ativa e segue em rascunho. As 10218-1/-2:2025 (robôs industriais) estão publicadas. O dono do assunto é o vla-v72, aula 8.",
           "ref": "passos"
         },
         {
           "p": "O conferidor deu \"12 itens, 0 em branco\". O que isso garante?",
           "opcoes": [
             "Que o laboratório está certificado para humanoides.",
-            "Que o robô pode sair do pórtico direto para o chêo.",
-            "Que o watchdog e o detector de queda estêo testados.",
+            "Que o robô pode sair do pórtico direto para o chão.",
+            "Que o watchdog e o detector de queda estão testados.",
             "Só que todos os itens têm assinatura e data."
           ],
           "certa": 3,
@@ -254,13 +254,13 @@
         {
           "p": "Onde fica o robô no primeiro teste com um código novo?",
           "opcoes": [
-            "No chêo, com o controle remoto na mêo.",
-            "Suspenso no pórtico, com os pés fora do chêo.",
+            "No chão, com o controle remoto na mão.",
+            "Suspenso no pórtico, com os pés fora do chão.",
             "Deitado no tapete, com os motores desligados.",
             "Em qualquer lugar, se o código passou no simulador."
           ],
           "certa": 1,
-          "explica": "Suspenso primeiro: é o que o fluxo do unitree_rl_lab faz antes de soltar o robô. Passar no simulador é o degrau anterior, nêo substitui o pórtico.",
+          "explica": "Suspenso primeiro: é o que o fluxo do unitree_rl_lab faz antes de soltar o robô. Passar no simulador é o degrau anterior, não substitui o pórtico.",
           "ref": "diagrama"
         }
       ]
@@ -271,15 +271,15 @@
       "itens": [
         {
           "t": "Cai",
-          "texto": "Sem controle o humanoide cai: a parada amortece, nêo corta seco."
+          "texto": "Sem controle o humanoide cai: a parada amortece, não corta seco."
         },
         {
           "t": "Suspenso",
-          "texto": "Código novo começa com o robô no pórtico, pés fora do chêo."
+          "texto": "Código novo começa com o robô no pórtico, pés fora do chão."
         },
         {
           "t": "Checklist",
-          "texto": "12 itens assinados e conferidos por script antes de cada sessêo."
+          "texto": "12 itens assinados e conferidos por script antes de cada sessão."
         }
       ]
     },
@@ -293,7 +293,7 @@
           "icone": "robo"
         },
         {
-          "t": "unitree_rl_lab: treino, sim2sim e implantaçêo do G1",
+          "t": "unitree_rl_lab: treino, sim2sim e implantação do G1",
           "href": "https://github.com/unitreerobotics/unitree_rl_lab",
           "icone": "git"
         },

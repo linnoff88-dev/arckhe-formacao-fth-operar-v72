@@ -7,4 +7,4 @@ rampa de 3 s · todas as juntas pediram menos de 50 % do torque máximo
 juntas que pediram acima do limite: 0
 ciclo de envio: 2 ms · watchdog: amortecimento ativado
 saída: 0
-simulador: fim em t = 9.0 s · robô suspenso (pés fora do chêo)
+simulador: fim em t = 9.0 s · robô suspenso (pés fora do chão)

@@ -1,7 +1,7 @@
-simulador: G1 29 motores · DDS domínio 1 em lo · 12 s · suspenso: nêo · elástico solta em t = 3 s
-segurando a pose inicial com PD · limiar de queda: 40° de inclinaçêo do tronco
-queda detectada: inclinaçêo passou de 40° (≈ 500 ms depois de passar de 10°)
+simulador: G1 29 motores · DDS domínio 1 em lo · 12 s · suspenso: não · elástico solta em t = 3 s
+segurando a pose inicial com PD · limiar de queda: 40° de inclinação do tronco
+queda detectada: inclinação passou de 40° (≈ 500 ms depois de passar de 10°)
 amortecimento enviado: kp=0, kd=2 em todos os motores (sem tentar levantar)
-no fim: inclinaçêo acima de 40°: sim · motores amortecidos
+no fim: inclinação acima de 40°: sim · motores amortecidos
 saída: 0
-simulador: fim em t = 12.0 s · robô no chêo
+simulador: fim em t = 12.0 s · robô no chão

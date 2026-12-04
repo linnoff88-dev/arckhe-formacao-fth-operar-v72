@@ -6,7 +6,7 @@
 Duas threads, como num controlador de robô:
   - "política" (50 Hz): calcula o alvo de cada junta e carimba a hora;
   - "envio" (500 Hz, a cada 2 ms): manda rt/lowcmd com o alvo recortado nos limites do MJCF; se o carimbo
-    da política ficar velho (mais de 100 ms), troca para amortecimento (kp = 0, kd = 2) e nêo volta sozinho.
+    da política ficar velho (mais de 100 ms), troca para amortecimento (kp = 0, kd = 2) e não volta sozinho.
 O G1 está suspenso no elástico do simulador (kit/sim.py --suspenso), como num pórtico.
 """
 import argparse
@@ -16,10 +16,10 @@ import time
 import op
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--rampa", type=float, default=3.0, help="duraçêo da rampa em s")
+ap.add_argument("--rampa", type=float, default=3.0, help="duração da rampa em s")
 ap.add_argument("--sem-rampa", action="store_true", help="degrau: alvo final desde o 1º comando")
 ap.add_argument("--trava-em", type=float, default=4.5, help="instante (s) em que a política para de responder")
-ap.add_argument("--fim", type=float, default=6.0, help="duraçêo total em s")
+ap.add_argument("--fim", type=float, default=6.0, help="duração total em s")
 a = ap.parse_args()
 
 op.checar_bancada()
@@ -51,7 +51,7 @@ parar = threading.Event()
 def politica():
     while not parar.is_set():
         t = time.monotonic() - inicio
-        if t < a.trava_em:  # depois disso a "política" trava: nêo calcula nem carimba mais
+        if t < a.trava_em:  # depois disso a "política" trava: não calcula nem carimba mais
             r = 1.0 if a.sem_rampa else min(t / a.rampa, 1.0)
             comp["alvo"] = [(1 - r) * q0[i] + r * alvo_final[i] for i in range(op.N)]
             comp["carimbo"] = time.monotonic()
@@ -93,5 +93,5 @@ else:
     print(f"{modo_txt} · junta mais perto do limite: {op.JUNTAS[j]} "
           f"({pico[j]:.0f} de {tau_max[j]:.0f} N·m, ≈ {round(uso, -1):.0f} %)")
 print(f"juntas que pediram acima do limite: {acima}")
-print(f"ciclo de envio: 2 ms · watchdog: {'amortecimento ativado' if amortecendo else 'nêo disparou'}")
+print(f"ciclo de envio: 2 ms · watchdog: {'amortecimento ativado' if amortecendo else 'não disparou'}")
 op.sair(0 if (amortecendo and acima == 0) else 1)

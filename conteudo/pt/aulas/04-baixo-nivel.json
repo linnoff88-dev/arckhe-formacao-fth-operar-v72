@@ -41,7 +41,7 @@
           "icone": "cerebro",
           "titulo": "Política",
           "sub": "50 Hz",
-          "detalhe": "Calcula o alvo de cada junta e carimba a hora. No kit é uma interpolaçêo até a pose de trabalho; no curso 1 seria a sua rede treinada.",
+          "detalhe": "Calcula o alvo de cada junta e carimba a hora. No kit é uma interpolação até a pose de trabalho; no curso 1 seria a sua rede treinada.",
           "itens": [
             {
               "icone": "relogio",
@@ -78,11 +78,11 @@
           "icone": "escudo",
           "titulo": "Watchdog",
           "sub": "100 ms",
-          "detalhe": "O laço de envio (a cada 2 ms) olha a idade do carimbo da política. Mais de 100 ms sem resposta: troca para amortecimento (kp = 0, kd = 2) e nêo volta sozinho.",
+          "detalhe": "O laço de envio (a cada 2 ms) olha a idade do carimbo da política. Mais de 100 ms sem resposta: troca para amortecimento (kp = 0, kd = 2) e não volta sozinho.",
           "itens": [
             {
               "icone": "x",
-              "t": "nêo religa sozinho"
+              "t": "não religa sozinho"
             }
           ]
         },
@@ -90,7 +90,7 @@
           "icone": "chip",
           "titulo": "Motor",
           "sub": "PD",
-          "detalhe": "No simulador, a ponte calcula tau + kp·(q* − q) + kd·(dq* − dq) e o MuJoCo recorta no ctrlrange. No robô real, a malha roda no driver do motor; a fórmula interna dele nêo está no SDK.",
+          "detalhe": "No simulador, a ponte calcula tau + kp·(q* − q) + kd·(dq* − dq) e o MuJoCo recorta no ctrlrange. No robô real, a malha roda no driver do motor; a fórmula interna dele não está no SDK.",
           "itens": [
             {
               "icone": "lista",
@@ -99,7 +99,7 @@
           ]
         }
       ],
-      "legenda": "O watchdog do kit é seu, no seu controlador. O que o firmware do robô faz sem comando nêo está documentado no SDK: nêo conte com ele. E ele roda no mesmo processo do envio: se o processo morrer, quem segura é a parada física e o pórtico."
+      "legenda": "O watchdog do kit é seu, no seu controlador. O que o firmware do robô faz sem comando não está documentado no SDK: não conte com ele. E ele roda no mesmo processo do envio: se o processo morrer, quem segura é a parada física e o pórtico."
     },
     {
       "tipo": "passos",
@@ -110,12 +110,12 @@
           "titulo": "MotorCmd_",
           "sub": "6 campos",
           "texto": [
-            "mode (1 habilita, 0 desabilita), q (alvo), dq (velocidade-alvo), tau (torque somado), kp e kd. Nêo há Ki nem modo global de \"posiçêo\" ou \"torque\".",
+            "mode (1 habilita, 0 desabilita), q (alvo), dq (velocidade-alvo), tau (torque somado), kp e kd. Não há Ki nem modo global de \"posição\" ou \"torque\".",
             "Rígido = kp alto; só torque = kp e kd zero e tau preenchido; amortecimento = kp zero e kd pequeno."
           ],
           "exemplo": {
             "rot": "Ganhos do exemplo oficial",
-            "texto": "Pernas 60/60/60/100/40/40, cintura 60/40/40, braços 40; kd 1 (joelho 2). Ponto de partida do exemplo, nêo \"padrêo do robô\"."
+            "texto": "Pernas 60/60/60/100/40/40, cintura 60/40/40, braços 40; kd 1 (joelho 2). Ponto de partida do exemplo, não \"padrão do robô\"."
           }
         },
         {
@@ -123,7 +123,7 @@
           "sub": "CRC e modo",
           "texto": [
             "mode_pr = 0 (PR: pitch/roll em série), mode_machine copiado do primeiro LowState_, e crc = CRC().Crc(cmd) antes de publicar.",
-            "O simulador Python nêo confere o CRC e manda mode_machine = 0; o kit preenche os dois mesmo assim, como o exemplo oficial, para o código ir igual ao robô."
+            "O simulador Python não confere o CRC e manda mode_machine = 0; o kit preenche os dois mesmo assim, como o exemplo oficial, para o código ir igual ao robô."
           ]
         },
         {
@@ -162,11 +162,11 @@
         "abas": [
           {
             "rot": "Saída capturada (19/10/2026)",
-            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 9 s · suspenso: sim\nestado recebido: 29 juntas · pose inicial lida · mode_machine = 0\nlimites: 29/29 alvos já dentro da faixa do MJCF (margem 0.05 rad), 0 recortados\npolítica sem resposta desde t = 4.5 s\nwatchdog: comando velho há mais de 100 ms → amortecimento ativado (kp=0, kd=2)\nrampa de 3 s · todas as juntas pediram menos de 50 % do torque máximo\njuntas que pediram acima do limite: 0\nciclo de envio: 2 ms · watchdog: amortecimento ativado\nsaída: 0\nsimulador: fim em t = 9.0 s · robô suspenso (pés fora do chêo)</pre><p>Com rampa, todas as juntas ficam abaixo da metade do teto. A política trava, o watchdog vê o comando envelhecer e amortece.</p>"
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 9 s · suspenso: sim\nestado recebido: 29 juntas · pose inicial lida · mode_machine = 0\nlimites: 29/29 alvos já dentro da faixa do MJCF (margem 0.05 rad), 0 recortados\npolítica sem resposta desde t = 4.5 s\nwatchdog: comando velho há mais de 100 ms → amortecimento ativado (kp=0, kd=2)\nrampa de 3 s · todas as juntas pediram menos de 50 % do torque máximo\njuntas que pediram acima do limite: 0\nciclo de envio: 2 ms · watchdog: amortecimento ativado\nsaída: 0\nsimulador: fim em t = 9.0 s · robô suspenso (pés fora do chão)</pre><p>Com rampa, todas as juntas ficam abaixo da metade do teto. A política trava, o watchdog vê o comando envelhecer e amortece.</p>"
           },
           {
             "rot": "Erro comum: degrau",
-            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 9 s · suspenso: sim\nestado recebido: 29 juntas · pose inicial lida · mode_machine = 0\nlimites: 29/29 alvos já dentro da faixa do MJCF (margem 0.05 rad), 0 recortados\npolítica sem resposta desde t = 4.5 s\nwatchdog: comando velho há mais de 100 ms → amortecimento ativado (kp=0, kd=2)\ndegrau · junta mais perto do limite: left_wrist_pitch (9 de 5 N·m, ≈ 170 %)\njuntas que pediram acima do limite: 4\nciclo de envio: 2 ms · watchdog: amortecimento ativado\nsaída: 1\nsimulador: fim em t = 9.0 s · robô suspenso (pés fora do chêo)</pre><p>O mesmo alvo de uma vez: quatro juntas pedem acima do teto, e o punho pede quase o dobro do que tem. No robô real isso é tranco e motor saturado; o script sai com código 1.</p>"
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 9 s · suspenso: sim\nestado recebido: 29 juntas · pose inicial lida · mode_machine = 0\nlimites: 29/29 alvos já dentro da faixa do MJCF (margem 0.05 rad), 0 recortados\npolítica sem resposta desde t = 4.5 s\nwatchdog: comando velho há mais de 100 ms → amortecimento ativado (kp=0, kd=2)\ndegrau · junta mais perto do limite: left_wrist_pitch (9 de 5 N·m, ≈ 170 %)\njuntas que pediram acima do limite: 4\nciclo de envio: 2 ms · watchdog: amortecimento ativado\nsaída: 1\nsimulador: fim em t = 9.0 s · robô suspenso (pés fora do chão)</pre><p>O mesmo alvo de uma vez: quatro juntas pedem acima do teto, e o punho pede quase o dobro do que tem. No robô real isso é tranco e motor saturado; o script sai com código 1.</p>"
           }
         ]
       }
@@ -202,10 +202,10 @@
     {
       "tipo": "quiz",
       "titulo": "Teste da aula",
-      "sub": "A explicaçêo aparece depois da sua resposta.",
+      "sub": "A explicação aparece depois da sua resposta.",
       "perguntas": [
         {
-          "p": "Qual campo NêO existe num MotorCmd_ do G1?",
+          "p": "Qual campo NÃO existe num MotorCmd_ do G1?",
           "opcoes": [
             "kp",
             "tau",
@@ -213,7 +213,7 @@
             "ki"
           ],
           "certa": 3,
-          "explica": "O comando tem mode, q, dq, tau, kp e kd. Nêo há termo integral: o PID com Ki do curso antigo nêo corresponde ao SDK.",
+          "explica": "O comando tem mode, q, dq, tau, kp e kd. Não há termo integral: o PID com Ki do curso antigo não corresponde ao SDK.",
           "ref": "passos",
           "cert": true
         },
@@ -221,8 +221,8 @@
           "p": "A política parou de mandar alvos. O que o watchdog do kit faz?",
           "opcoes": [
             "Repete o último alvo para sempre, com os mesmos ganhos.",
-            "Troca para amortecimento (kp = 0, kd = 2) e nêo volta sozinho.",
-            "Desliga o DDS inteiro para o robô nêo receber mais nenhuma mensagem.",
+            "Troca para amortecimento (kp = 0, kd = 2) e não volta sozinho.",
+            "Desliga o DDS inteiro para o robô não receber mais nenhuma mensagem.",
             "Manda o robô para a pose zero com kp alto."
           ],
           "certa": 1,
@@ -242,10 +242,10 @@
           "ref": "codigo"
         },
         {
-          "p": "O simulador nêo confere o CRC. Por que o kit preenche mesmo assim?",
+          "p": "O simulador não confere o CRC. Por que o kit preenche mesmo assim?",
           "opcoes": [
             "Para o mesmo código ir ao robô real, que segue o exemplo oficial com CRC.",
-            "Porque sem CRC o MuJoCo nêo avança o passo.",
+            "Porque sem CRC o MuJoCo não avança o passo.",
             "Porque o CRC é o campo que define em qual domínio DDS o comando vai sair.",
             "Porque o CRC substitui o watchdog."
           ],
@@ -269,7 +269,7 @@
         },
         {
           "t": "Watchdog",
-          "texto": "Comando velho vira amortecimento e nêo religa sozinho."
+          "texto": "Comando velho vira amortecimento e não religa sozinho."
         }
       ]
     },
@@ -283,12 +283,12 @@
           "icone": "git"
         },
         {
-          "t": "PD de junta e ganhos na locomoçêo: curso 1 da FTH",
+          "t": "PD de junta e ganhos na locomoção: curso 1 da FTH",
           "href": "https://linnoff88-dev.github.io/arckhe-formacao-fth-operar-v72/
           "icone": "robo"
         },
         {
-          "t": "Atuador real, atraso e saturaçêo: curso 2 da FTH",
+          "t": "Atuador real, atraso e saturação: curso 2 da FTH",
           "href": "https://linnoff88-dev.github.io/arckhe-formacao-fth-operar-v72/
           "icone": "chip"
         }

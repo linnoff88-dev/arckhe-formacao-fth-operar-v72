@@ -3,10 +3,10 @@
   "num": 7,
   "menu": "Registro",
   "titulo": "Registrar e diagnosticar: logs e telemetria",
-  "titulo_curto": "Gravar a sessêo",
+  "titulo_curto": "Gravar a sessão",
   "minutos": 15,
-  "lead": "Depois de uma queda, a pergunta é sempre a mesma: o que aconteceu antes? Sem registro, a resposta é palpite. Nesta aula você grava uma sessêo do G1 em MCAP, com e sem ROS, e lê o arquivo de volta: quantas mensagens, quanto tempo, e se a queda está lá.",
-  "objetivo": "gravar uma sessêo do G1 em MCAP, com e sem ROS 2, e conferir mensagens, duraçêo e a queda no registro.",
+  "lead": "Depois de uma queda, a pergunta é sempre a mesma: o que aconteceu antes? Sem registro, a resposta é palpite. Nesta aula você grava uma sessão do G1 em MCAP, com e sem ROS, e lê o arquivo de volta: quantas mensagens, quanto tempo, e se a queda está lá.",
+  "objetivo": "gravar uma sessão do G1 em MCAP, com e sem ROS 2, e conferir mensagens, duração e a queda no registro.",
   "competencias": [
     "gravar-sessao-em-mcap",
     "ler-um-registro",
@@ -23,14 +23,14 @@
     },
     {
       "icone": "lupa",
-      "t": "Ler contagem, duraçêo e taxa do resumo"
+      "t": "Ler contagem, duração e taxa do resumo"
     },
     {
       "icone": "grafico",
       "t": "Achar a queda dentro do registro"
     }
   ],
-  "hero_alt": "Notebook numa mesa escura mostrando linhas do tempo desfocadas de uma sessêo gravada, com um disco externo ligado e um robô no pórtico ao fundo.",
+  "hero_alt": "Notebook numa mesa escura mostrando linhas do tempo desfocadas de uma sessão gravada, com um disco externo ligado e um robô no pórtico ao fundo.",
   "secoes": [
     {
       "tipo": "diagrama",
@@ -67,11 +67,11 @@
           "icone": "check",
           "titulo": "Fechar",
           "sub": "resumo",
-          "detalhe": "O resumo só é escrito quando a gravaçêo fecha direito. Gravaçêo morta no meio deixa arquivo sem resumo, e o ler_log.py avisa.",
+          "detalhe": "O resumo só é escrito quando a gravação fecha direito. Gravação morta no meio deixa arquivo sem resumo, e o ler_log.py avisa.",
           "itens": [
             {
               "icone": "x",
-              "t": "sem resumo = gravaçêo cortada"
+              "t": "sem resumo = gravação cortada"
             }
           ]
         },
@@ -79,7 +79,7 @@
           "icone": "lupa",
           "titulo": "Ler",
           "sub": "ler_log.py",
-          "detalhe": "Canais, mensagens, duraçêo, taxa média e, no MCAP do kit, se houve queda (inclinaçêo acima de 40°).",
+          "detalhe": "Canais, mensagens, duração, taxa média e, no MCAP do kit, se houve queda (inclinação acima de 40°).",
           "itens": [
             {
               "icone": "grafico",
@@ -90,8 +90,8 @@
         {
           "icone": "pasta",
           "titulo": "Guardar",
-          "sub": "por sessêo",
-          "detalhe": "Uma pasta por sessêo, com data, junto do checklist assinado. É a evidência que o plano de implantaçêo (aula 8) pede antes de subir de degrau.",
+          "sub": "por sessão",
+          "detalhe": "Uma pasta por sessão, com data, junto do checklist assinado. É a evidência que o plano de implantação (aula 8) pede antes de subir de degrau.",
           "itens": [
             {
               "icone": "calendario",
@@ -122,7 +122,7 @@
         "abas": [
           {
             "rot": "Saída capturada (19/10/2026)",
-            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 8 s · suspenso: nêo · elástico solta em t = 2 s\ngravado: ~/fth/sessao.mcap · 1200 mensagens de rt/lowstate\nsaída: 0\nsimulador: fim em t = 8.0 s · robô no chêo\narquivo: sessao.mcap · 1 canal(is)\ncanal rt/lowstate (json): 1200 mensagens\nmensagens: 1200\nduraçêo: 6.0 s\ntaxa média ≈ 200 Hz\nqueda no registro (inclinaçêo acima de 40°): sim\nsaída: 0</pre><p>1200 mensagens em 6 s, a queda está no registro. Contagem exata porque o gravador para em N mensagens.</p>"
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 8 s · suspenso: não · elástico solta em t = 2 s\ngravado: ~/fth/sessao.mcap · 1200 mensagens de rt/lowstate\nsaída: 0\nsimulador: fim em t = 8.0 s · robô no chão\narquivo: sessao.mcap · 1 canal(is)\ncanal rt/lowstate (json): 1200 mensagens\nmensagens: 1200\nduração: 6.0 s\ntaxa média ≈ 200 Hz\nqueda no registro (inclinação acima de 40°): sim\nsaída: 0</pre><p>1200 mensagens em 6 s, a queda está no registro. Contagem exata porque o gravador para em N mensagens.</p>"
           }
         ]
       }
@@ -143,7 +143,7 @@
         "abas": [
           {
             "rot": "Saída capturada (19/10/2026)",
-            "html": "<pre>arquivo: bag_lowstate_0.mcap · 1 canal(is)\ncanal /lowstate (cdr): 968 mensagens\nmensagens: 968\nduraçêo: 4.8 s\ntaxa média ≈ 200 Hz\nsaída: 0</pre><p>A contagem e a duraçêo mudam a cada execuçêo (dependem de quando o contêiner começou e parou de gravar); a taxa média fica em cerca de 200 Hz.</p>"
+            "html": "<pre>arquivo: bag_lowstate_0.mcap · 1 canal(is)\ncanal /lowstate (cdr): 968 mensagens\nmensagens: 968\nduração: 4.8 s\ntaxa média ≈ 200 Hz\nsaída: 0</pre><p>A contagem e a duração mudam a cada execução (dependem de quando o contêiner começou e parou de gravar); a taxa média fica em cerca de 200 Hz.</p>"
           }
         ]
       }
@@ -155,16 +155,16 @@
       "exercicios": [
         {
           "id": "e1",
-          "titulo": "E1 · Sessêo sem ROS",
+          "titulo": "E1 · Sessão sem ROS",
           "min": "5 min",
-          "texto": "Rode o bloco de gravar e ler. Depois rode o ler_log.py num arquivo que nêo existe e veja a mensagem.",
-          "pronto": "<code>python3 kit/ler_log.py ~/fth/sessao.mcap; echo \"saída: $?\"</code> → <code>mensagens: 1200</code>, <code>queda no registro (inclinaçêo acima de 40°): sim</code> e <code>saída: 0</code>."
+          "texto": "Rode o bloco de gravar e ler. Depois rode o ler_log.py num arquivo que não existe e veja a mensagem.",
+          "pronto": "<code>python3 kit/ler_log.py ~/fth/sessao.mcap; echo \"saída: $?\"</code> → <code>mensagens: 1200</code>, <code>queda no registro (inclinação acima de 40°): sim</code> e <code>saída: 0</code>."
         },
         {
           "id": "e2",
-          "titulo": "E2 · Sessêo com ROS 2",
+          "titulo": "E2 · Sessão com ROS 2",
           "min": "10 min",
-          "texto": "Rode o bloco do ros2 bag. Compare a contagem com a de um colega (ou com a sua segunda execuçêo) e explique a diferença.",
+          "texto": "Rode o bloco do ros2 bag. Compare a contagem com a de um colega (ou com a sua segunda execução) e explique a diferença.",
           "pronto": "<code>python3 kit/ler_log.py ~/fth/bag_lowstate/bag_lowstate_0.mcap</code> → <code>canal /lowstate (cdr)</code>, <code>taxa média ≈ 200 Hz</code> e <code>saída: 0</code>."
         }
       ]
@@ -172,31 +172,31 @@
     {
       "tipo": "quiz",
       "titulo": "Teste da aula",
-      "sub": "A explicaçêo aparece depois da sua resposta.",
+      "sub": "A explicação aparece depois da sua resposta.",
       "perguntas": [
         {
           "p": "O ler_log.py disse \"MCAP sem resumo\". O que provavelmente aconteceu?",
           "opcoes": [
-            "A gravaçêo foi cortada antes de fechar o arquivo.",
+            "A gravação foi cortada antes de fechar o arquivo.",
             "O arquivo tem mensagens demais para o leitor.",
-            "O tópico gravado era do Go2, nêo do G1.",
+            "O tópico gravado era do Go2, não do G1.",
             "O MCAP só funciona quando gravado pelo ROS 2 Humble."
           ],
           "certa": 0,
-          "explica": "O resumo é escrito no fim. Processo morto no meio deixa as mensagens sem o índice; por isso o ros2 bag é parado com SIGINT (timeout -s INT), nêo com kill.",
+          "explica": "O resumo é escrito no fim. Processo morto no meio deixa as mensagens sem o índice; por isso o ros2 bag é parado com SIGINT (timeout -s INT), não com kill.",
           "ref": "diagrama",
           "cert": true
         },
         {
-          "p": "Por que nêo gravar sempre com ros2 bag record -a?",
+          "p": "Por que não gravar sempre com ros2 bag record -a?",
           "opcoes": [
-            "Porque a opçêo -a nêo funciona quando o armazenamento é MCAP.",
-            "Porque -a grava só os tópicos do ROS, nêo os do robô.",
+            "Porque a opção -a não funciona quando o armazenamento é MCAP.",
+            "Porque -a grava só os tópicos do ROS, não os do robô.",
             "Porque o -a desliga o resumo do arquivo.",
             "Porque grava tudo, câmera inclusive: enche o disco e esconde o que importa."
           ],
           "certa": 3,
-          "explica": "Escolha os tópicos que respondem à pergunta da sessêo. Em telemetria, mais nêo é melhor.",
+          "explica": "Escolha os tópicos que respondem à pergunta da sessão. Em telemetria, mais não é melhor.",
           "ref": "diagrama"
         },
         {
@@ -204,23 +204,23 @@
           "opcoes": [
             "Sim: o DDS perdeu mensagens entre as gravações.",
             "Sim: o MCAP corrompeu uma das duas.",
-            "Nêo: a contagem depende de quando a gravaçêo começou e parou.",
-            "Nêo: o ROS 2 sorteia quais mensagens grava em cada execuçêo."
+            "Não: a contagem depende de quando a gravação começou e parou.",
+            "Não: o ROS 2 sorteia quais mensagens grava em cada execução."
           ],
           "certa": 2,
-          "explica": "A janela de 5 s nêo começa no mesmo instante. Compare a taxa média, que é estável, nêo a contagem.",
+          "explica": "A janela de 5 s não começa no mesmo instante. Compare a taxa média, que é estável, não a contagem.",
           "ref": "codigo"
         },
         {
           "p": "Onde está a queda no MCAP do kit?",
           "opcoes": [
             "No tópico /fall, que o simulador publica quando o robô cai.",
-            "No quatérnio da IMU: a inclinaçêo passa de 40°.",
+            "No quatérnio da IMU: a inclinação passa de 40°.",
             "No campo crc, que muda quando o robô cai.",
             "Em motor_state[i].temperature, que sobe."
           ],
           "certa": 1,
-          "explica": "O ler_log.py recalcula a inclinaçêo de cada mensagem a partir do quatérnio gravado, como o detector da aula 5.",
+          "explica": "O ler_log.py recalcula a inclinação de cada mensagem a partir do quatérnio gravado, como o detector da aula 5.",
           "ref": "codigo"
         }
       ]
@@ -239,7 +239,7 @@
         },
         {
           "t": "Ler",
-          "texto": "Contagem, duraçêo, taxa e a queda, do próprio arquivo."
+          "texto": "Contagem, duração, taxa e a queda, do próprio arquivo."
         }
       ]
     },
@@ -248,7 +248,7 @@
       "titulo": "Para ir além",
       "links": [
         {
-          "t": "MCAP: especificaçêo e bibliotecas",
+          "t": "MCAP: especificação e bibliotecas",
           "href": "https://mcap.dev/",
           "icone": "arquivo"
         },

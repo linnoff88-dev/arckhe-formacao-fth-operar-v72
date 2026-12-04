@@ -30,7 +30,7 @@
       "t": "O esqueleto de um nó de política: assina estado, publica comando"
     }
   ],
-  "hero_alt": "Dois monitores numa mesa escura, um com janelas de terminal desfocadas e outro com um robô humanoide em simulaçêo, e um pequeno computador entre eles.",
+  "hero_alt": "Dois monitores numa mesa escura, um com janelas de terminal desfocadas e outro com um robô humanoide em simulação, e um pequeno computador entre eles.",
   "secoes": [
     {
       "tipo": "diagrama",
@@ -41,7 +41,7 @@
           "icone": "usuario",
           "titulo": "Seu sistema",
           "sub": "Lyrical",
-          "detalhe": "O ROS 2 atual é o Lyrical Luth (LTS, lançado em 22/05/2026). Nav2, percepçêo e o resto do seu projeto ficam aqui. ROS 2 do zero: curso robot, trilha 4.",
+          "detalhe": "O ROS 2 atual é o Lyrical Luth (LTS, lançado em 22/05/2026). Nav2, percepção e o resto do seu projeto ficam aqui. ROS 2 do zero: curso robot, trilha 4.",
           "itens": [
             {
               "icone": "lista",
@@ -66,7 +66,7 @@
           "icone": "nuvem",
           "titulo": "DDS",
           "sub": "domínio 1, lo",
-          "detalhe": "O contêiner usa a rede do host (--network host), o CycloneDDS e o mesmo domínio e interface do simulador (ROS_DOMAIN_ID=1, interface lo). Sem isso, ele nêo vê nada.",
+          "detalhe": "O contêiner usa a rede do host (--network host), o CycloneDDS e o mesmo domínio e interface do simulador (ROS_DOMAIN_ID=1, interface lo). Sem isso, ele não vê nada.",
           "itens": [
             {
               "icone": "seta",
@@ -78,7 +78,7 @@
           "icone": "robo",
           "titulo": "Robô ou simulador",
           "sub": "unitree_mujoco",
-          "detalhe": "O simulador publica rt/lowstate. Para o ROS 2, o prefixo rt/ some: o tópico é /lowstate, do tipo unitree_hg/msg/LowState. Nêo precisa de ponte SDK ↔ ROS.",
+          "detalhe": "O simulador publica rt/lowstate. Para o ROS 2, o prefixo rt/ some: o tópico é /lowstate, do tipo unitree_hg/msg/LowState. Não precisa de ponte SDK ↔ ROS.",
           "itens": [
             {
               "icone": "relogio",
@@ -87,7 +87,7 @@
           ]
         }
       ],
-      "legenda": "Testado em Linux aarch64 com --network host e a interface lo. Em Windows e macOS a rede do Docker é outra: nêo testado."
+      "legenda": "Testado em Linux aarch64 com --network host e a interface lo. Em Windows e macOS a rede do Docker é outra: não testado."
     },
     {
       "tipo": "passos",
@@ -96,10 +96,10 @@
       "passos": [
         {
           "titulo": "Humble isolado",
-          "sub": "nêo no host",
+          "sub": "não no host",
           "texto": [
             "O Humble entra só no contêiner, para falar com o robô. O host fica livre para o ROS 2 atual e para outros robôs, cada um com o seu contêiner.",
-            "Suporte oficial a Jazzy ou Lyrical no unitree_ros2: nêo há (há relato de projeto que fez ponte do G1 no Jazzy em 2026)."
+            "Suporte oficial a Jazzy ou Lyrical no unitree_ros2: não há (há relato de projeto que fez ponte do G1 no Jazzy em 2026)."
           ]
         },
         {
@@ -112,10 +112,10 @@
         },
         {
           "titulo": "Leia os .msg",
-          "sub": "nêo a prosa",
+          "sub": "não a prosa",
           "texto": [
             "A prosa do README do unitree_ros2 ainda descreve o LowState do Go2. Para o G1, valem os arquivos de unitree_hg/msg/ (LowState, LowCmd, MotorCmd).",
-            "No robô real, o comando também precisa do CRC: o unitree_ros2 traz motor_crc_hg.cpp; o simulador nêo confere."
+            "No robô real, o comando também precisa do CRC: o unitree_ros2 traz motor_crc_hg.cpp; o simulador não confere."
           ]
         }
       ]
@@ -128,7 +128,7 @@
         {
           "rot": "Arquivo · kit/ros2/Dockerfile",
           "icone": "arquivo",
-          "conteudo": "# Contêiner ROS 2 Humble só para falar com o robô Unitree (o unitree_ros2 suporta Humble/Foxy, nêo Jazzy/Lyrical).\n# Testado em 19/10/2026: ros:humble-ros-base (arm64) + unitree_ros2 668d1ec (02/07/2026).\nFROM ros:humble-ros-base\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n      ros-humble-rmw-cyclonedds-cpp ros-humble-rosidl-generator-dds-idl \\\n      ros-humble-rosbag2-storage-mcap git python3-colcon-common-extensions \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /unitree\nRUN git clone -q https://github.com/unitreerobotics/unitree_ros2 && cd unitree_ros2 && git checkout -q 668d1ec\nRUN . /opt/ros/humble/setup.sh && cd unitree_ros2/cyclonedds_ws && \\\n    colcon build --packages-select unitree_api unitree_go unitree_hg > /dev/null\n# Mesmo domínio e mesma interface do simulador (unitree_mujoco: DOMAIN_ID=1, INTERFACE=\"lo\")\nENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ROS_DOMAIN_ID=1 \\\n    CYCLONEDDS_URI='<CycloneDDS><Domain><General><Interfaces><NetworkInterface name=\"lo\"/></Interfaces></General></Domain></CycloneDDS>'\nCOPY entrada.sh /entrada.sh\nENTRYPOINT [\"/bin/bash\", \"/entrada.sh\"]"
+          "conteudo": "# Contêiner ROS 2 Humble só para falar com o robô Unitree (o unitree_ros2 suporta Humble/Foxy, não Jazzy/Lyrical).\n# Testado em 19/10/2026: ros:humble-ros-base (arm64) + unitree_ros2 668d1ec (02/07/2026).\nFROM ros:humble-ros-base\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n      ros-humble-rmw-cyclonedds-cpp ros-humble-rosidl-generator-dds-idl \\\n      ros-humble-rosbag2-storage-mcap git python3-colcon-common-extensions \\\n    && rm -rf /var/lib/apt/lists/*\nWORKDIR /unitree\nRUN git clone -q https://github.com/unitreerobotics/unitree_ros2 && cd unitree_ros2 && git checkout -q 668d1ec\nRUN . /opt/ros/humble/setup.sh && cd unitree_ros2/cyclonedds_ws && \\\n    colcon build --packages-select unitree_api unitree_go unitree_hg > /dev/null\n# Mesmo domínio e mesma interface do simulador (unitree_mujoco: DOMAIN_ID=1, INTERFACE=\"lo\")\nENV RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ROS_DOMAIN_ID=1 \\\n    CYCLONEDDS_URI='<CycloneDDS><Domain><General><Interfaces><NetworkInterface name=\"lo\"/></Interfaces></General></Domain></CycloneDDS>'\nCOPY entrada.sh /entrada.sh\nENTRYPOINT [\"/bin/bash\", \"/entrada.sh\"]"
         },
         {
           "rot": "Terminal · construir a imagem",
@@ -150,7 +150,7 @@
           },
           {
             "rot": "Erro comum: sem --network host",
-            "html": "<pre>/parameter_events\n/rosout</pre><p>Sem a rede do host, o contêiner fica numa rede própria e nêo enxerga o DDS do simulador: só os tópicos internos do ROS 2.</p>"
+            "html": "<pre>/parameter_events\n/rosout</pre><p>Sem a rede do host, o contêiner fica numa rede própria e não enxerga o DDS do simulador: só os tópicos internos do ROS 2.</p>"
           }
         ]
       }
@@ -163,7 +163,7 @@
         {
           "rot": "Arquivo · kit/ros2/no_politica.py",
           "icone": "arquivo",
-          "conteudo": "\"\"\"no_politica.py — o esqueleto de uma política como nó ROS 2 (Humble, dentro do contêiner fth-humble).\n\nAssina /lowstate (unitree_hg/msg/LowState), roda a \"política\" a 50 Hz e publica /lowcmd (unitree_hg/msg/LowCmd).\nA política daqui é a mais segura possível: amortecimento (kp = 0, kd = 2) em todos os motores. Troque o miolo\nde passo() pela sua rede (ONNX, PyTorch) — o resto do nó fica igual.\nPara o robô real faltam duas coisas que o simulador nêo cobra: o CRC do comando (os exemplos oficiais\ncalculam: motor_crc_hg.cpp no unitree_ros2, CRC().Crc no SDK Python; o simulador nêo confere) e o laço\nde 2 ms do exemplo oficial entre a política e o motor.\n\"\"\"\nimport math\nimport sys\n\nimport rclpy\nfrom rclpy.node import Node\nfrom unitree_hg.msg import LowCmd, LowState\n\n\nclass Politica(Node):\n    def __init__(self, segundos):\n        super().__init__(\"fth_politica\")\n        self.estado, self.recebidos, self.enviados, self.incl = None, 0, 0, 0.0\n        self.create_subscription(LowState, \"lowstate\", self.chegou, 10)\n        self.pub = self.create_publisher(LowCmd, \"lowcmd\", 10)\n        self.create_timer(0.02, self.passo)  # 50 Hz\n        self.fim = self.get_clock().now().nanoseconds + int(segundos * 1e9)\n\n    def chegou(self, msg):\n        self.estado, self.recebidos = msg, self.recebidos + 1\n        w, x, y, z = msg.imu_state.quaternion\n        self.incl = math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (x * x + y * y)))))\n\n    def passo(self):\n        if self.estado is None:\n            return  # sem estado, sem comando\n        cmd = LowCmd()\n        cmd.mode_pr, cmd.mode_machine = 0, self.estado.mode_machine\n        for i in range(29):\n            m = cmd.motor_cmd[i]\n            m.mode, m.q, m.dq, m.tau, m.kp, m.kd = 1, 0.0, 0.0, 0.0, 0.0, 2.0\n        self.pub.publish(cmd)\n        self.enviados += 1\n\n\ndef main():\n    segundos = float(sys.argv[1]) if len(sys.argv) > 1 else 5.0\n    rclpy.init()\n    no = Politica(segundos)\n    while rclpy.ok() and no.get_clock().now().nanoseconds < no.fim:\n        rclpy.spin_once(no, timeout_sec=0.05)\n    taxa = no.enviados / segundos\n    print(f\"nó fth_politica: {segundos:g} s · /lowstate recebido: {'sim' if no.recebidos else 'NêO'}\"\n          f\" · tronco em pé (inclinaçêo < 20°): {'sim' if no.incl < 20 else 'nêo'}\")\n    print(f\"/lowcmd publicado a ≈ {round(taxa):.0f} Hz (alvo 50 Hz) · comando: amortecimento\")\n    no.destroy_node()\n    rclpy.shutdown()\n    sys.exit(0 if no.recebidos and 45 <= taxa <= 55 else 1)\n\n\nif __name__ == \"__main__\":\n    main()"
+          "conteudo": "\"\"\"no_politica.py — o esqueleto de uma política como nó ROS 2 (Humble, dentro do contêiner fth-humble).\n\nAssina /lowstate (unitree_hg/msg/LowState), roda a \"política\" a 50 Hz e publica /lowcmd (unitree_hg/msg/LowCmd).\nA política daqui é a mais segura possível: amortecimento (kp = 0, kd = 2) em todos os motores. Troque o miolo\nde passo() pela sua rede (ONNX, PyTorch) — o resto do nó fica igual.\nPara o robô real faltam duas coisas que o simulador não cobra: o CRC do comando (os exemplos oficiais\ncalculam: motor_crc_hg.cpp no unitree_ros2, CRC().Crc no SDK Python; o simulador não confere) e o laço\nde 2 ms do exemplo oficial entre a política e o motor.\n\"\"\"\nimport math\nimport sys\n\nimport rclpy\nfrom rclpy.node import Node\nfrom unitree_hg.msg import LowCmd, LowState\n\n\nclass Politica(Node):\n    def __init__(self, segundos):\n        super().__init__(\"fth_politica\")\n        self.estado, self.recebidos, self.enviados, self.incl = None, 0, 0, 0.0\n        self.create_subscription(LowState, \"lowstate\", self.chegou, 10)\n        self.pub = self.create_publisher(LowCmd, \"lowcmd\", 10)\n        self.create_timer(0.02, self.passo)  # 50 Hz\n        self.fim = self.get_clock().now().nanoseconds + int(segundos * 1e9)\n\n    def chegou(self, msg):\n        self.estado, self.recebidos = msg, self.recebidos + 1\n        w, x, y, z = msg.imu_state.quaternion\n        self.incl = math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (x * x + y * y)))))\n\n    def passo(self):\n        if self.estado is None:\n            return  # sem estado, sem comando\n        cmd = LowCmd()\n        cmd.mode_pr, cmd.mode_machine = 0, self.estado.mode_machine\n        for i in range(29):\n            m = cmd.motor_cmd[i]\n            m.mode, m.q, m.dq, m.tau, m.kp, m.kd = 1, 0.0, 0.0, 0.0, 0.0, 2.0\n        self.pub.publish(cmd)\n        self.enviados += 1\n\n\ndef main():\n    segundos = float(sys.argv[1]) if len(sys.argv) > 1 else 5.0\n    rclpy.init()\n    no = Politica(segundos)\n    while rclpy.ok() and no.get_clock().now().nanoseconds < no.fim:\n        rclpy.spin_once(no, timeout_sec=0.05)\n    taxa = no.enviados / segundos\n    print(f\"nó fth_politica: {segundos:g} s · /lowstate recebido: {'sim' if no.recebidos else 'NÃO'}\"\n          f\" · tronco em pé (inclinação < 20°): {'sim' if no.incl < 20 else 'não'}\")\n    print(f\"/lowcmd publicado a ≈ {round(taxa):.0f} Hz (alvo 50 Hz) · comando: amortecimento\")\n    no.destroy_node()\n    rclpy.shutdown()\n    sys.exit(0 if no.recebidos and 45 <= taxa <= 55 else 1)\n\n\nif __name__ == \"__main__\":\n    main()"
         },
         {
           "rot": "Terminal · rodar o nó contra o simulador",
@@ -176,7 +176,7 @@
         "abas": [
           {
             "rot": "Saída capturada (19/10/2026)",
-            "html": "<pre>nó fth_politica: 5 s · /lowstate recebido: sim · tronco em pé (inclinaçêo &lt; 20°): sim\n/lowcmd publicado a ≈ 50 Hz (alvo 50 Hz) · comando: amortecimento\nsaída: 0</pre><p>O nó recebeu o estado, publicou a 50 Hz e o robô suspenso ficou de tronco reto, amortecido.</p>"
+            "html": "<pre>nó fth_politica: 5 s · /lowstate recebido: sim · tronco em pé (inclinação &lt; 20°): sim\n/lowcmd publicado a ≈ 50 Hz (alvo 50 Hz) · comando: amortecimento\nsaída: 0</pre><p>O nó recebeu o estado, publicou a 50 Hz e o robô suspenso ficou de tronco reto, amortecido.</p>"
           }
         ]
       }
@@ -212,13 +212,13 @@
     {
       "tipo": "quiz",
       "titulo": "Teste da aula",
-      "sub": "A explicaçêo aparece depois da sua resposta.",
+      "sub": "A explicação aparece depois da sua resposta.",
       "perguntas": [
         {
           "p": "Por que o curso usa ROS 2 Humble se o atual é o Lyrical?",
           "opcoes": [
-            "Porque o Lyrical ainda nêo saiu da fase beta.",
-            "Porque o unitree_ros2 suporta Humble e Foxy, nêo o Lyrical.",
+            "Porque o Lyrical ainda não saiu da fase beta.",
+            "Porque o unitree_ros2 suporta Humble e Foxy, não o Lyrical.",
             "Porque o Humble é mais rápido que o Lyrical em DDS.",
             "Porque o MuJoCo só roda junto com o ROS 2 Humble no mesmo computador."
           ],
@@ -231,24 +231,24 @@
           "p": "No ROS 2, qual é o nome do tópico rt/lowstate do SDK?",
           "opcoes": [
             "/rt/lowstate, com o prefixo inteiro.",
-            "/robot_state, por convençêo do ROS.",
+            "/robot_state, por convenção do ROS.",
             "/lowstate: o prefixo rt/ some no ROS 2.",
-            "Nêo aparece: precisa de uma ponte SDK ↔ ROS."
+            "Não aparece: precisa de uma ponte SDK ↔ ROS."
           ],
           "certa": 2,
-          "explica": "É o mesmo tópico DDS; o ROS 2 mostra /lowstate. Nêo precisa de ponte, só das mensagens unitree_hg compiladas.",
+          "explica": "É o mesmo tópico DDS; o ROS 2 mostra /lowstate. Não precisa de ponte, só das mensagens unitree_hg compiladas.",
           "ref": "diagrama"
         },
         {
           "p": "O contêiner listou só /parameter_events e /rosout. O que faltou?",
           "opcoes": [
-            "A opçêo --network host no docker run.",
+            "A opção --network host no docker run.",
             "Compilar o CycloneDDS dentro do contêiner.",
             "Rodar o contêiner como root.",
             "Instalar o MuJoCo no contêiner."
           ],
           "certa": 0,
-          "explica": "Sem a rede do host, o contêiner nêo enxerga o DDS do simulador na interface lo. É a aba \"Erro comum\".",
+          "explica": "Sem a rede do host, o contêiner não enxerga o DDS do simulador na interface lo. É a aba \"Erro comum\".",
           "ref": "codigo"
         },
         {
@@ -256,11 +256,11 @@
           "opcoes": [
             "Nada: o simulador já prova que funciona igual.",
             "Trocar o Humble pelo Lyrical dentro do contêiner, para ganhar velocidade.",
-            "Publicar a 1 Hz para nêo sobrecarregar o robô.",
+            "Publicar a 1 Hz para não sobrecarregar o robô.",
             "O CRC do comando e um laço rápido entre política e motor."
           ],
           "certa": 3,
-          "explica": "O simulador nêo confere o CRC e reenvia o último comando. No real, o exemplo oficial calcula o CRC e envia a cada 2 ms; a política a 50 Hz alimenta esse laço (aula 4).",
+          "explica": "O simulador não confere o CRC e reenvia o último comando. No real, o exemplo oficial calcula o CRC e envia a cada 2 ms; a política a 50 Hz alimenta esse laço (aula 4).",
           "ref": "passos"
         }
       ]

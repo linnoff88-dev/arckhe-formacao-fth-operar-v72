@@ -1,4 +1,4 @@
-# Plano de implantaçêo — [nome do laboratório] · [robô e versêo]
+# Plano de implantação — [nome do laboratório] · [robô e versão]
 
 Responsável: [nome] · Data: [dd/mm/aaaa] · Checklist da aula 1: [caminho do checklist.yaml]
 
@@ -13,15 +13,15 @@ Responsável: [nome] · Data: [dd/mm/aaaa] · Checklist da aula 1: [caminho do c
 - Parar se: [o que reprova o degrau]
 
 ## Degrau 3 · Suspenso no pórtico
-- Ensaio: [robô real pendurado, pés fora do chêo]
+- Ensaio: [robô real pendurado, pés fora do chão]
 - Critério para passar: [o que você mede e o limite]
 - Parar se: [o que reprova o degrau]
 
-## Degrau 4 · No chêo, com elástico folgado
-- Ensaio: [primeiros passos no chêo, zona isolada]
+## Degrau 4 · No chão, com elástico folgado
+- Ensaio: [primeiros passos no chão, zona isolada]
 - Critério para passar: [o que você mede e o limite]
 - Parar se: [o que reprova o degrau]
 
-## Registro e revisêo
+## Registro e revisão
 - Onde ficam os registros (MCAP): [pasta]
 - Quem revisa antes do próximo degrau: [nome]

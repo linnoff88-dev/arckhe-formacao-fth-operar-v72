@@ -6,7 +6,7 @@
   "titulo_curto": "Detectar a queda",
   "minutos": 15,
   "lead": "Todo humanoide em teste cai. O que separa um laboratório preparado de um robô quebrado é o que o software faz nos primeiros décimos de segundo e o que as pessoas fazem depois. Nesta aula o G1 simulado cai de verdade, e o seu detector pela IMU manda amortecimento sem tentar segurar o tombo.",
-  "objetivo": "detectar a queda do G1 pela inclinaçêo da IMU e mandar amortecimento, sem tentar levantar sozinho.",
+  "objetivo": "detectar a queda do G1 pela inclinação da IMU e mandar amortecimento, sem tentar levantar sozinho.",
   "competencias": [
     "detectar-queda-pela-imu",
     "escolher-um-limiar",
@@ -15,11 +15,11 @@
   "aprende": [
     {
       "icone": "alvo",
-      "t": "Por que segurar uma pose com PD nêo é equilíbrio"
+      "t": "Por que segurar uma pose com PD não é equilíbrio"
     },
     {
       "icone": "grafico",
-      "t": "Inclinaçêo com limiar: cedo demais × tarde demais"
+      "t": "Inclinação com limiar: cedo demais × tarde demais"
     },
     {
       "icone": "escudo",
@@ -27,21 +27,21 @@
     },
     {
       "icone": "lista",
-      "t": "Levantar é procedimento humano, depois da inspeçêo"
+      "t": "Levantar é procedimento humano, depois da inspeção"
     }
   ],
   "hero_alt": "Robô humanoide deitado de lado sobre um tapete cinza num laboratório escuro, membros relaxados, depois de uma queda controlada.",
   "secoes": [
     {
       "tipo": "diagrama",
-      "titulo": "Da inclinaçêo à inspeçêo",
+      "titulo": "Da inclinação à inspeção",
       "sub": "Clique em cada etapa.",
       "nos": [
         {
           "icone": "alvo",
           "titulo": "IMU",
           "sub": "quatérnio",
-          "detalhe": "O detector só usa o que o robô real sempre manda: o quatérnio da IMU em rt/lowstate. Altura da pelve nêo vem de graça no robô real.",
+          "detalhe": "O detector só usa o que o robô real sempre manda: o quatérnio da IMU em rt/lowstate. Altura da pelve não vem de graça no robô real.",
           "itens": [
             {
               "icone": "lista",
@@ -54,7 +54,7 @@
           "titulo": "Limiar",
           "sub": "40°",
           "forte": true,
-          "detalhe": "Inclinaçêo do tronco acima do limiar conta como queda. O kit usa 40°: alto o bastante para nêo disparar com o balanço normal, baixo o bastante para agir durante o tombo.",
+          "detalhe": "Inclinação do tronco acima do limiar conta como queda. O kit usa 40°: alto o bastante para não disparar com o balanço normal, baixo o bastante para agir durante o tombo.",
           "itens": [
             {
               "icone": "relogio",
@@ -66,7 +66,7 @@
           "icone": "escudo",
           "titulo": "Amortecer",
           "sub": "kp = 0",
-          "detalhe": "Todos os motores com kp = 0 e kd = 2. Manter os motores rígidos durante o tombo nêo segura o robô e briga com o impacto; amortecer, como o Damp() do alto nível, deixa o corpo assentar.",
+          "detalhe": "Todos os motores com kp = 0 e kd = 2. Manter os motores rígidos durante o tombo não segura o robô e briga com o impacto; amortecer, como o Damp() do alto nível, deixa o corpo assentar.",
           "itens": [
             {
               "icone": "x",
@@ -78,7 +78,7 @@
           "icone": "arquivo",
           "titulo": "Registrar",
           "sub": "aula 7",
-          "detalhe": "A sessêo gravada mostra o antes, o durante e o depois. Sem registro, a investigaçêo vira palpite.",
+          "detalhe": "A sessão gravada mostra o antes, o durante e o depois. Sem registro, a investigação vira palpite.",
           "itens": [
             {
               "icone": "arquivo",
@@ -107,10 +107,10 @@
       "sub": "Clique em cada uma.",
       "passos": [
         {
-          "titulo": "PD nêo equilibra",
+          "titulo": "PD não equilibra",
           "sub": "medido",
           "texto": [
-            "Na prática desta aula, o script segura a pose inicial com os ganhos do exemplo oficial. Solto do elástico, o G1 do simulador cai logo em seguida, sem empurrêo nenhum.",
+            "Na prática desta aula, o script segura a pose inicial com os ganhos do exemplo oficial. Solto do elástico, o G1 do simulador cai logo em seguida, sem empurrão nenhum.",
             "Ficar de pé exige controle de equilíbrio: o do fabricante (alto nível) ou a sua política (cursos 1 e 2)."
           ]
         },
@@ -118,7 +118,7 @@
           "titulo": "Limiar",
           "sub": "escolha",
           "texto": [
-            "Limiar baixo dispara com o balanço normal e para o teste sem motivo. Limiar alto demais só age com o robô já no chêo, ou nunca.",
+            "Limiar baixo dispara com o balanço normal e para o teste sem motivo. Limiar alto demais só age com o robô já no chão, ou nunca.",
             "A aba \"Erro comum\" mostra o limiar de 170°: o robô caiu e o detector nunca disparou, com os motores rígidos o tempo todo."
           ]
         },
@@ -126,8 +126,8 @@
           "titulo": "Depois",
           "sub": "procedimento",
           "texto": [
-            "Parar a sessêo, ver as pessoas, registrar com fotos e o MCAP, nêo religar sem inspeçêo, achar a causa.",
-            "Só entêo o robô volta ao pórtico. Esse passo entra no seu plano de implantaçêo (aula 8) como condiçêo de parada."
+            "Parar a sessão, ver as pessoas, registrar com fotos e o MCAP, não religar sem inspeção, achar a causa.",
+            "Só então o robô volta ao pórtico. Esse passo entra no seu plano de implantação (aula 8) como condição de parada."
           ]
         }
       ]
@@ -135,7 +135,7 @@
     {
       "tipo": "codigo",
       "titulo": "Soltar, cair, detectar",
-      "sub": "O simulador segura o G1 no elástico com os pés no chêo e solta em t = 3 s. O queda.py segura a pose com PD, vigia a inclinaçêo e amortece ao passar de 40°.",
+      "sub": "O simulador segura o G1 no elástico com os pés no chão e solta em t = 3 s. O queda.py segura a pose com PD, vigia a inclinação e amortece ao passar de 40°.",
       "blocos": [
         {
           "rot": "Terminal · simulador + detector",
@@ -158,11 +158,11 @@
         "abas": [
           {
             "rot": "Saída capturada (19/10/2026)",
-            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 12 s · suspenso: nêo · elástico solta em t = 3 s\nsegurando a pose inicial com PD · limiar de queda: 40° de inclinaçêo do tronco\nqueda detectada: inclinaçêo passou de 40° (≈ 500 ms depois de passar de 10°)\namortecimento enviado: kp=0, kd=2 em todos os motores (sem tentar levantar)\nno fim: inclinaçêo acima de 40°: sim · motores amortecidos\nsaída: 0\nsimulador: fim em t = 12.0 s · robô no chêo</pre><p>A queda leva cerca de meio segundo dos 10° aos 40°. O detector age no meio do tombo e o robô termina no chêo com os motores amortecidos.</p>"
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 12 s · suspenso: não · elástico solta em t = 3 s\nsegurando a pose inicial com PD · limiar de queda: 40° de inclinação do tronco\nqueda detectada: inclinação passou de 40° (≈ 500 ms depois de passar de 10°)\namortecimento enviado: kp=0, kd=2 em todos os motores (sem tentar levantar)\nno fim: inclinação acima de 40°: sim · motores amortecidos\nsaída: 0\nsimulador: fim em t = 12.0 s · robô no chão</pre><p>A queda leva cerca de meio segundo dos 10° aos 40°. O detector age no meio do tombo e o robô termina no chão com os motores amortecidos.</p>"
           },
           {
             "rot": "Erro comum: limiar de 170°",
-            "html": "<pre>segurando a pose inicial com PD · limiar de queda: 170° de inclinaçêo do tronco\nnenhuma queda detectada: o limiar de 170° nunca foi atingido · motores continuaram rígidos\nsaída: 1</pre><p>O robô caiu do mesmo jeito, mas o limiar nunca foi atingido: nenhum amortecimento, motores rígidos durante o impacto, código 1.</p>"
+            "html": "<pre>segurando a pose inicial com PD · limiar de queda: 170° de inclinação do tronco\nnenhuma queda detectada: o limiar de 170° nunca foi atingido · motores continuaram rígidos\nsaída: 1</pre><p>O robô caiu do mesmo jeito, mas o limiar nunca foi atingido: nenhum amortecimento, motores rígidos durante o impacto, código 1.</p>"
           }
         ]
       }
@@ -177,7 +177,7 @@
           "titulo": "E1 · Detectar a queda",
           "min": "5 min",
           "texto": "Rode o bloco do detector e anote quanto tempo o tombo levou dos 10° aos 40°.",
-          "pronto": "<code>python3 kit/queda.py; echo \"saída: $?\"</code> → <code>queda detectada: inclinaçêo passou de 40°</code>, <code>amortecimento enviado</code> e <code>saída: 0</code>."
+          "pronto": "<code>python3 kit/queda.py; echo \"saída: $?\"</code> → <code>queda detectada: inclinação passou de 40°</code>, <code>amortecimento enviado</code> e <code>saída: 0</code>."
         },
         {
           "id": "e2",
@@ -198,23 +198,23 @@
     {
       "tipo": "quiz",
       "titulo": "Teste da aula",
-      "sub": "A explicaçêo aparece depois da sua resposta.",
+      "sub": "A explicação aparece depois da sua resposta.",
       "perguntas": [
         {
           "p": "O script segurou a pose com PD e o G1 caiu mesmo assim. Por quê?",
           "opcoes": [
-            "Porque os ganhos do exemplo oficial estêo errados.",
+            "Porque os ganhos do exemplo oficial estão errados.",
             "Porque o DDS perdeu mensagens durante a queda.",
-            "Porque segurar uma pose nêo é controle de equilíbrio.",
-            "Porque o simulador aplica um empurrêo lateral sozinho no robô."
+            "Porque segurar uma pose não é controle de equilíbrio.",
+            "Porque o simulador aplica um empurrão lateral sozinho no robô."
           ],
           "certa": 2,
-          "explica": "PD em cada junta mantém ângulos, nêo o centro de massa sobre os pés. Ficar de pé exige um controlador de equilíbrio ou uma política treinada.",
+          "explica": "PD em cada junta mantém ângulos, não o centro de massa sobre os pés. Ficar de pé exige um controlador de equilíbrio ou uma política treinada.",
           "ref": "passos",
           "cert": true
         },
         {
-          "p": "Por que o detector usa a IMU e nêo a altura da pelve?",
+          "p": "Por que o detector usa a IMU e não a altura da pelve?",
           "opcoes": [
             "Porque o robô real sempre manda a IMU em rt/lowstate.",
             "Porque a IMU é mais precisa que o MuJoCo.",
@@ -222,7 +222,7 @@
             "Porque a IMU mede a temperatura dos motores."
           ],
           "certa": 0,
-          "explica": "No simulador a altura é de graça; no robô real nêo. O detector precisa usar o que existe nos dois: o quatérnio da IMU.",
+          "explica": "No simulador a altura é de graça; no robô real não. O detector precisa usar o que existe nos dois: o quatérnio da IMU.",
           "ref": "diagrama"
         },
         {
@@ -234,7 +234,7 @@
             "kp = 0 e kd = 2: amortecimento."
           ],
           "certa": 3,
-          "explica": "Amortecer deixa o corpo assentar em vez de brigar com o tombo; é o que o Damp() do alto nível faz. Levantar é procedimento humano, depois da inspeçêo.",
+          "explica": "Amortecer deixa o corpo assentar em vez de brigar com o tombo; é o que o Damp() do alto nível faz. Levantar é procedimento humano, depois da inspeção.",
           "ref": "codigo"
         },
         {
@@ -242,11 +242,11 @@
           "opcoes": [
             "O detector disparou cedo demais, com o robô de pé.",
             "O robô caiu e o detector nunca disparou.",
-            "O robô nêo caiu porque ficou mais rígido.",
+            "O robô não caiu porque ficou mais rígido.",
             "O simulador recusou o limiar e saiu com erro."
           ],
           "certa": 1,
-          "explica": "O tronco nêo chega a 170° de inclinaçêo deitado no chêo. Limiar alto demais é igual a nêo ter detector.",
+          "explica": "O tronco não chega a 170° de inclinação deitado no chão. Limiar alto demais é igual a não ter detector.",
           "ref": "codigo"
         }
       ]
@@ -257,11 +257,11 @@
       "itens": [
         {
           "t": "Cai",
-          "texto": "PD segurando pose nêo equilibra: solto, o G1 cai."
+          "texto": "PD segurando pose não equilibra: solto, o G1 cai."
         },
         {
           "t": "Detecta",
-          "texto": "Inclinaçêo da IMU acima do limiar → amortecimento."
+          "texto": "Inclinação da IMU acima do limiar → amortecimento."
         },
         {
           "t": "Depois",
@@ -279,7 +279,7 @@
           "icone": "alvo"
         },
         {
-          "t": "Avaliar sob empurrêo: curso 1 da FTH",
+          "t": "Avaliar sob empurrão: curso 1 da FTH",
           "href": "https://linnoff88-dev.github.io/arckhe-formacao-fth-operar-v72/
           "icone": "robo"
         },

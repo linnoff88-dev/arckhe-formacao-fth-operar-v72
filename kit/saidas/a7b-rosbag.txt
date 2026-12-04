@@ -1,6 +1,6 @@
 arquivo: bag_lowstate_0.mcap · 1 canal(is)
 canal /lowstate (cdr): 968 mensagens
 mensagens: 968
-duraçêo: 4.8 s
+duração: 4.8 s
 taxa média ≈ 200 Hz
 saída: 0

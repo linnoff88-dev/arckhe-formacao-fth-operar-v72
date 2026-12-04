@@ -2,7 +2,7 @@
 
 Tudo roda contra o simulador do fabricante (unitree_mujoco) por DDS, no mesmo caminho que um programa
 usaria com o robô: tópicos rt/lowstate (estado) e rt/lowcmd (comando), mensagens unitree_hg do
-unitree_sdk2_python. Domínio DDS 1 na interface lo (o padrêo do simulador); no robô real seria o
+unitree_sdk2_python. Domínio DDS 1 na interface lo (o padrão do simulador); no robô real seria o
 domínio 0 na placa de rede ligada ao robô — e só depois do checklist da aula 1.
 Testado em 19/10/2026: unitree_mujoco 1eb6642, unitree_sdk2_python 814556d, CycloneDDS 0.10.2, mujoco 3.16.0.
 """
@@ -33,7 +33,7 @@ N = len(JUNTAS)
 KP = [60, 60, 60, 100, 40, 40, 60, 60, 60, 100, 40, 40, 60, 40, 40] + [40] * 14
 KD = [1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1] + [1] * 14
 
-# Pose de trabalho do exercício (rad): joelhos e cotovelos dobrados, o resto em zero. Escolha do curso, nêo do fabricante.
+# Pose de trabalho do exercício (rad): joelhos e cotovelos dobrados, o resto em zero. Escolha do curso, não do fabricante.
 POSE = {"left_hip_pitch": -0.3, "left_knee": 0.6, "left_ankle_pitch": -0.3,
         "right_hip_pitch": -0.3, "right_knee": 0.6, "right_ankle_pitch": -0.3,
         "left_shoulder_pitch": 0.3, "left_elbow": 0.9, "right_shoulder_pitch": 0.3, "right_elbow": 0.9}
@@ -42,13 +42,13 @@ POSE = {"left_hip_pitch": -0.3, "left_knee": 0.6, "left_ankle_pitch": -0.3,
 def checar_bancada():
     os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")  # a ponte do simulador importa o pygame
     if not SIM.exists():
-        sys.exit(f"ERRO: nêo achei {SIM}. Rode a preparaçêo da aula 2 (bancada em ~/fth).")
+        sys.exit(f"ERRO: não achei {SIM}. Rode a preparação da aula 2 (bancada em ~/fth).")
     sys.path.insert(0, str(SIM))
 
 
 def iniciar_dds():
     """Entra no domínio DDS do simulador. O CycloneDDS avisa (em stderr, com carimbo de hora) que a interface lo
-    nêo faz multicast e desliga o multicast: é esperado na mesma máquina, e o kit esconde esse aviso."""
+    não faz multicast e desliga o multicast: é esperado na mesma máquina, e o kit esconde esse aviso."""
     from unitree_sdk2py.core.channel import ChannelFactoryInitialize
     sys.stderr.flush()
     salvo, nulo = os.dup(2), os.open(os.devnull, os.O_WRONLY)
@@ -62,7 +62,7 @@ def iniciar_dds():
 
 
 def sair(codigo=0):
-    """Sai na hora: as threads do DDS nêo terminam sozinhas."""
+    """Sai na hora: as threads do DDS não terminam sozinhas."""
     sys.stdout.flush()
     sys.stderr.flush()
     os._exit(codigo)

@@ -1,4 +1,4 @@
-"""conferir_plano.py — confere o plano de implantaçêo da aula 8 (kit/plano-modelo.md preenchido).
+"""conferir_plano.py — confere o plano de implantação da aula 8 (kit/plano-modelo.md preenchido).
 
   python3 kit/conferir_plano.py ~/fth/plano.md
 
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 if len(sys.argv) != 2 or not Path(sys.argv[1]).expanduser().is_file():
-    sys.exit("uso: python3 kit/conferir_plano.py <plano.md>  (arquivo nêo encontrado)")
+    sys.exit("uso: python3 kit/conferir_plano.py <plano.md>  (arquivo não encontrado)")
 txt = Path(sys.argv[1]).expanduser().read_text(encoding="utf-8")
 degraus = re.split(r"^## Degrau \d", txt, flags=re.M)[1:]
 crit = sum(1 for d in degraus if re.search(r"Critério para passar:\s*[^\s\[]", d))

@@ -5,7 +5,7 @@
   "titulo": "Por dentro do software: DDS, SDK, alto e baixo nível",
   "titulo_curto": "DDS, SDK e níveis",
   "minutos": 20,
-  "lead": "O seu programa nêo chama uma funçêo do robô: ele publica e assina mensagens num barramento DDS. Nesta aula você monta a bancada do fabricante (simulador, SDK e CycloneDDS 0.10.2), sobe o G1 simulado e lê a primeira mensagem de estado, pelo mesmo caminho que usaria com o robô real.",
+  "lead": "O seu programa não chama uma função do robô: ele publica e assina mensagens num barramento DDS. Nesta aula você monta a bancada do fabricante (simulador, SDK e CycloneDDS 0.10.2), sobe o G1 simulado e lê a primeira mensagem de estado, pelo mesmo caminho que usaria com o robô real.",
   "objetivo": "montar a bancada do fabricante (simulador, SDK, CycloneDDS 0.10.2) e ler a primeira mensagem de estado do G1 por DDS.",
   "competencias": [
     "montar-a-bancada-do-fabricante",
@@ -23,7 +23,7 @@
     },
     {
       "icone": "seta",
-      "t": "Alto nível (locomoçêo pronta) × baixo nível (motor a motor)"
+      "t": "Alto nível (locomoção pronta) × baixo nível (motor a motor)"
     },
     {
       "icone": "lupa",
@@ -70,7 +70,7 @@
           "titulo": "DDS",
           "sub": "CycloneDDS 0.10.2",
           "forte": true,
-          "detalhe": "O barramento. Quem publica e quem assina se acham pelo domínio (um número) e pela interface de rede. É a versêo que o fabricante usa; em aarch64 a biblioteca C é compilada com cmake.",
+          "detalhe": "O barramento. Quem publica e quem assina se acham pelo domínio (um número) e pela interface de rede. É a versão que o fabricante usa; em aarch64 a biblioteca C é compilada com cmake.",
           "itens": [
             {
               "icone": "seta",
@@ -102,12 +102,12 @@
           "itens": [
             {
               "icone": "cadeado",
-              "t": "G1 EDU (o base nêo tem SDK)"
+              "t": "G1 EDU (o base não tem SDK)"
             }
           ]
         }
       ],
-      "legenda": "Trocar o simulador pelo robô muda o domínio e a interface, nêo o seu código."
+      "legenda": "Trocar o simulador pelo robô muda o domínio e a interface, não o seu código."
     },
     {
       "tipo": "passos",
@@ -118,8 +118,8 @@
           "titulo": "Alto × baixo",
           "sub": "dois níveis",
           "texto": [
-            "Alto nível: o controle de locomoçêo do fabricante anda e você pede velocidade (LocoClient no serviço \"sport\": SetVelocity, Move, Damp, ZeroTorque).",
-            "Baixo nível: você manda em cada motor por rt/lowcmd. Antes, o exemplo oficial libera o controle interno (MotionSwitcherClient, CheckMode e ReleaseMode), senêo os dois disputam os motores."
+            "Alto nível: o controle de locomoção do fabricante anda e você pede velocidade (LocoClient no serviço \"sport\": SetVelocity, Move, Damp, ZeroTorque).",
+            "Baixo nível: você manda em cada motor por rt/lowcmd. Antes, o exemplo oficial libera o controle interno (MotionSwitcherClient, CheckMode e ReleaseMode), senão os dois disputam os motores."
           ]
         },
         {
@@ -127,7 +127,7 @@
           "sub": "o erro clássico",
           "texto": [
             "O simulador usa domínio 1 na interface lo (config.py do unitree_mujoco). Os exemplos do SDK usam domínio 0 e o nome da placa de rede ligada ao robô.",
-            "Programa e robô em domínios diferentes nêo se enxergam: o script espera e o robô parece morto. A aba \"Erro comum\" mostra a mensagem."
+            "Programa e robô em domínios diferentes não se enxergam: o script espera e o robô parece morto. A aba \"Erro comum\" mostra a mensagem."
           ],
           "exemplo": {
             "rot": "Rede do robô real",
@@ -138,8 +138,8 @@
           "titulo": "Qual G1",
           "sub": "base × EDU",
           "texto": [
-            "O G1 base custa US$ 13,5 mil na página oficial (lida em 19/10/2026), mas nêo tem desenvolvimento secundário: sem SDK. Para programar como neste curso é preciso a versêo EDU, vendida sob consulta.",
-            "Revendas citadas pela pesquisa da formaçêo (out/2026): US$ 43,5 mil a 73,9 mil (relatado; varia por versêo e revenda). O simulador nêo custa nada e fala o mesmo DDS."
+            "O G1 base custa US$ 13,5 mil na página oficial (lida em 19/10/2026), mas não tem desenvolvimento secundário: sem SDK. Para programar como neste curso é preciso a versão EDU, vendida sob consulta.",
+            "Revendas citadas pela pesquisa da formação (out/2026): US$ 43,5 mil a 73,9 mil (relatado; varia por versão e revenda). O simulador não custa nada e fala o mesmo DDS."
           ]
         }
       ]
@@ -165,7 +165,7 @@
         "abas": [
           {
             "rot": "Saída capturada (19/10/2026)",
-            "html": "<pre>unitree_mujoco 1eb6642 (2026-09-07)\nunitree_sdk2_python 814556d (2026-09-21)</pre><pre>cyclonedds C 0.10.2 instalado em ~/fth/cyclonedds/install\ncyclonedds 0.10.2 · unitree_sdk2py 1.0.1 · mujoco 3.16.0</pre><p>Os dois commits e as três versões. A compilaçêo leva alguns minutos; o aviso do compilador fica escondido no /dev/null.</p>"
+            "html": "<pre>unitree_mujoco 1eb6642 (2026-09-07)\nunitree_sdk2_python 814556d (2026-09-21)</pre><pre>cyclonedds C 0.10.2 instalado em ~/fth/cyclonedds/install\ncyclonedds 0.10.2 · unitree_sdk2py 1.0.1 · mujoco 3.16.0</pre><p>Os dois commits e as três versões. A compilação leva alguns minutos; o aviso do compilador fica escondido no /dev/null.</p>"
           }
         ]
       }
@@ -196,11 +196,11 @@
         "abas": [
           {
             "rot": "Saída capturada (19/10/2026)",
-            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 8 s · suspenso: sim\ntópico: rt/lowstate · tipo: unitree_hg LowState_\nIMU quatérnio (w, x, y, z): [1.0, 0.0, 0.1, 0.0] · tronco em pé (inclinaçêo &lt; 20°): sim\njunta 0 (left_hip_pitch): q = 0.0 rad · torque estimado = 0 N·m\nmotores no pacote: 35 (o G1 de 29 GDL usa os índices 0 a 28)\nsaída: 0\nsimulador: fim em t = 8.0 s · robô suspenso (pés fora do chêo)</pre><p>O pacote tem 35 posições de motor; o G1 de 29 GDL usa as 29 primeiras. Motores soltos: torque zero.</p>"
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 8 s · suspenso: sim\ntópico: rt/lowstate · tipo: unitree_hg LowState_\nIMU quatérnio (w, x, y, z): [1.0, 0.0, 0.1, 0.0] · tronco em pé (inclinação &lt; 20°): sim\njunta 0 (left_hip_pitch): q = 0.0 rad · torque estimado = 0 N·m\nmotores no pacote: 35 (o G1 de 29 GDL usa os índices 0 a 28)\nsaída: 0\nsimulador: fim em t = 8.0 s · robô suspenso (pés fora do chão)</pre><p>O pacote tem 35 posições de motor; o G1 de 29 GDL usa as 29 primeiras. Motores soltos: torque zero.</p>"
           },
           {
             "rot": "Erro comum: sem o simulador",
-            "html": "<pre>ERRO: nenhuma mensagem em rt/lowstate em 10 s. O simulador está rodando? (kit/sim.py)\nsaída: 1</pre><p>Nenhuma mensagem em 10 s: o simulador nêo está rodando, ou o seu programa está noutro domínio ou interface.</p>"
+            "html": "<pre>ERRO: nenhuma mensagem em rt/lowstate em 10 s. O simulador está rodando? (kit/sim.py)\nsaída: 1</pre><p>Nenhuma mensagem em 10 s: o simulador não está rodando, ou o seu programa está noutro domínio ou interface.</p>"
           }
         ]
       }
@@ -214,7 +214,7 @@
           "id": "e1",
           "titulo": "E1 · Montar a bancada",
           "min": "15 min",
-          "texto": "Rode os dois blocos de preparaçêo. Se o cmake reclamar, instale cmake e um compilador C pelo gerenciador do seu sistema e rode o segundo bloco de novo.",
+          "texto": "Rode os dois blocos de preparação. Se o cmake reclamar, instale cmake e um compilador C pelo gerenciador do seu sistema e rode o segundo bloco de novo.",
           "pronto": "a saída mostra <code>cyclonedds 0.10.2 · unitree_sdk2py 1.0.1 · mujoco 3.16.0</code>."
         },
         {
@@ -236,7 +236,7 @@
     {
       "tipo": "quiz",
       "titulo": "Teste da aula",
-      "sub": "A explicaçêo aparece depois da sua resposta.",
+      "sub": "A explicação aparece depois da sua resposta.",
       "perguntas": [
         {
           "p": "O ler_estado.py ficou 10 s esperando e deu erro. Qual a causa mais provável?",
@@ -244,7 +244,7 @@
             "Falta GPU NVIDIA para o simulador rodar.",
             "Simulador parado, ou programa noutro domínio ou interface.",
             "O G1 do simulador estava com os motores soltos, sem comando nenhum.",
-            "O MuJoCo 3.16 nêo abre o modelo do G1 de 29 GDL do fabricante."
+            "O MuJoCo 3.16 não abre o modelo do G1 de 29 GDL do fabricante."
           ],
           "certa": 1,
           "explica": "Publicador e assinante só se acham no mesmo domínio e na mesma interface. O simulador usa domínio 1 em lo; o exemplo do SDK, domínio 0.",
@@ -260,31 +260,31 @@
             "rt/lowstate, do tipo unitree_hg LowState_."
           ],
           "certa": 3,
-          "explica": "Estado vem em rt/lowstate e comando vai em rt/lowcmd, ambos do IDL unitree_hg. /robot_state e RobotState_ eram de um curso antigo e nêo existem no SDK.",
+          "explica": "Estado vem em rt/lowstate e comando vai em rt/lowcmd, ambos do IDL unitree_hg. /robot_state e RobotState_ eram de um curso antigo e não existem no SDK.",
           "ref": "diagrama"
         },
         {
           "p": "Antes de mandar comando de baixo nível no robô real, o exemplo oficial faz o quê?",
           "opcoes": [
             "Libera o controle interno com o MotionSwitcherClient.",
-            "Desliga o DDS e liga uma conexêo serial direta.",
+            "Desliga o DDS e liga uma conexão serial direta.",
             "Reinicia o robô em modo de fábrica pelo aplicativo do celular.",
             "Nada: o robô aceita qualquer comando que chegar."
           ],
           "certa": 0,
-          "explica": "CheckMode e ReleaseMode até o controle interno sair; senêo o seu rt/lowcmd e o controlador do fabricante disputam os motores. No simulador esse serviço nêo existe.",
+          "explica": "CheckMode e ReleaseMode até o controle interno sair; senão o seu rt/lowcmd e o controlador do fabricante disputam os motores. No simulador esse serviço não existe.",
           "ref": "codigo"
         },
         {
           "p": "Por que o curso compila o CycloneDDS em vez de só usar o pip?",
           "opcoes": [
-            "Porque a versêo do pip é 0.11 e o SDK pede outra.",
-            "Porque o pip nêo aceita instalar no venv.",
+            "Porque a versão do pip é 0.11 e o SDK pede outra.",
+            "Porque o pip não aceita instalar no venv.",
             "Porque nesta máquina aarch64 o pip falha sem a biblioteca C.",
-            "Porque o simulador só roda com o DDS compilado em modo de depuraçêo."
+            "Porque o simulador só roda com o DDS compilado em modo de depuração."
           ],
           "certa": 2,
-          "explica": "O pacote Python cyclonedds 0.10.2 precisa da biblioteca C; em aarch64 nêo havia binário pronto. Compila-se a tag 0.10.2 e aponta-se CYCLONEDDS_HOME.",
+          "explica": "O pacote Python cyclonedds 0.10.2 precisa da biblioteca C; em aarch64 não havia binário pronto. Compila-se a tag 0.10.2 e aponta-se CYCLONEDDS_HOME.",
           "ref": "codigo"
         }
       ]

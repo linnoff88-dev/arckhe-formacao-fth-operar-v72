@@ -153,7 +153,7 @@
         "abas": [
           {
             "rot": "Captured output (10/19/2026)",
-            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 10 s · suspenso: sim\namostras em 5 s: ≈ 1000 · taxa ≈ 200 Hz\ntaxa dentro de 150–250 Hz: sim\ninclinaçêo máx. do tronco: 6°\nmaior torque estimado: 0 N·m (sem comando: motores soltos)\ntemperatura máx. dos motores: sem dado (o simulador manda 0)\nsaída: 0\nsimulador: fim em t = 10.0 s · robô suspenso (pés fora do chêo)</pre><p>Robot suspended and with no command: torso almost upright, zero torque (motors loose) and temperature with no data.</p>"
+            "html": "<pre>simulador: G1 29 motores · DDS domínio 1 em lo · 10 s · suspenso: sim\namostras em 5 s: ≈ 1000 · taxa ≈ 200 Hz\ntaxa dentro de 150–250 Hz: sim\ninclinação máx. do tronco: 6°\nmaior torque estimado: 0 N·m (sem comando: motores soltos)\ntemperatura máx. dos motores: sem dado (o simulador manda 0)\nsaída: 0\nsimulador: fim em t = 10.0 s · robô suspenso (pés fora do chão)</pre><p>Robot suspended and with no command: torso almost upright, zero torque (motors loose) and temperature with no data.</p>"
           },
           {
             "rot": "Common mistake: 0 becomes 0 °C",
